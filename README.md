@@ -39,7 +39,7 @@ and the theorem number in the source. All bounds are `O(·)`.
 | s–t | n³ᐟ² log³ n ✓ [\[P2\]][P2] | n ✓ [\[P1\]][P1] | n³ᐟ² log² n ✓ [\[KK26\]][KK26] | n ✓ [\[LSZ21\]][LSZ21] |
 | All-pairs | n⁵ᐟ³ log⁵ n ✓ [\[P2\]][P2] | n ✓ | n³ᐟ² log² n ✓ [\[KK26\]][KK26] | n ✓ [\[LSZ21\]][LSZ21] |
 | **Undirected, weighted** | | | | |
-| Global | n³ᐟ² log³ n (log log n)² ✓ [\[P1\]][P1] | n log² n ✓ [\[P1\]][P1] | n log² n ✓ [\[MN20\]][MN20], [\[PRW24\]][PRW24] | n log² n [\[MN20\]][MN20], [\[PRW24\]][PRW24] |
+| Global | n³ᐟ² log³ n (log log n)² ✓ [\[P1\]][P1] | n log² n ✓ [\[P1\]][P1] | n log² n ✓ [\[MN20\]][MN20], [\[PRW24\]][PRW24] | n log² n [\[MN20\]][MN20], [\[PRW24\]][PRW24]; integral weights ≤ W: √n log⁵(nW) ✓ [\[QGMC\]][QGMC] |
 | s–t | n² ✓ | n ✓ [\[P1\]][P1] | n² ✓ | n² |
 | All-pairs | n² ✓ | n² ✓ | n² ✓ | n² |
 | **Directed, unweighted** | | | | |
