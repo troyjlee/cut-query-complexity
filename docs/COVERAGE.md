@@ -186,6 +186,12 @@ with capacities at most `2W`, and adds `2n` calls for the imbalances. At `W = 1`
 its budget is `50n` (`directedBudget_unit`). These are refinements, not the
 unrestricted cells: the program depends on `W`, and the bound grows with `log W`.
 
+For global minimum cut with integral capacities at most `W`, a quantum algorithm does
+better: `Quantum.WeightedGlobalMinCut.weightedGlobalMinCut_upper` gives `O(√n log⁵(n(W+1)))`
+native queries [QGMC], and `Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_batched_lower`
+shows that this is tight up to logarithmic factors for `W` between about `(n log n)^{1/4}` and
+`poly(n)`.
+
 ## Sources
 
 - [AEG+22] S. Apers, Y. Efron, P. Gawrychowski, T. Lee, S. Mukhopadhyay, and
@@ -212,6 +218,7 @@ unrestricted cells: the program depends on `W`, and the bound grows with `log W`
 - [PRW24] O. Plevrakis, S. Ragavan, and S. M. Weinberg. On the cut-query
   complexity of approximating max-cut. ICALP 2024;
   [arXiv:2211.04506](https://arxiv.org/abs/2211.04506).
+- [QGMC] T. Lee. Quantum cut query bounds for global minimum cut. In preparation.
 
 Preprints in [`papers/`](../papers):
 

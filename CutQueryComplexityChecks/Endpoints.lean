@@ -405,6 +405,50 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexity.AllPairsAudit.MinimalShore,
   CutQueryComplexity.AllPairsAudit.Star,
   CutQueryComplexity.AllPairsAudit.Endpoint,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Basic,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.DualTools,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Monge,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Rectangles,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.BinarySearch,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.ExactFromApprox,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Layers,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.HashCount,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Hashing,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.SpectralCore,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.SpectralGrid,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.SpectralLayer,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.SpectralProg,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.SpectralHonest,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Spectral,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.ApproxTree,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.ApproxNative,
+  CutQueryComplexity.Quantum.Sequential,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Endpoint,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.Basic,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.HardFamily,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.PhaseDiameter,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.ConvexHybrid,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.PhaseOracle,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.TorusFourier,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.TriangularLaw,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.HardModel,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.NativeCompile,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.LinearWeightLower,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchHybrid,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchOracle,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchDecision,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.UniformCopy,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.CopyTypical,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchLower,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.TradeoffEndpoint,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.Basic,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.HardFamily,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.Oracle,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.PairLaw,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.SimpleModel,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.TypicalHistories,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.Endpoint,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.BatchEndpoint,
   CutQueryComplexity.DirectedUnitST.SparseBand.Basic,
   CutQueryComplexity.DirectedUnitST.SparseBand.Grid,
   CutQueryComplexity.DirectedUnitST.Repair.Basic,
@@ -946,6 +990,380 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexity.AllPairsAudit.star_minimum_extract,
   CutQueryComplexity.AllPairsAudit.all_pairs_minimum_values,
   CutQueryComplexity.AllPairsAudit.star_minimum_extract_simple,
+  -- Quantum weighted global minimum cut, first deliverable: exact search given `H`
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.logP,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Good,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Target,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.ApproximatesCuts,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.ApproximatesCuts.mem_nearMin,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.ApproximatesCuts.interest,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.hasDualOn_toBool,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.hasDualOn_or,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.hasDualOn_or₂,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.hasDualOn_descriptorStep,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.boxDecide_split,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.hasDualOn_mongeBox,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.hasDualOn_mongeDecide,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.treeRectsOf_valid,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.card_interestH_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.treeRects_cover,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.sum_size_treeRects_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.bsLo_correct,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.hasDualOn_bsTranscript,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.allRects_cover,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.hasDualOn_thr,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.shoreOf_of_not_lt,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.shoreOf_proper,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.isMinCut_shoreOf,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.exists_search,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.exists_search_zero,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.levels_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.decCost_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.exactFromApprox_upper,
+  -- second deliverable, part 1: layers and the hashing phase
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.card_far_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.exists_layers,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.batchTree_eval,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.two_mul_card_collide_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.mass_all_bad_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Spread,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.passTree,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.hashPhase,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.passUpdate_inv,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.mass_not_goodHash_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.mass_pass_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.hashPhase_spec,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.passUpdate_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.mass_pass_bounded,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.hashPhase_bounded,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.core_estimate,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.estimator_sub,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.capture_of_power,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.mass_not_zcond_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.layerB,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.abs_qform_layerB_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.abs_eigenvalue_layerB_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.frob_layerB_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.card_midSet_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.residCut,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.residCut_eq_form,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.qform_zvec,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.norm_zvec_sq_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.specProg,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.cost_specProg,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.eval_applyB_honest,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.eval_colProg_honest,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.eval_specProg_honest,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.spEstimate_honest,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.estimate_of_grid,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.err_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.specProg_correct,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.spectralPhase,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.eval_spectralPhase,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.spectralPhase_spec,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.layerCut_split,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.layerCut_eq_sep,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.sum_layerCut,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.layers_approx,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Feasible,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.searchH,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.approx_of_feasible,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.searchH_approx,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.feasible_of_est,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.layerTree,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.approxTree,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.layerTree_spec,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.apxStep_spec,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.total_fail_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.approxTree_spec,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.budget_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.approxAlg,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.approxAlg_prob,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.approxAlg_success,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.approxCuts_upper,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.approxWork.instDecidableEq,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.approxAlg_queries_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.approxCuts_explicit,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.exactFromApprox_explicit,
+  -- the end-to-end Target
+  CutQueryComplexity.Quantum.selBlank,
+  CutQueryComplexity.Quantum.selLoad,
+  CutQueryComplexity.Quantum.qInner_selBlank_selectInit,
+  CutQueryComplexity.Quantum.seqRoutine,
+  CutQueryComplexity.Quantum.seqRoutine_len,
+  CutQueryComplexity.Quantum.seqAlg,
+  CutQueryComplexity.Quantum.seqAlg_state,
+  CutQueryComplexity.Quantum.qProb_sum_prodState,
+  CutQueryComplexity.Quantum.seqAlg_prob,
+  CutQueryComplexity.Quantum.successProbOn_seqAlg,
+  CutQueryComplexity.Quantum.le_successProbOn_seqAlg,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.weightedGlobalMinCut_explicit,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.weightedGlobalMinCut_upper,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.weightedGlobalMinCut_complexity,
+  -- Quantum lower bound for weighted global minimum cut, first milestone: reusable core
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.degree0,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.DeficitPromise,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.logSize,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.Paid,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.SequentialTarget,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.deficitPromise_minCut_value,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.hardGraph,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.hardGraph_cut,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.hardGraph_deficitPromise,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.exists_pow_far,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.noise_bound,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.decode_card_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.sum_min_mul_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.exists_thinned,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.diagonal_phase_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.exists_minPoint,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.hull_normSq_ge,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.PhaseModel,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.PhaseModel.run,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.PhaseModel.reach,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.PhaseModel.errVec_step,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.convex_hybrid,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.ansFourier_mem_unitaryGroup,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.regF,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.regF_mem,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.oraclePerm_eq,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.regF_mul_addPerm,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.midGate,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.regF_oracle,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.torusF,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.torusF_parseval,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.torusF_chi_mul,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.physRun,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.torus_transfer,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.energy_coord,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.energy,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.mass_high_energy_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.triAmp,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.sum_triAmp_sq,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.triAmp_step_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.hardModel,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.inPhase_some,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.PhaseModel.reach_spec,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.hard_diameter,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.nativeGate,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.nativeLab,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.physRun_even,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.conj_physRun,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.PhaseModel.run_sub,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.measVec,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.meas_run,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.linear_core,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.linearWeight_lower,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.decideAlg,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.decide_of_good,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_lower_linear,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_complexity_lower,
+  -- Weighted lower bound, second milestone: batched queries
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.cumW,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.PhaseModel.batchOf,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.PhaseModel.mem_reach_add,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.PhaseModel.pt_step_batch,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.PhaseModel.bRun,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.PhaseModel.bErrVec_step,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batch_hybrid,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.tensMat,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.liftB,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batchOracle,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batchOracle_mem,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchAlg,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchAlg.state,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchAlg.prob,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.ofQAlg,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchAlg.state_ofQAlg,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchAlg.prob_ofQAlg,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.bF,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.bMid,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.bPhaseDiag,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batchF_oracle,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.physB,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.physB_even,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batch_transfer,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.measured_sep,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.meas_bRun,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batch_phase_decision_lower,
+  -- Weighted lower bound, second milestone: the tradeoff and its corollaries
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.norm_one_sub_pow_ge,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.exists_pow_ge,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.gHat,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.sum_normSq_gHat_chi,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.torusF_prodAmp,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.uAmp,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.uF,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.autocorr_ge,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.uF_affinity,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.fW,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.bW,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.enW,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.mass_cmpW,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.CTorus,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.copyModel,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.sumCopies,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.inPhase_copy,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.sumCopies_legal,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.cellW,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.insideW,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.cellShift,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.LocH,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.locDH,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.locShiftH,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.toLocH,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.locDH_toLocH,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.thrH,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.goodH,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.mass_not_goodH,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.tHd,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.compat_bounds,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.enW_inside,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.jH,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.hereditary_H,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.copy_diameter,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchedTarget,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.thrH_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.card_exp_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.tradeoff_core,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.jH_bounds,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_batched_lower,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchAlg.relabel,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.padVec,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.padMat,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batchMap,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batchOracle_apply,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batchOracle_padVec,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.writeMap,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.regSwap,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.postRead,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchAlg.postShore,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.postW,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.postShore_state_le,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.postRead_final,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchAlg.postShore_prob,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchSolves,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.valueRel,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.shoreRel,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.deficit_minValue,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.decDeficit,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.paid_of_succ,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batched_solvers,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batched_value_lower,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batched_good_lower,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batched_shore_lower,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.sequentialTarget,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batchSolves_ofQAlg,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.minBound,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.le_of_paid,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_tradeoff_complexity,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.quarterM,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.rootM,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.quarter_le_minBound,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.sqrt_le_minBound,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.quarterM_spec,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.rootM_spec,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_complexity_quarter,
+  CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_complexity_sqrt,
+  -- Quantum lower bound for simple global minimum cut: graph, compiler, pair law
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.ConnectedInput,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.read,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.valueGood,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.shoreGood,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.cubicCost,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.relBound,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.Target,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.offB,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.Bmat,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.gadget,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.hardSimple,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.hardSimple_connected,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.hardInput,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.xbit,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.baseCut,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.Xcoef,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.cutForm_eq,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.hardGraph_cut,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.cut_singleton_layer,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.cut_singleton_public,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.cut_ge_of_degree,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.hardValue,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.hardInput_mincutValue,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.hardInput_isMinCut_value,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.compGate,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.compLab,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.compInit,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.physRun_even_of,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.conj_physRun_of,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.measPart,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.meas_run_of,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.phase_decision_lower,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.torusF_inner,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.tv_sq_le,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.pair_affinity_of_moments,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.ambiguous_mass_le,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.symVec,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.pairAmp,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.pairF,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.pairF_sq,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.sum_pairF_sq,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.pair_moment,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.pair_affinity_le,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.inputAmp,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.torusF_inputAmp,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.orient,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.orientEquiv,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.sum_orient,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.uFac,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.vFac,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.dCoef,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleModel,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.castH,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.inPhase_simple,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.fS,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.enS,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.gS,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.sum_prod_slices,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.sum_normSq_gS,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.mass_cmp,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.toLoc,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.locShift,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.thr,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.goodSet,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.card_mul_exp_thr,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.mass_not_good,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.enS_le_thr,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.enS_eq,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.thr_le,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.hereditary_of_thr,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.typical_diameter,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.exists_castH,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.castH_injective,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.normSq_gS_castH,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.sum_normSq_gS_mul,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.uniform_readout,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.decision_core,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.exists_log_four_lt,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.decision_cubic,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.relabelAlg,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.relabel_prob_ge,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.value_bound,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.good_bound,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.shore_decide,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_lower,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_lower_allGraphs,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGood_lower,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_complexity_lower,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.batchedCost,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.batchedRelBound,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.BatchedSimpleTarget,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.batch_decision_core,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.batches_le_queries,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.batch_decision_bound,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.batchedCost_of_succ,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.batched_simple_solvers,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_batched_lower,
+  CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGood_batched_lower,
   CutQueryComplexity.DirectedUnitST.SparseBand.offsetInt_bounds,
   CutQueryComplexity.DirectedUnitST.SparseBand.offsetRat_abs_le_one,
   CutQueryComplexity.DirectedUnitST.SparseBand.active_abs_sub_lt_two,
@@ -11936,3 +12354,602 @@ end CertificateComplexity
 #audit_cut_decl CutQueryComplexity.Certificate.Windmill.two_mul_sub_two_le_budget
 #audit_cut_decl CutQueryComplexity.Certificate.Windmill.two_mul_sub_two_le_minCutValueComplexity
 #audit_cut_decl CutQueryComplexity.Certificate.Windmill.two_mul_sub_three_le_shore_budget
+
+section QuantumWeightedGlobalMinCut
+open QuantumQueryComplexity Quantum.WeightedGlobalMinCut
+
+-- The plan's first deliverable (docs/QUANTUM_WEIGHTED_GLOBAL_MINCUT_PLAN.md, steps 1–4), with
+-- `ApproximatesCuts` and `Good` unfolded: universal `C, d`; for all `n ≥ 2`, `W` and every
+-- explicit `H`, one native quantum cut-query algorithm with `q ≤ C √n (logP n W)^d` queries that,
+-- on every capacity graph `G` with `97 c_G ≤ 100 c_H ≤ 103 c_G` on every shore, outputs with
+-- probability at least `9/10` a minimum proper shore of `G` and its exact value.
+open scoped Classical in
+example : ∃ (C : ℝ) (d : ℕ), 0 < C ∧ ∀ (n W : ℕ), 2 ≤ n → ∀ H : WeightedGraph (Fin n),
+    ∃ (q : ℕ) (Work : Type) (_ : Fintype Work) (_ : DecidableEq Work)
+      (T : CutQAlg n W (Finset (Fin n) × CutAnswer n W) Work),
+      (q : ℝ) ≤ C * Real.sqrt n * ((1 + Nat.clog 2 (2 * n * (W + 1)) : ℕ) : ℝ) ^ d ∧
+      ∀ G : CapacityGraph (Fin n) W,
+        (∀ S : Finset (Fin n), 97 * G.toWeighted.cut S ≤ 100 * H.cut S ∧
+          100 * H.cut S ≤ 103 * G.toWeighted.cut S) →
+        9 / 10 ≤ successProbOn T q capacityRead
+          (fun G out => IsMinCut G.toWeighted out.1 ∧ out.2.val = G.cut out.1) G := by
+  obtain ⟨C, d, hC, h⟩ := exactFromApprox_upper
+  refine ⟨C, d, hC, fun n W hn H => ?_⟩
+  obtain ⟨q, Work, i₁, i₂, T, hq, hT⟩ := h n W hn H
+  -- only the (subsingleton) decidability instance of `Good` differs
+  exact ⟨q, Work, i₁, i₂, T, hq, fun G hG => by convert hT G hG using 3; rfl⟩
+
+-- The plan's target statement, as defined in `Basic.lean`; `weightedGlobalMinCut_upper` proves it.
+open scoped Classical in
+example : Target = ∃ (C : ℝ) (d : ℕ), 0 < C ∧ ∀ (n W : ℕ), 2 ≤ n →
+    ∃ (q : ℕ) (Work : Type) (_ : Fintype Work) (_ : DecidableEq Work)
+      (T : CutQAlg n W (Finset (Fin n) × CutAnswer n W) Work),
+      (q : ℝ) ≤ C * Real.sqrt n * (logP n W : ℝ) ^ d ∧
+      SolvesWithErrorOn T q capacityRead Good (1 / 3) := rfl
+
+-- The dual form of the quantum Monge lemma (Lemma 22 of [QGMC]), for any promise and entry alphabet.
+example {ι σ X : Type} [Fintype ι] [DecidableEq ι] [Fintype σ] [DecidableEq σ] [Fintype X]
+    [DecidableEq X] (read : X → ι → σ) (cell : ℕ → ℕ → ι) (val : ℕ → ℕ → σ → ℕ) (r b : ℕ)
+    (hr : 1 ≤ r) (hb : 1 ≤ b)
+    (hM : ∀ x, ∀ i i' j j', i < i' → i' < r → j < j' → j' < b →
+      val i j (read x (cell i j)) + val i' j' (read x (cell i' j')) ≤
+        val i j' (read x (cell i j')) + val i' j (read x (cell i' j))) (θ : ℕ) :
+    HasDualOn read (fun x => decide (∃ i < r, ∃ j < b, val i j (read x (cell i j)) ≤ θ))
+      (32 * (1 + Nat.log 2 r) * Real.sqrt (r + b - 1)) :=
+  hasDualOn_mongeDecide read cell val r b hr hb hM θ
+
+-- The OR of Boolean children combines in quadrature with coefficient one.
+example {ι σ X P : Type} [Fintype ι] [DecidableEq σ] [Fintype X] [Fintype P] [DecidableEq P]
+    {read : X → ι → σ} {f : P → X → Bool} {a : P → ℝ} (ha : ∀ p, 0 < a p)
+    (h : ∀ p, HasDualOn read (f p) (a p)) :
+    HasDualOn read (fun x => decide (∃ p, f p x = true)) (Real.sqrt (∑ p, a p ^ 2)) :=
+  hasDualOn_or ha h
+
+-- Nonvacuity: every capacity graph approximates itself, so the promise of the search
+-- algorithm for `H = G.toWeighted` contains `G`.
+example {n W : ℕ} (G : CapacityGraph (Fin n) W) : ApproximatesCuts G.toWeighted G.toWeighted :=
+  fun S => ⟨by nlinarith [G.toWeighted.cut_nonneg S], by nlinarith [G.toWeighted.cut_nonneg S]⟩
+
+-- The interest sets computed from `H` have size `O(log n)` when the fundamental cut is positive.
+example {V : Type} [Fintype V] [DecidableEq V] [LinearOrder V] {H : WeightedGraph V}
+    {T : TwoRespecting.RootedTree V} {e : V} (hpos : 0 < H.cut (T.subtree e)) :
+    (interestH H T e).card ≤ 7 * (Nat.log 2 (Fintype.card V) + 1) :=
+  card_interestH_le hpos
+
+-- Edge case `W = 0`: every cut is zero, so the zero graph approximates every input and the
+-- search takes its zero-cut branch.
+example {n : ℕ} (G : CapacityGraph (Fin n) 0) :
+    ApproximatesCuts G.toWeighted (0 : WeightedGraph (Fin n)) := by
+  intro S
+  have h0 : G.cut S = 0 := Nat.le_zero.mp (by simpa using G.cut_le S)
+  have hH : (0 : WeightedGraph (Fin n)).cut S = 0 := by simp [WeightedGraph.cut]
+  simp [h0, hH]
+
+-- Edge case: a one-row rectangle has no Monge constraint and costs `32 √b` (plain minimum
+-- finding).
+example {ι σ X : Type} [Fintype ι] [DecidableEq ι] [Fintype σ] [DecidableEq σ] [Fintype X]
+    [DecidableEq X] (read : X → ι → σ) (cell : ℕ → ℕ → ι) (val : ℕ → ℕ → σ → ℕ) (r b : ℕ)
+    (hr : r = 1) (hb : 1 ≤ b) (θ : ℕ) :
+    HasDualOn read (fun x => decide (∃ i < r, ∃ j < b, val i j (read x (cell i j)) ≤ θ))
+      (32 * Real.sqrt b) := by
+  subst hr
+  have h := hasDualOn_mongeDecide read cell val 1 b le_rfl hb
+    (fun x i i' j j' hii hi' _ _ => absurd hi' (by omega)) θ
+  simpa using h
+
+-- Second deliverable, part 1. The layer family: `O(log n)` bipartitions separating every pair
+-- of distinct vertices in `(1 ± 10⁻³) m/2` layers.
+example (n : ℕ) : ∃ side : Fin (layerCount n) → Fin n → Bool, ∀ u v : Fin n, u ≠ v →
+    1000 * |2 * ((Finset.univ.filter fun ℓ => side ℓ u ≠ side ℓ v).card : ℤ) - layerCount n| ≤
+      layerCount n :=
+  exists_layers n
+
+example (n : ℕ) : layerCount n = 4000000 * (Nat.clog 2 n + 1) := layerCount_eq n
+
+-- The hashing phase, with `Spread` unfolded: one public randomized product-query tree with
+-- `hashPasses n W · (t k + 1)` product queries; for every capacity graph, except with
+-- probability `hashPasses n W · n² / 2^t`, on `I × J` the output is below `G` and the residual
+-- satisfies `k R_ij ≤ 4 d_i`.
+example (n W k t : ℕ) (side : Fin n → Bool) (hk : 1 ≤ k) (ht : 1 ≤ t)
+    (G : CapacityGraph (Fin n) W) :
+    Probability.mass ((hashPhase n W side k t).eval (StarContraction2022.Quantum.productRead G))
+        (fun H₀ => ¬ ∀ i, side i = false → ∀ j, side j = true →
+          H₀ i j ≤ (G.w i j : ℕ) ∧
+            (k : ℤ) * (((G.w i j : ℕ) : ℤ) - H₀ i j) ≤
+              4 * ∑ j' ∈ Finset.univ.filter (fun j' => side j' = true),
+                (((G.w i j' : ℕ) : ℤ) - H₀ i j')) ≤
+      (hashPasses n W : ENNReal) * (n ^ 2 : ENNReal) / 2 ^ t :=
+  hashPhase_spec n W k t side hk ht G
+
+example (n W : ℕ) : hashPasses n W = Nat.clog 2 (W * n + 1) + 1 := rfl
+
+-- Public ranges on every transcript: for every answer function, honest or not, every output
+-- of the hashing phase has entries in `[0, W]`, with probability one.
+example (n W k t : ℕ) (side : Fin n → Bool)
+    (read : Finset (Fin n) → StarContraction2022.Quantum.ProductAnswer n W) :
+    Probability.mass ((hashPhase n W side k t).eval read) (fun H₀ => ¬ ∀ i j, H₀ i j ≤ W) = 0 :=
+  hashPhase_bounded n W k t side read
+
+-- Second deliverable, part 2. The spectral phase, with `residCut` unfolded: for a spread
+-- residual, except with probability `n · spCols n k / 2^κ`, the output estimates every residual
+-- cut `Σ_{i ∈ I, j ∈ J, [i ∈ X] ≠ [j ∈ X]} (A_ij − H₀_ij)` within `(cut + 1)/1000`, simultaneously
+-- for all shores.
+example (n W k κ : ℕ) (side : Fin n → Bool) (H₀ : Fin n → Fin n → ℕ) (hk : 1 ≤ k)
+    (G : CapacityGraph (Fin n) W) (hS : Spread side k G H₀) :
+    Probability.mass ((spectralPhase n W side k κ H₀).eval
+        (StarContraction2022.Quantum.productRead G))
+        (fun f => ¬ ∀ X : Finset (Fin n),
+          |f X - ∑ i, ∑ j, (if side i = false ∧ side j = true ∧
+              ((i ∈ X ∧ j ∉ X) ∨ (i ∉ X ∧ j ∈ X)) then ((G.w i j : ℕ) - (H₀ i j : ℝ)) else 0)| ≤
+            (∑ i, ∑ j, (if side i = false ∧ side j = true ∧
+              ((i ∈ X ∧ j ∉ X) ∨ (i ∉ X ∧ j ∈ X)) then ((G.w i j : ℕ) - (H₀ i j : ℝ)) else 0) + 1) /
+              1000) ≤
+      (n * spCols n k : ENNReal) / 2 ^ κ := by
+  have h := spectralPhase_spec n W k κ side H₀ hk G hS
+  simpa only [residCut, resid, Int.cast_sub, Int.cast_natCast] using h
+
+-- The public parameters: `spCols n k = (8 ⌈n/k⌉ + 1) · 10¹⁰` test columns, `spIters` power
+-- iterations, `spBits` numerator bits per step, and the budget.
+example (n k : ℕ) : spCols n k = (8 * ((n + k - 1) / k) + 1) * 10 ^ 10 := rfl
+example (n W k κ : ℕ) : spIters n W k κ =
+    κ + spSigma n W + 3 * Nat.clog 2 n + 2 * Nat.clog 2 (spCols n k) + 8 := rfl
+example (n W κ s : ℕ) : spBits n W κ s = κ + Nat.clog 2 n + (2 * s + 1) * spSigma n W + 1 := rfl
+example (n W : ℕ) : spSigma n W = Nat.clog 2 (W * n + 1) + Nat.clog 2 n + 3 := rfl
+example (n W k κ : ℕ) : specBudget n W k κ =
+    2 + spCols n k * ∑ s ∈ Finset.range (spIters n W k κ + 1), 4 * spBits n W κ s := rfl
+
+-- The budget is exact on every answer function, honest or not, for every grid matrix.
+example (n W k κ : ℕ) (side : Fin n → Bool) (H₀ : Fin n → Fin n → ℕ)
+    (read : Finset (Fin n) → StarContraction2022.Quantum.ProductAnswer n W)
+    (Ω : Fin (spCols n k) → Fin n → Fin (2 ^ κ)) :
+    (specProg n W k κ side H₀ Ω).cost read = specBudget n W k κ :=
+  cost_specProg side H₀ read k κ Ω
+
+-- Second deliverable, part 3. The approximation tree, with `ApproximatesCuts` unfolded: for every
+-- graph, except with probability `1/100` over the tree's own choices, the output `H` satisfies
+-- `97 c_G(S) ≤ 100 c_H(S) ≤ 103 c_G(S)` on every shore.
+example (n W : ℕ) (G : CapacityGraph (Fin n) W) :
+    Probability.mass ((approxTree n W).eval (StarContraction2022.Quantum.productRead G))
+        (fun H => ¬ ∀ S : Finset (Fin n),
+          97 * (G.cut S : ℝ) ≤ 100 * (H.cut S : ℝ) ∧ 100 * (H.cut S : ℝ) ≤ 103 * (G.cut S : ℝ)) ≤
+      1 / 100 := by
+  have h := approxTree_spec n W G
+  simpa only [ApproximatesCuts, CapacityGraph.toWeighted_cut] using h
+
+-- The approximation tree's parameters: `⌊√n⌋ + 1` buckets, `m = layerCount n` layers, and the
+-- worst-case budget.
+example (n : ℕ) : apxK n = Nat.sqrt n + 1 := rfl
+example (n W : ℕ) : approxBudget n W = layerCount n * (hashPasses n W * (apxT n W * apxK n + 1) +
+    specBudget n W (apxK n) (apxKappa n)) := rfl
+
+-- The second deliverable with its constants: `C = 2^84`, `d = 5`, success `99/100`.
+open scoped Classical in
+example (n W : ℕ) (hn : 2 ≤ n) :
+    ∃ (q : ℕ) (Work : Type) (_ : Fintype Work) (_ : DecidableEq Work)
+      (T : CutQAlg n W (CapacityGraph (Fin n) W) Work),
+      (q : ℝ) ≤ 2 ^ 84 * Real.sqrt n * (logP n W : ℝ) ^ 5 ∧
+      ∀ G : CapacityGraph (Fin n) W, 99 / 100 ≤ successProbOn T q capacityRead
+        (fun G H => ApproximatesCuts G.toWeighted H.toWeighted) G := by
+  refine ⟨approxBudget n W * (12 * StarContraction2022.Quantum.productBits n W), approxWork n W,
+    _, _, approxAlg n W, ?_, fun G => approxAlg_success G⟩
+  have hb := budget_le (W := W) hn
+  have hR : (apxK n : ℝ) ≤ 2 * Real.sqrt n := by
+    have h1 := Real.nat_sqrt_le_real_sqrt (a := n)
+    have h2 : (1 : ℝ) ≤ Real.sqrt n := by
+      rw [Real.le_sqrt (by norm_num) (Nat.cast_nonneg _)]
+      exact_mod_cast (show 1 ≤ n by omega)
+    simp only [apxK]; push_cast; linarith
+  have hb' : ((approxBudget n W * (12 * StarContraction2022.Quantum.productBits n W) : ℕ) : ℝ) ≤
+      2 ^ 83 * (apxK n : ℝ) * (logP n W : ℝ) ^ 5 := by exact_mod_cast hb
+  have hL : (0 : ℝ) ≤ (logP n W : ℝ) ^ 5 := by positivity
+  calc _ ≤ 2 ^ 83 * (apxK n : ℝ) * (logP n W : ℝ) ^ 5 := hb'
+    _ ≤ 2 ^ 83 * (2 * Real.sqrt n) * (logP n W : ℝ) ^ 5 := by gcongr
+    _ = 2 ^ 84 * Real.sqrt n * (logP n W : ℝ) ^ 5 := by ring
+
+-- The composition rule (no intermediate measurement): run `A` for `q₁` queries, then, coherently
+-- controlled by its output register, the algorithm `B h` of its output `h`, padded to `T ≥ q₂ h`
+-- queries. After `q₁ + T` queries the law is the mixture of the laws of the `B h` by `A`'s law.
+example {ι σ O₁ O₂ W₁ : Type} [Fintype ι] [DecidableEq ι] [Fintype σ] [DecidableEq σ]
+    [Fintype O₁] [DecidableEq O₁] [DecidableEq O₂] [Fintype W₁] [DecidableEq W₁]
+    {W₂ : O₁ → Type} [∀ h, Fintype (W₂ h)] [∀ h, DecidableEq (W₂ h)]
+    (A : QAlg ι σ O₁ W₁) (q₁ : ℕ) (B : ∀ h, QAlg ι σ O₂ (W₂ h)) (q₂ : O₁ → ℕ) (T : ℕ) (h₀ : O₁)
+    (hq : ∀ h, q₂ h ≤ T) (a : ι → σ) (o : O₂) :
+    (Quantum.seqAlg A q₁ B q₂ T h₀).prob a (q₁ + T) o =
+      ∑ h, A.prob a q₁ h * (B h).prob a (q₂ h) o :=
+  Quantum.seqAlg_prob hq a o
+
+-- Theorem 1 of [QGMC], the end-to-end `Target`, with `Good` and `logP` unfolded: universal `C, d`; for all
+-- `n ≥ 2` and `W`, one native quantum algorithm with `q ≤ C √n logP^d` cut queries outputs, with
+-- probability at least `2/3` on every capacity graph `G`, a minimum proper shore of `G` and its
+-- exact cut value.
+open scoped Classical in
+example : ∃ (C : ℝ) (d : ℕ), 0 < C ∧ ∀ (n W : ℕ), 2 ≤ n →
+    ∃ (q : ℕ) (Work : Type) (_ : Fintype Work) (_ : DecidableEq Work)
+      (T : CutQAlg n W (Finset (Fin n) × CutAnswer n W) Work),
+      (q : ℝ) ≤ C * Real.sqrt n * ((1 + Nat.clog 2 (2 * n * (W + 1)) : ℕ) : ℝ) ^ d ∧
+      ∀ G : CapacityGraph (Fin n) W, 1 - 1 / 3 ≤ successProbOn T q capacityRead
+        (fun G out => IsMinCut G.toWeighted out.1 ∧ out.2.val = G.cut out.1) G := by
+  obtain ⟨C, d, hC, h⟩ := weightedGlobalMinCut_upper
+  refine ⟨C, d, hC, fun n W hn => ?_⟩
+  obtain ⟨q, Work, i₁, i₂, T, hq, hT⟩ := h n W hn
+  exact ⟨q, Work, i₁, i₂, T, hq, fun G => by convert hT G using 3; rfl⟩
+
+-- With its constants: `C = 2^84 + 8192 · 83329 + 1`, `d = 5`, error at most `11/100`.
+open scoped Classical in
+example (n W : ℕ) (hn : 2 ≤ n) :
+    ∃ (q : ℕ) (Work : Type) (_ : Fintype Work) (_ : DecidableEq Work)
+      (T : CutQAlg n W (Finset (Fin n) × CutAnswer n W) Work),
+      (q : ℝ) ≤ (2 ^ 84 + 8192 * 83329 + 1) * Real.sqrt n * (logP n W : ℝ) ^ 5 ∧
+      SolvesWithErrorOn T q capacityRead Good (11 / 100) :=
+  weightedGlobalMinCut_explicit n W hn
+
+-- The relational quantum query complexity, from the same witness.
+open scoped Classical in
+example : ∃ (C : ℝ) (d : ℕ), 0 < C ∧ ∀ (n W : ℕ), 2 ≤ n →
+    ∃ q : ℕ, (q : ℝ) ≤ C * Real.sqrt n * (logP n W : ℝ) ^ d ∧
+      quantumComplexity (capacityRead (n := n) (W := W)) Good (1 / 3) ≤ q :=
+  weightedGlobalMinCut_complexity
+
+end QuantumWeightedGlobalMinCut
+
+section QuantumWeightedGlobalMinCutLower
+
+open CutQueryComplexity QuantumQueryComplexity
+open CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower
+open scoped Matrix
+
+-- The exact signed cut of a hard graph.
+example {n M : ℕ} (hM : 1 ≤ M) (U : Pairs (n / 4) → Fin (M + 1)) (a : Option (Fin (n / 4)))
+    (S : Finset (Fin n)) :
+    (((hardGraph hM U a).cut S : ℕ) : ℤ) =
+      (10 * (M : ℤ) + 1) * (S.card * Sᶜ.card) +
+        2 * ∑ p : Pairs (n / 4), ((U p).val : ℤ) *
+          (((if vX p.1.1 ∈ S then 1 else 0) - (if vZ p.1.1 ∈ S then 1 else 0)) *
+            ((if vX p.1.2 ∈ S then 1 else 0) - (if vY p.1.2 ∈ S then 1 else 0))) -
+        2 * ∑ b : Fin (n / 4), if a = some b then
+          ((if vX b ∈ S then 1 else 0) - (if vZ b ∈ S then 1 else 0)) *
+            ((if vX b ∈ S then 1 else 0) - (if vY b ∈ S then 1 else 0)) else 0 :=
+  hardGraph_cut hM U a S
+
+-- Every hard graph satisfies the promise at the flag `a.isSome`.
+example {n M : ℕ} (hM : 1 ≤ M) (U : Pairs (n / 4) → Fin (M + 1)) (a : Option (Fin (n / 4))) :
+    DeficitPromise (hardGraph hM U a) a.isSome :=
+  hardGraph_deficitPromise hM U a
+
+-- The minimum-cut value on the promise.
+example {n M : ℕ} (hn : 8 ≤ n) (hM : 1 ≤ M) {G : CapacityGraph (Fin n) (13 * M)} {b : Bool}
+    (hG : DeficitPromise G b) {S : Finset (Fin n)} (hS : IsMinCut G.toWeighted S) :
+    G.cut S = if b then (10 * M + 1) * (n - 1) - 2 else (10 * M + 1) * (n - 1) :=
+  deficitPromise_minCut_value hn hM hG hS
+
+-- Diagonal phases from off-diagonal energy, with a universal constant.
+example : ∃ C : ℝ, 0 < C ∧ ∀ (ι : Type) [Fintype ι] [DecidableEq ι] (p q : ℕ) [NeZero q],
+    2 ≤ q → ∀ (u v : ι → Fin p → ZMod q) (J : ℝ), 1 ≤ J →
+    (∀ S : Finset ι, ∑ i ∈ S, ∑ j ∈ S,
+      (if i ≠ j then ‖1 - (ZMod.stdAddChar (u i ⬝ᵥ v j) : ℂ)‖ ^ 2 else 0) ≤ J * S.card) →
+    ∑ i, ‖1 - (ZMod.stdAddChar (u i ⬝ᵥ v i) : ℂ)‖ ^ 2 ≤ C * J * p * Real.log q :=
+  diagonal_phase_le
+
+-- The hybrid, for an arbitrary amplitude supported on `G`.
+example {𝕋 Lab ι X : Type} [AddCommGroup 𝕋] [Fintype 𝕋] [Fintype Lab] [Fintype ι] [Fintype X]
+    [DecidableEq X] (D : PhaseModel 𝕋 Lab ι) (G : Set 𝕋) (gate : ℕ → Matrix X X ℂ)
+    (hgate : ∀ k, gate k ∈ Matrix.unitaryGroup X ℂ) (lab : ℕ → X → Lab) (ψ₀ : 𝕋 → X → ℂ)
+    (hψ₀ : ∀ η, η ∉ G → ψ₀ η = 0) (T : ℕ) (K : ℝ)
+    (hK : ∀ η, ∀ z ∈ D.reach G T η, ∀ z' ∈ D.reach G T η, qNormSq (z - z') ≤ K) :
+    ∃ c : 𝕋 → ι → ℂ, (∀ η i, ‖c η i‖ ≤ 1) ∧
+      ∑ i, ∑ η, qNormSq (D.run gate lab (some i) ψ₀ T η - c η i • D.run gate lab none ψ₀ T η) ≤
+        T * K * ∑ η, qNormSq (ψ₀ η) :=
+  convex_hybrid D gate lab G ψ₀ hgate hψ₀ T K hK
+
+-- One native query is two phase queries around a fixed gate, on every state.
+example {I W : Type} [Fintype I] [DecidableEq I] [Fintype W] [DecidableEq W] {q : ℕ} [NeZero q]
+    (a : I → Fin q) (ψ : QBasis I (Fin q) W → ℂ) :
+    regF *ᵥ (oracleMat a *ᵥ ψ) =
+      phaseDiag a *ᵥ (midGate *ᵥ (phaseDiag (fun i => -a i) *ᵥ (regF *ᵥ ψ))) :=
+  regF_oracle a ψ
+
+-- The compiled circuit holds the algorithm's actual state on the hard graph.
+example {n M : ℕ} {Work : Type} [Fintype Work] [DecidableEq Work] (hM : 1 ≤ M)
+    (A : CutQAlg n (13 * M) Bool Work) (u : Pairs (n / 4) → Fin (M + 1))
+    (c : Option (Fin (n / 4))) (t : ℕ) :
+    physRun (hardModel n M) (nativeGate A) nativeLab (nativeInit A) (castT u) c (2 * t) =
+      regF *ᵥ A.state (capacityRead (hardGraph hM u c)) t :=
+  physRun_even hM A u c t
+
+-- A library algorithm is the width-one schedule, with the same state and the same output law.
+example {I A O Work : Type} [Fintype I] [DecidableEq I] [Fintype A] [DecidableEq A] [Fintype Work]
+    [DecidableEq Work] [DecidableEq O] (M : QAlg I A O Work) (a : I → A) (r : ℕ) (o : O) :
+    (ofQAlg M).prob a (fun _ => 1) r o = M.prob a r o :=
+  BatchAlg.prob_ofQAlg M a r o
+
+-- A batch of native queries is two phase layers around a fixed gate, on every state.
+example {I Work : Type} [Fintype I] [DecidableEq I] [Fintype Work] [DecidableEq Work] {q B : ℕ}
+    [NeZero q] (a : I → Fin q) (w : ℕ) (ψ : BBasis I (Fin q) Work B → ℂ) :
+    bF *ᵥ (batchOracle a w *ᵥ ψ) =
+      bPhaseDiag a w *ᵥ (bMid w *ᵥ (bPhaseDiag (fun i => -a i) w *ᵥ (bF *ᵥ ψ))) :=
+  batchF_oracle a w ψ
+
+-- The batched tradeoff, with `Paid` and `logSize` unfolded.
+example : ∃ (C c₀ : ℝ) (n₀ : ℕ), 0 < C ∧ 0 < c₀ ∧
+    ∀ (n M : ℕ), n₀ ≤ n → c₀ * Real.log (2 * (n : ℝ)) ≤ M → M ≤ n →
+    ∀ (B R T : ℕ) (wd : ℕ → ℕ), (∀ r < R, 1 ≤ wd r ∧ wd r ≤ B) →
+      ∑ r ∈ Finset.range R, wd r = T →
+    ∀ (Work : Type) [Fintype Work] [DecidableEq Work]
+      (A : BatchAlg (Finset (Fin n)) (CutAnswer n (13 * M)) Bool Work B),
+      (∀ (G : CapacityGraph (Fin n) (13 * M)) (b : Bool),
+        DeficitPromise G b → (2 / 3 : ℝ) ≤ A.prob (capacityRead G) wd R b) →
+      (n : ℝ) ≤ C * R * T * Real.log (2 * (n : ℝ)) *
+        (1 + T * Real.log (2 * (n : ℝ)) / (M : ℝ) ^ 2) :=
+  weightedGlobalMinCut_batched_lower
+
+-- The plan's sequential target.
+example : SequentialTarget := sequentialTarget
+
+-- A batched solver of a minimum shore alone pays the same bound.
+open scoped Classical in
+example : ∃ (C c₀ : ℝ) (n₀ : ℕ), 0 < C ∧ 0 < c₀ ∧
+    ∀ (n M : ℕ), n₀ ≤ n → c₀ * logSize n ≤ M → M ≤ n →
+    ∀ (B R T : ℕ) (wd : ℕ → ℕ), (∀ r < R, 1 ≤ wd r ∧ wd r ≤ B) →
+      ∑ r ∈ Finset.range R, wd r = T →
+    ∀ (Work : Type) [Fintype Work] [DecidableEq Work]
+      (A : BatchAlg (Finset (Fin n)) (CutAnswer n (13 * M)) (Finset (Fin n)) Work B),
+      (∀ G : CapacityGraph (Fin n) (13 * M), 1 - (1 / 3 : ℝ) ≤
+        goodProb A.readout (fun S => IsMinCut G.toWeighted S) (A.state (capacityRead G) wd R)) →
+      Paid C n M R T :=
+  batched_shore_lower
+
+-- The main theorem of the first milestone, with `logSize` unfolded.
+example : ∃ (C : ℝ) (n₀ : ℕ), 0 < C ∧ ∀ n : ℕ, n₀ ≤ n →
+    ∀ (T : ℕ) (Work : Type) [Fintype Work] [DecidableEq Work]
+      (A : CutQAlg n (13 * n) Bool Work),
+      (∀ (G : CapacityGraph (Fin n) (13 * n)) (b : Bool),
+        DeficitPromise G b → (2 / 3 : ℝ) ≤ A.prob (capacityRead G) T b) →
+      (n : ℝ) ≤ C * (T : ℝ) ^ 2 * Real.log (2 * (n : ℝ)) :=
+  linearWeight_lower
+
+-- The same bound for the relation `Good` of the upper bound `Target`.
+open scoped Classical in
+example : ∃ (C : ℝ) (n₀ : ℕ), 0 < C ∧ ∀ n : ℕ, n₀ ≤ n →
+    ∀ (T : ℕ) (Work : Type) [Fintype Work] [DecidableEq Work]
+      (A : CutQAlg n (13 * n) (Finset (Fin n) × CutAnswer n (13 * n)) Work),
+      SolvesWithErrorOn A T capacityRead CutQueryComplexity.Quantum.WeightedGlobalMinCut.Good
+        (1 / 3) →
+      (n : ℝ) ≤ C * (T : ℝ) ^ 2 * logSize n :=
+  weightedGlobalMinCut_lower_linear
+
+-- The query complexity.
+open scoped Classical in
+example : ∃ (c : ℝ) (n₀ : ℕ), 0 < c ∧ ∀ n : ℕ, n₀ ≤ n →
+    ((⌈c * Real.sqrt ((n : ℝ) / logSize n)⌉₊ : ℕ) : WithTop ℕ) ≤
+      quantumComplexity (capacityRead (n := n) (W := 13 * n))
+        CutQueryComplexity.Quantum.WeightedGlobalMinCut.Good (1 / 3) :=
+  weightedGlobalMinCut_complexity_lower
+
+end QuantumWeightedGlobalMinCutLower
+
+section QuantumSimpleGlobalMinCutLower
+
+open CutQueryComplexity QuantumQueryComplexity
+open CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower
+open scoped Matrix
+
+-- The exact signed cut of the three-layer hard graph.
+example {N : ℕ} (H : Quantum.SimpleGlobalMinCut.Lower.UPair (N / 6) → Fin 3)
+    (c : Option (Fin (N / 6))) (S : Finset (Fin N)) :
+    (((CutQueryComplexity.SimpleGraph.toCapacity
+        (Quantum.SimpleGlobalMinCut.Lower.hardSimple N H c)).cut S : ℕ) : ℤ) =
+      Quantum.SimpleGlobalMinCut.Lower.baseCut S +
+        2 * ∑ i, ∑ j, Quantum.SimpleGlobalMinCut.Lower.Bmat H c i j *
+          ∑ a : Fin 3, Quantum.SimpleGlobalMinCut.Lower.xbit S (.inl (a, i)) *
+            (Quantum.SimpleGlobalMinCut.Lower.xbit S (.inl (a, j)) -
+              Quantum.SimpleGlobalMinCut.Lower.xbit S (.inl (a + 1, j))) :=
+  Quantum.SimpleGlobalMinCut.Lower.hardGraph_cut H c S
+
+-- The two minimum-cut values, at every `N` with `1 ≤ N / 6`.
+example {N : ℕ} (hN : 1 ≤ N / 6) (H : Quantum.SimpleGlobalMinCut.Lower.UPair (N / 6) → Fin 3)
+    (c : Option (Fin (N / 6))) :
+    (Quantum.SimpleGlobalMinCut.Lower.hardInput hN H c).val.Connected ∧
+    mincutValue (CutQueryComplexity.SimpleGraph.toWeighted
+        (Quantum.SimpleGlobalMinCut.Lower.hardSimple N H c)) =
+      ((if c.isSome then 4 * (N / 6) + N % 6 - 1 else 4 * (N / 6) + N % 6 + 1 : ℕ) : ℝ) :=
+  ⟨(Quantum.SimpleGlobalMinCut.Lower.hardInput hN H c).2,
+    Quantum.SimpleGlobalMinCut.Lower.hardInput_mincutValue hN H c⟩
+
+-- The generic compiler, for any phase model and any native algorithm.
+example {I W O κ ι : Type} [Fintype I] [DecidableEq I] [Fintype W] [DecidableEq W]
+    [Fintype κ] [DecidableEq κ] {q : ℕ} [NeZero q]
+    (D : PhaseModel (κ → ZMod q) (Option I × ZMod q) ι) (A : QAlg I (Fin q) O W)
+    (U : κ → ZMod q) (c : Option ι) (a : I → Fin q)
+    (hphase : ∀ l, inPhase D U c l = phaseOf a l) (t : ℕ) :
+    physRun D (Quantum.SimpleGlobalMinCut.Lower.compGate A) Quantum.SimpleGlobalMinCut.Lower.compLab
+        (Quantum.SimpleGlobalMinCut.Lower.compInit A) U c (2 * t) = regF *ᵥ A.state a t :=
+  Quantum.SimpleGlobalMinCut.Lower.physRun_even_of D A U c a hphase t
+
+-- The law of one pair and its affinity with a translate.
+example {q : ℕ} [NeZero q] (hq : 3 ≤ q) (y u : Bool → ZMod q) :
+    Quantum.SimpleGlobalMinCut.Lower.pairF y ^ 2 =
+        Complex.normSq (1 + (ZMod.stdAddChar (-y false) : ℂ) + ZMod.stdAddChar (-y true)) /
+          (3 * (q : ℝ) ^ 2) ∧
+    ∑ x : Bool → ZMod q, Quantum.SimpleGlobalMinCut.Lower.pairF x *
+        Quantum.SimpleGlobalMinCut.Lower.pairF (x - u) ≤
+      Real.exp (-(‖1 - (ZMod.stdAddChar (u false) : ℂ)‖ ^ 2 +
+        ‖1 - (ZMod.stdAddChar (u true) : ℂ)‖ ^ 2) / 144) :=
+  ⟨Quantum.SimpleGlobalMinCut.Lower.pairF_sq (by omega) y,
+    Quantum.SimpleGlobalMinCut.Lower.pair_affinity_le hq u⟩
+
+-- On a legal input, every label's phase is that of the true cut table.
+example {N : ℕ} (H : Quantum.SimpleGlobalMinCut.Lower.UPair (N / 6) → Fin 3)
+    (c : Option (Fin (N / 6))) (l : Quantum.SimpleGlobalMinCut.Lower.SLab N) :
+    inPhase (Quantum.SimpleGlobalMinCut.Lower.simpleModel N)
+        (Quantum.SimpleGlobalMinCut.Lower.castH H) c l =
+      phaseOf (simpleRead (Quantum.SimpleGlobalMinCut.Lower.hardSimple N H c)) l :=
+  Quantum.SimpleGlobalMinCut.Lower.inPhase_simple H c l
+
+-- The good set has almost all the mass of the transformed legal amplitude.
+open scoped Classical in
+example {N : ℕ} (hN : 6 ≤ N) (L : ℕ) :
+    ∑ ξ ∈ Finset.univ.filter
+        (fun ξ : Quantum.SimpleGlobalMinCut.Lower.STorus N =>
+          ξ ∉ Quantum.SimpleGlobalMinCut.Lower.goodSet N L),
+      Complex.normSq (torusF Quantum.SimpleGlobalMinCut.Lower.gS ξ) ≤ 1 / 10000 :=
+  Quantum.SimpleGlobalMinCut.Lower.mass_not_good hN L
+
+-- The legal native readout law: the compiled phase model averages the actual hard graphs.
+open scoped Classical in
+example {N : ℕ} (hN : 6 ≤ N) {W : Type} [Fintype W] [DecidableEq W] (A : CutQAlg N 1 Bool W)
+    (T : ℕ) (c : Option (Fin (N / 6))) :
+    (∑ η : Quantum.SimpleGlobalMinCut.Lower.STorus N, qProb A.readout
+      (regFᴴ *ᵥ (Quantum.SimpleGlobalMinCut.Lower.simpleModel N).run
+        (Quantum.SimpleGlobalMinCut.Lower.compGate A) Quantum.SimpleGlobalMinCut.Lower.compLab c
+        (fun ξ x => torusF Quantum.SimpleGlobalMinCut.Lower.gS ξ *
+          Quantum.SimpleGlobalMinCut.Lower.compInit A x) (2 * T) η) true) =
+      (1 / 3 : ℝ) ^ Fintype.card (Quantum.SimpleGlobalMinCut.Lower.UPair (N / 6)) *
+        ∑ H : Quantum.SimpleGlobalMinCut.Lower.UPair (N / 6) → Fin 3,
+          A.prob (simpleRead (Quantum.SimpleGlobalMinCut.Lower.hardSimple N H c)) T true :=
+  Quantum.SimpleGlobalMinCut.Lower.uniform_readout hN A T c
+
+-- The terminal diameter, with the diagonal lemma discharged: both histories start in the good
+-- set and end at the same point.
+open scoped Classical in
+example : ∃ C₀ : ℝ, 0 < C₀ ∧ ∀ N ≥ 12, ∀ (L : ℕ)
+    (η : Quantum.SimpleGlobalMinCut.Lower.STorus N) (z z' : Fin (N / 6) → ℂ),
+    z ∈ (Quantum.SimpleGlobalMinCut.Lower.simpleModel N).reach
+      (Quantum.SimpleGlobalMinCut.Lower.goodSet N L) L η →
+    z' ∈ (Quantum.SimpleGlobalMinCut.Lower.simpleModel N).reach
+      (Quantum.SimpleGlobalMinCut.Lower.goodSet N L) L η →
+    qNormSq (z - z') ≤ C₀ * (2592 * ((L : ℝ) + Real.log (2 * (N : ℝ)))) *
+      ((2 * (L * 3) : ℕ) : ℝ) * Real.log (Quantum.SimpleGlobalMinCut.Lower.qS N : ℕ) := by
+  obtain ⟨C₀, hpos, hdiag⟩ := diagonal_phase_le
+  exact ⟨C₀, hpos, fun N hN L η z z' hz hz' =>
+    Quantum.SimpleGlobalMinCut.Lower.typical_diameter hdiag hN L η hz hz'⟩
+
+-- The main theorem, with `Target`, `relBound` and `cubicCost` unfolded.
+open scoped Classical in
+example : ∃ (C : ℝ) (N₀ : ℕ), 0 < C ∧ ∀ N ≥ N₀,
+    (∀ (T : ℕ) (Work : Type) [Fintype Work] [DecidableEq Work]
+      (A : CutQAlg N 1 (CutAnswer N 1) Work),
+      SolvesWithErrorOn A T (fun G : {G : _root_.SimpleGraph (Fin N) // G.Connected} =>
+          simpleRead G.val)
+        (fun G y => (y.val : ℝ) = mincutValue (CutQueryComplexity.SimpleGraph.toWeighted G.val))
+        (1 / 3 : ℝ) → (N : ℝ) ≤ C * (T : ℝ) ^ 3 * Real.log (2 * (N : ℝ))) ∧
+    (∀ (T : ℕ) (Work : Type) [Fintype Work] [DecidableEq Work]
+      (A : CutQAlg N 1 (Finset (Fin N)) Work),
+      SolvesWithErrorOn A T (fun G : {G : _root_.SimpleGraph (Fin N) // G.Connected} =>
+          simpleRead G.val)
+        (fun G S => IsMinCut (CutQueryComplexity.SimpleGraph.toWeighted G.val) S)
+        (1 / 3 : ℝ) → (N : ℝ) ≤ C * (T : ℝ) ^ 3 * Real.log (2 * (N : ℝ))) :=
+  Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_lower
+
+-- The relation `Good` of the upper bound, at capacity one.
+open scoped Classical in
+example : ∃ (C : ℝ) (N₀ : ℕ), 0 < C ∧ ∀ N ≥ N₀,
+    ∀ (T : ℕ) (Work : Type) [Fintype Work] [DecidableEq Work]
+      (A : CutQAlg N 1 (Finset (Fin N) × CutAnswer N 1) Work),
+      SolvesWithErrorOn A T (Quantum.SimpleGlobalMinCut.Lower.read N)
+        (fun G out => Quantum.WeightedGlobalMinCut.Good
+          (CutQueryComplexity.SimpleGraph.toCapacity G.val) out) (1 / 3 : ℝ) →
+      Quantum.SimpleGlobalMinCut.Lower.cubicCost C N T :=
+  Quantum.SimpleGlobalMinCut.Lower.simpleGood_lower
+
+-- The query complexities of the value and of the shore.
+open scoped Classical in
+example : ∃ (C : ℝ) (N₀ : ℕ), 0 < C ∧ ∀ N ≥ N₀,
+    ((⌊((N : ℝ) / (C * Real.log (2 * (N : ℝ)))) ^ (1 / 3 : ℝ)⌋₊ : ℕ) : WithTop ℕ) ≤
+        quantumComplexity (Quantum.SimpleGlobalMinCut.Lower.read N)
+          (Quantum.SimpleGlobalMinCut.Lower.valueGood N) (1 / 3) ∧
+    ((⌊((N : ℝ) / (C * Real.log (2 * (N : ℝ)))) ^ (1 / 3 : ℝ)⌋₊ : ℕ) : WithTop ℕ) ≤
+        quantumComplexity (Quantum.SimpleGlobalMinCut.Lower.read N)
+          (Quantum.SimpleGlobalMinCut.Lower.shoreGood N) (1 / 3) :=
+  Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_complexity_lower
+
+-- The batched bound for the value and for the shore, with one constant.
+open scoped Classical in
+example : ∃ (C : ℝ) (N₀ : ℕ), 0 < C ∧ ∀ N ≥ N₀,
+    (∀ (B R T : ℕ) (wd : ℕ → ℕ), (∀ r < R, 1 ≤ wd r ∧ wd r ≤ B) →
+      ∑ r ∈ Finset.range R, wd r = T →
+      ∀ (Work : Type) [Fintype Work] [DecidableEq Work]
+        (A : Quantum.WeightedGlobalMinCut.Lower.BatchAlg (Finset (Fin N)) (CutAnswer N 1)
+          (CutAnswer N 1) Work B),
+        Quantum.WeightedGlobalMinCut.Lower.BatchSolves A wd R
+          (Quantum.SimpleGlobalMinCut.Lower.read N)
+          (Quantum.SimpleGlobalMinCut.Lower.valueGood N) (1 / 3 : ℝ) →
+        (N : ℝ) ≤ C * R * (T : ℝ) ^ 2 * Real.log (2 * (N : ℝ))) ∧
+    (∀ (B R T : ℕ) (wd : ℕ → ℕ), (∀ r < R, 1 ≤ wd r ∧ wd r ≤ B) →
+      ∑ r ∈ Finset.range R, wd r = T →
+      ∀ (Work : Type) [Fintype Work] [DecidableEq Work]
+        (A : Quantum.WeightedGlobalMinCut.Lower.BatchAlg (Finset (Fin N)) (CutAnswer N 1)
+          (Finset (Fin N)) Work B),
+        Quantum.WeightedGlobalMinCut.Lower.BatchSolves A wd R
+          (Quantum.SimpleGlobalMinCut.Lower.read N)
+          (Quantum.SimpleGlobalMinCut.Lower.shoreGood N) (1 / 3 : ℝ) →
+        (N : ℝ) ≤ C * R * (T : ℝ) ^ 2 * Real.log (2 * (N : ℝ))) :=
+  Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_batched_lower
+
+end QuantumSimpleGlobalMinCutLower
+
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.hasDualOn_or
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.hasDualOn_mongeDecide
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.exactFromApprox_upper
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.exists_layers
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.hashPhase_spec
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.spectralPhase_spec
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.approxTree_spec
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.approxCuts_upper
+#audit_cut_decl CutQueryComplexity.Quantum.seqAlg_prob
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.weightedGlobalMinCut_explicit
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.weightedGlobalMinCut_upper
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.weightedGlobalMinCut_complexity
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.hardGraph_cut
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.hardGraph_deficitPromise
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.deficitPromise_minCut_value
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.diagonal_phase_le
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.convex_hybrid
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.regF_oracle
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.torus_transfer
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.physRun_even
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.hard_diameter
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.linearWeight_lower
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_lower_linear
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_complexity_lower
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batch_hybrid
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batchOracle_mem
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchAlg.state_ofQAlg
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchAlg.prob_ofQAlg
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batchF_oracle
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.physB_even
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batch_phase_decision_lower
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.uF_affinity
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.mass_cmpW
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.mass_not_goodH
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.compat_bounds
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.hereditary_H
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.copy_diameter
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.tradeoff_core
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_batched_lower
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.BatchAlg.postShore_prob
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.sequentialTarget
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batched_value_lower
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batched_good_lower
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.batched_shore_lower
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_tradeoff_complexity
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_complexity_quarter
+#audit_cut_decl CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_complexity_sqrt
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.hardGraph_cut
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.hardInput_mincutValue
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.hardInput_isMinCut_value
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.physRun_even_of
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.phase_decision_lower
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.pair_affinity_le
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.inPhase_simple
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.mass_not_good
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.enS_le_thr
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.typical_diameter
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.uniform_readout
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.decision_cubic
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_lower
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_lower_allGraphs
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGood_lower
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_complexity_lower
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.batch_decision_bound
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_batched_lower
+#audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGood_batched_lower

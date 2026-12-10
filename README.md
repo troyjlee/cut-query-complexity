@@ -74,7 +74,9 @@ certificates rule out only unweighted competitors.
 The weighted quantum cells come from running a classical
 algorithm. The library's quantum model has finitely many answers per query, so
 they are not stated in Lean. For integral weights at most `W` they are proved,
-with `O(n log W)` queries.
+with `O(n log W)` queries. For global minimum cut with integral weights at most `W`,
+[\[QGMC\]][QGMC] gives `O(√n log⁵(n(W+1)))` queries, tight up to logarithmic factors for `W`
+between about `(n log n)^{1/4}` and `poly(n)` (see [Undirected graphs](#undirected-graphs)).
 
 ### Reductions
 
@@ -126,6 +128,13 @@ the theorem or section; — marks an argument given in the library itself.
 | Randomized weighted global minimum cut, failure `≤ 1/3` | `WeightedMinCut.Endpoint.weighted_global` | `10⁹ n log(2n)²` queries | [\[MN20\]][MN20] Thm. 1.2 |
 | Randomized minimum cut of a simple graph, success `≥ 2/3` | `StarContraction2022.Randomized.exists_uniform_linear_program` | `O(n)` queries | [\[AEG+22\]][AEG+22] Thm. 1.1 |
 | Quantum minimum cut of a simple graph, success `≥ 2/3` | `StarContraction2022.Quantum.Global.public_log_five_endpoint` | `O(√n L(n)⁵)` queries | [\[AEG+22\]][AEG+22] Thm. 1.3 |
+| Quantum exact weighted global minimum cut given an explicit graph `H` with `0.97 c_G ≤ c_H ≤ 1.03 c_G` on every shore (integral capacities at most `W`): a minimum shore and its exact value, success `≥ 9/10`. The approximation step is the next row; their composition is the row after | `Quantum.WeightedGlobalMinCut.exactFromApprox_upper` | `O(√n L³)` native queries, `L = 1 + ⌈log₂(2n(W+1))⌉` | [\[QGMC\]][QGMC] Thm. 27; plan [`docs/QUANTUM_WEIGHTED_GLOBAL_MINCUT_PLAN.md`](docs/QUANTUM_WEIGHTED_GLOBAL_MINCUT_PLAN.md) |
+| Quantum approximation of every cut of a weighted graph (integral capacities at most `W`): one capacity graph `H` with `0.97 c_G ≤ c_H ≤ 1.03 c_G` on every shore, success `≥ 99/100` | `Quantum.WeightedGlobalMinCut.approxCuts_upper` | `O(√n L⁵)` native queries | [\[QGMC\]][QGMC] Thm. 16; plan [`docs/QUANTUM_WEIGHTED_GLOBAL_MINCUT_PLAN.md`](docs/QUANTUM_WEIGHTED_GLOBAL_MINCUT_PLAN.md) |
+| Quantum weighted global minimum cut (integral capacities at most `W`): a minimum shore and its exact value, success `≥ 2/3` (in fact `≥ 89/100`); one algorithm runs the approximation, then the exact search selected by its output, without intermediate measurement (`Quantum.seqAlg_prob`) | `Quantum.WeightedGlobalMinCut.weightedGlobalMinCut_upper` | `O(√n L⁵)` native queries (`weightedGlobalMinCut_explicit`: `(2⁸⁴ + 8192·83329 + 1) √n L⁵`) | [\[QGMC\]][QGMC] Thm. 1; plan [`docs/QUANTUM_WEIGHTED_GLOBAL_MINCUT_PLAN.md`](docs/QUANTUM_WEIGHTED_GLOBAL_MINCUT_PLAN.md) |
+| Quantum **lower bound** for weighted global minimum cut at capacity `13n`, on complete graphs with edge weights in `[8n, 13n]`: any native algorithm returning a minimum shore and its exact value with error `≤ 1/3` (also the decision version: all degrees `d`, or one vertex of degree `d - 2`) | `Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_lower_linear`, `linearWeight_lower`, `weightedGlobalMinCut_complexity_lower` | `Ω(√(n / log n))` native queries (`n ≤ C T² log(2n)`) | [\[QGMC\]][QGMC] Thm. 2 at `M = n`, sequential queries; plan [`docs/QUANTUM_WEIGHTED_GLOBAL_MINCUT_LOWER_PLAN.md`](docs/QUANTUM_WEIGHTED_GLOBAL_MINCUT_LOWER_PLAN.md) |
+| Quantum **lower bound** for weighted global minimum cut at capacity `13M`, for all `c₀ log n ≤ M ≤ n`: any native algorithm making `T` queries in `R` batches that returns the exact value, a minimum shore, or both with error `≤ 1/3` (also the decision version) | `Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_batched_lower`, `sequentialTarget`, `batched_value_lower`, `batched_shore_lower`, `batched_good_lower`, `weightedGlobalMinCut_tradeoff_complexity`, `weightedGlobalMinCut_complexity_quarter`, `weightedGlobalMinCut_complexity_sqrt` | `n ≤ C R T λ (1 + T λ / M²)`, `λ = log 2n`, for universal `C, c₀ > 0` and `n₀` and every `n ≥ n₀`; sequentially `Ω(min(√(n/λ), (nM²/λ²)^{1/3}))`, so `Ω(√(n/λ))` at `M = ⌈(nλ)^{1/4}⌉` | [\[QGMC\]][QGMC] Thm. 2; plan [`docs/QUANTUM_WEIGHTED_GLOBAL_MINCUT_LOWER_PLAN.md`](docs/QUANTUM_WEIGHTED_GLOBAL_MINCUT_LOWER_PLAN.md) |
+| Quantum **lower bound** for global minimum cut of connected simple graphs: any native algorithm finding the exact value, or a minimum shore, with error `≤ 1/3` (also on all simple graphs, and for shore and value together) | `Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_lower`, `simpleGlobalMinCut_lower_allGraphs`, `simpleGood_lower`, `simpleGlobalMinCut_complexity_lower` | `Ω((N / log N)^{1/3})` native queries (`N ≤ C T³ log(2N)`) | [\[QGMC\]][QGMC] Thm. 3, sequential queries; plan [`docs/QUANTUM_SIMPLE_GLOBAL_MINCUT_LOWER_PLAN.md`](docs/QUANTUM_SIMPLE_GLOBAL_MINCUT_LOWER_PLAN.md) |
+| Quantum **lower bound** for global minimum cut of connected simple graphs: any native algorithm making `T` queries in `R` batches of fixed positive widths that finds the exact value, a minimum shore, or both, with error `≤ 1/3` on every connected simple graph | `Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_batched_lower`, `simpleGood_batched_lower` | `N ≤ C R T² log(2N)`, for universal `C > 0` and `N₀` and every `N ≥ N₀` | [\[QGMC\]][QGMC] Thm. 3; plan [`docs/QUANTUM_SIMPLE_GLOBAL_MINCUT_LOWER_PLAN.md`](docs/QUANTUM_SIMPLE_GLOBAL_MINCUT_LOWER_PLAN.md) |
 | Deterministic weighted global minimum cut | `DetMinCut.deterministic_mincut_log5` | `O(n^{3/2} L(n)⁵)` queries | [\[P1\]][P1] Thm. 4 |
 | Deterministic weighted global minimum cut with the Räcke–Shah hierarchy | `DetMinCut.deterministic_mincut_log3loglog2` | `O(n^{3/2} L(n)³ L(L(n))²)`, i.e. `O(n^{3/2} log³ n (log log n)²)` queries | [\[P1\]][P1] Thm. 4 |
 | The same bound by the two-stage composition: connectivity test, Theorem 5 at `α = ⌊√n⌋`, conversion of the learned tree on the safe quotient, skeleton search, pull-back | `TreeCutSparsifier.deterministic_mincut_two_stage` | `O(n^{3/2} L(n)³ L(L(n))²)` queries | [\[P1\]][P1] Thm. 4 |
@@ -203,6 +212,8 @@ sparsifier. The checks files restate many more intermediate endpoints.
 - \[PRW24\] O. Plevrakis, S. Ragavan, and S. M. Weinberg. On the cut-query
   complexity of approximating max-cut. ICALP 2024;
   [arXiv:2211.04506](https://arxiv.org/abs/2211.04506).
+- \[QGMC\] T. Lee. Quantum cut query bounds for global minimum cut. In
+  preparation.
 
 [P1]: https://arxiv.org/abs/2611.03107
 [P2]: papers/P2/deterministic-st-all-pairs-minimum-cuts.pdf
@@ -216,6 +227,7 @@ sparsifier. The checks files restate many more intermediate endpoints.
 [LSZ21]: https://arxiv.org/abs/2007.08285
 [MN20]: https://arxiv.org/abs/1911.01651
 [PRW24]: https://arxiv.org/abs/2211.04506
+[QGMC]: #references
 
 ## Papers
 
@@ -278,7 +290,7 @@ python3 scripts/check-axiom-audit.py
 ```
 
 The two checks files audit disjoint module lists. Together they check every
-declaration of 772 modules transitively and fix the statements of 4,987 named
+declaration of 816 modules transitively and fix the statements of 5,354 named
 declarations, allowing only `propext`, `Classical.choice`, and `Quot.sound`.
 The downstream check builds a separate Lake project against the library. The
 audit probes confirm that the audit rejects `sorry`, new axioms, and invalid
