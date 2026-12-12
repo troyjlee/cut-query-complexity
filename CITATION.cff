@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this library, please cite it using this metadata and the release or commit used."
 title: "Cut query complexity in Lean"
 type: software
-version: 0.2.0
+version: 0.3.0
 doi: 10.5281/zenodo.25043701
-date-released: 2026-12-10
+date-released: 2026-12-12
 identifiers:
   - type: doi
     value: 10.5281/zenodo.25043701
@@ -39,6 +39,7 @@ abstract: >-
   access a graph only through cut queries. It proves query bounds for weighted
   cut sparsification, randomized, deterministic, and quantum global minimum
   cut, minimum-cut certificates, all-pairs minimum cuts and Gomory–Hu
-  reductions, and directed minimum cuts and certificates. Every algorithm is an
+  reductions, directed minimum cuts and certificates, and a randomized lower
+  bound for minimum cut with matrix-vector queries. Every algorithm is an
   explicit query program whose budget, error probability, and output contract
   are proved, and an axiom audit checks each audited declaration.

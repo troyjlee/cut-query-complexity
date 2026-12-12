@@ -1,5 +1,14 @@
 import CutQueryComplexity.BoundedFlowMinCut.Endpoint
 import CutQueryComplexity.Classical
+import CutQueryComplexity.MatVecLowerBound.Spec
+import CutQueryComplexity.MatVecLowerBound.Averaging
+import CutQueryComplexity.MatVecLowerBound.Relabel
+import CutQueryComplexity.MatVecLowerBound.Gadget
+import CutQueryComplexity.MatVecLowerBound.FinGadget
+import CutQueryComplexity.MatVecLowerBound.Simulation
+import CutQueryComplexity.MatVecLowerBound.Reduction
+import CutQueryComplexity.MatVecLowerBound.Endpoint
+import CutQueryComplexity.MatVecLowerBound.Expected
 import CutQueryComplexity.GlobalSTReduction.Main
 import CutQueryComplexity.Directed
 import CutQueryComplexity.DirectedCertificate

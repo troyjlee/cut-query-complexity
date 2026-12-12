@@ -15,7 +15,9 @@ unweighted or weighted graphs, in the deterministic, certificate, randomized,
 and quantum models. 42 of these 48 bounds are proved in Lean.
 
 The library builds on [QuantumQueryComplexity](https://github.com/troyjlee/quantum-query-complexity)
-for the quantum query model and on Mathlib.
+for the quantum query model, on
+[CommunicationComplexity](https://github.com/troyjlee/communication-complexity) for the
+randomized communication complexity of disjointness, and on Mathlib.
 
 ## Main results
 
@@ -135,6 +137,7 @@ the theorem or section; — marks an argument given in the library itself.
 | Quantum **lower bound** for weighted global minimum cut at capacity `13M`, for all `c₀ log n ≤ M ≤ n`: any native algorithm making `T` queries in `R` batches that returns the exact value, a minimum shore, or both with error `≤ 1/3` (also the decision version) | `Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMinCut_batched_lower`, `sequentialTarget`, `batched_value_lower`, `batched_shore_lower`, `batched_good_lower`, `weightedGlobalMinCut_tradeoff_complexity`, `weightedGlobalMinCut_complexity_quarter`, `weightedGlobalMinCut_complexity_sqrt` | `n ≤ C R T λ (1 + T λ / M²)`, `λ = log 2n`, for universal `C, c₀ > 0` and `n₀` and every `n ≥ n₀`; sequentially `Ω(min(√(n/λ), (nM²/λ²)^{1/3}))`, so `Ω(√(n/λ))` at `M = ⌈(nλ)^{1/4}⌉` | [\[QGMC\]][QGMC] Thm. 2; plan [`docs/QUANTUM_WEIGHTED_GLOBAL_MINCUT_LOWER_PLAN.md`](docs/QUANTUM_WEIGHTED_GLOBAL_MINCUT_LOWER_PLAN.md) |
 | Quantum **lower bound** for global minimum cut of connected simple graphs: any native algorithm finding the exact value, or a minimum shore, with error `≤ 1/3` (also on all simple graphs, and for shore and value together) | `Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_lower`, `simpleGlobalMinCut_lower_allGraphs`, `simpleGood_lower`, `simpleGlobalMinCut_complexity_lower` | `Ω((N / log N)^{1/3})` native queries (`N ≤ C T³ log(2N)`) | [\[QGMC\]][QGMC] Thm. 3, sequential queries; plan [`docs/QUANTUM_SIMPLE_GLOBAL_MINCUT_LOWER_PLAN.md`](docs/QUANTUM_SIMPLE_GLOBAL_MINCUT_LOWER_PLAN.md) |
 | Quantum **lower bound** for global minimum cut of connected simple graphs: any native algorithm making `T` queries in `R` batches of fixed positive widths that finds the exact value, a minimum shore, or both, with error `≤ 1/3` on every connected simple graph | `Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_batched_lower`, `simpleGood_batched_lower` | `N ≤ C R T² log(2N)`, for universal `C > 0` and `N₀` and every `N ≥ N₀` | [\[QGMC\]][QGMC] Thm. 3; plan [`docs/QUANTUM_SIMPLE_GLOBAL_MINCUT_LOWER_PLAN.md`](docs/QUANTUM_SIMPLE_GLOBAL_MINCUT_LOWER_PLAN.md) |
+| Randomized **lower bound** for weighted global minimum cut with matrix-vector queries (the set `x` is answered by `A_G 1_x`): for every `n ≥ n₀`, a family of connected graphs on `n` vertices with capacities at most `76 n²`, a list of at most `n/2` two-vertex shores containing a shore of every minimum cut, and one graph `H` with at most `2n` edges and `99 c_H ≤ 100 c_G ≤ 100 c_H`; any randomized algorithm returning the minimum cut value with error `≤ 1/3` on the family | `MatVecLowerBound.matVec_lower_bound` (statement `MatVecLowerBound.Target`); `matVec_lower_bound_expected` (statement `TargetExpected`, which implies `Target`); `exists_exact_solver`: `n` queries suffice | some run of positive probability makes `≥ κ n / log n` queries, for a universal `κ > 0`; also the expected number of queries is `≥ κ' n / log n` | [\[QGMC\]][QGMC] Thm. 45, by reduction from randomized disjointness (proved in CommunicationComplexity); plan [`docs/RANDOMIZED_MATVEC_MINCUT_LOWER_PLAN.md`](docs/RANDOMIZED_MATVEC_MINCUT_LOWER_PLAN.md) |
 | Deterministic weighted global minimum cut | `DetMinCut.deterministic_mincut_log5` | `O(n^{3/2} L(n)⁵)` queries | [\[P1\]][P1] Thm. 4 |
 | Deterministic weighted global minimum cut with the Räcke–Shah hierarchy | `DetMinCut.deterministic_mincut_log3loglog2` | `O(n^{3/2} L(n)³ L(L(n))²)`, i.e. `O(n^{3/2} log³ n (log log n)²)` queries | [\[P1\]][P1] Thm. 4 |
 | The same bound by the two-stage composition: connectivity test, Theorem 5 at `α = ⌊√n⌋`, conversion of the learned tree on the safe quotient, skeleton search, pull-back | `TreeCutSparsifier.deterministic_mincut_two_stage` | `O(n^{3/2} L(n)³ L(L(n))²)` queries | [\[P1\]][P1] Thm. 4 |
@@ -251,15 +254,16 @@ are verified in Lean 4 and whose prose proofs their author has not yet reviewed;
 
 ## Use in another Lean project
 
-Version `0.1.1` uses Lean **4.35.0-rc2**, Mathlib commit
-`065356127b1dc0016f66b7283ce0ce2c4055aa55`, and QuantumQueryComplexity `v0.1.0`.
+Version `0.3.0` uses Lean **4.35.0-rc2**, Mathlib commit
+`065356127b1dc0016f66b7283ce0ce2c4055aa55`, QuantumQueryComplexity `v0.1.0`, and
+CommunicationComplexity `v0.1.0` (new in `0.3.0`).
 Add this dependency to your `lakefile.toml`:
 
 ```toml
 [[require]]
 name = "CutQueryComplexity"
 git = "https://github.com/troyjlee/cut-query-complexity"
-rev = "v0.1.1"
+rev = "v0.3.0"
 ```
 
 Then run `lake update` and `lake exe cache get`. `import CutQueryComplexity`
@@ -285,13 +289,16 @@ lake exe cache get
 LEAN_NUM_THREADS=1 lake build
 lake env lean --trust=0 CutQueryComplexityChecks.lean
 lake env lean --trust=0 CutQueryComplexityChecks/Endpoints.lean
+lake env lean --trust=0 CutQueryComplexityChecks/MatVecLowerBound.lean
 python3 scripts/check-downstream.py
 python3 scripts/check-axiom-audit.py
 ```
 
-The two checks files audit disjoint module lists. Together they check every
+The checks files audit disjoint module lists. The first two check every
 declaration of 816 modules transitively and fix the statements of 5,354 named
-declarations, allowing only `propext`, `Classical.choice`, and `Quot.sound`.
+declarations; `CutQueryComplexityChecks/MatVecLowerBound.lean` checks the nine
+modules of the matrix-vector lower bound. All allow only `propext`,
+`Classical.choice`, and `Quot.sound`.
 The downstream check builds a separate Lake project against the library. The
 audit probes confirm that the audit rejects `sorry`, new axioms, and invalid
 module or pin lists. After `lake exe cache get`, a full build from a fresh

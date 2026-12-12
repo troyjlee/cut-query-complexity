@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.3.0
+
+- Randomized lower bound for minimum cut with matrix-vector queries:
+  `MatVecLowerBound.matVec_lower_bound : MatVecLowerBound.Target`. For every large `n`, some
+  family of connected graphs on `n` vertices with capacities at most `76 n²`, with a known list of
+  at most `n/2` candidate shores and a known graph `H` with at most `2n` edges and
+  `0.99 c_H ≤ c_G ≤ c_H` on every shore, forces every randomized algorithm with error `1/3` to make
+  `κ n / log n` queries on some run of positive probability. This is Theorem 45 of [QGMC];
+  `disjFamily_lower` states it for the explicit family. `exists_exact_solver` shows that `n`
+  queries suffice.
+- The same bound for the expected number of queries:
+  `MatVecLowerBound.matVec_lower_bound_expected : MatVecLowerBound.TargetExpected`, which implies
+  `Target` (`target_of_targetExpected`). The proof truncates the algorithm at ten times its largest
+  expected cost (Markov's inequality), reduces at error `13/30` (`exists_cost_publicCoin_of_error`)
+  and amplifies back to `1/3`.
+- The proof averages a randomized tree into a deterministic one for each input distribution
+  (`MatVecLowerBound.Averaging`), builds the gadget graphs (`Gadget`, `FinGadget`), simulates
+  matrix-vector queries by a two-party protocol (`Simulation`), and reduces from disjointness
+  (`Reduction`, `Endpoint`, `Expected`). The axiom audit
+  `CutQueryComplexityChecks/MatVecLowerBound.lean` covers the nine new modules; CI runs it.
+- New dependency: CommunicationComplexity `v0.1.0`
+  ([doi:10.5281/zenodo.25091159](https://doi.org/10.5281/zenodo.25091159)), for Yao's principle and
+  randomized disjointness. Same Lean and Mathlib.
+
 ## 0.2.0
 
 - Quantum weighted global minimum cut with integral capacities at most `W`:

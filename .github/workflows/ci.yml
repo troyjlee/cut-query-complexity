@@ -27,6 +27,8 @@ jobs:
         run: lake env lean --trust=0 CutQueryComplexityChecks.lean
       - name: Audit axioms of the endpoint modules
         run: lake env lean --trust=0 CutQueryComplexityChecks/Endpoints.lean
+      - name: Audit axioms of the matrix-vector lower bound
+        run: lake env lean --trust=0 CutQueryComplexityChecks/MatVecLowerBound.lean
       - name: Run the SMAWK and two-respecting regression checks
         run: |
           for test in tests/smawk/SMAWKCheck.lean tests/two-respecting/TreeCoverCheck.lean tests/two-respecting/TwoRespectingCheck.lean; do

@@ -192,6 +192,16 @@ native queries [QGMC], and `Quantum.WeightedGlobalMinCut.Lower.weightedGlobalMin
 shows that this is tight up to logarithmic factors for `W` between about `(n log n)^{1/4}` and
 `poly(n)`.
 
+With matrix-vector queries, which answer a set `x` of vertices with the vector `A_G 1_x`,
+randomized algorithms need `Ω(n / log n)` queries for the exact minimum cut value of a weighted
+graph, even with capacities at most `76 n²`, a known list of at most `n/2` candidate shores and a
+known graph `H` with at most `2n` edges and `0.99 c_H ≤ c_G ≤ c_H` on every shore
+(`MatVecLowerBound.matVec_lower_bound`, [QGMC] Thm. 45). The proof reduces from randomized
+disjointness, proved in the CommunicationComplexity library. Querying the `n` singletons
+suffices (`MatVecLowerBound.exists_exact_solver`). The bound also holds for the expected number of
+queries (`MatVecLowerBound.matVec_lower_bound_expected`, which implies the worst-case form), for every
+algorithm with a finite worst-case budget, however large.
+
 ## Sources
 
 - [AEG+22] S. Apers, Y. Efron, P. Gawrychowski, T. Lee, S. Mukhopadhyay, and

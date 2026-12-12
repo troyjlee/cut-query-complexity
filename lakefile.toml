@@ -1,5 +1,5 @@
 name = "CutQueryComplexity"
-version = "0.2.0"
+version = "0.3.0"
 description = "Deterministic, randomized, and quantum cut-query complexity"
 license = "Apache-2.0"
 homepage = "https://github.com/troyjlee/cut-query-complexity"
@@ -9,6 +9,11 @@ defaultTargets = ["CutQueryComplexity", "CutQueryComplexityChecks", "SLT"]
 [[require]]
 name = "QuantumQueryComplexity"
 git = "https://github.com/troyjlee/quantum-query-complexity"
+rev = "v0.1.0"
+
+[[require]]
+name = "CommunicationComplexity"
+git = "https://github.com/troyjlee/communication-complexity"
 rev = "v0.1.0"
 
 [[lean_lib]]
