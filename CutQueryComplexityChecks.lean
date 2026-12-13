@@ -1,5 +1,6 @@
 import CutQueryComplexity
 import SLT.RMT.MatBern
+import Discretization.BSS
 import CutQueryComplexityChecks.AxiomAudit
 
 /-! Milestone acceptance statements and a transitive audit of every production declaration. -/
@@ -1618,6 +1619,23 @@ open CutQueryComplexityChecks.AxiomAudit
     SLT.MatrixInfra.MatCalc,
     SLT.RMT.Lieb,
     SLT.RMT.MatBern,
+    BasicResults.SqrtConjugation,
+    BasicResults.Matrix.LoewnerOrder,
+    BasicResults.Matrix.TraceInequalities,
+    BasicResults.Matrix.PotentialBounds,
+    BasicResults.IntegralQuadraticForm,
+    BasicResults.Matrix.ShermanMorrison,
+    Discretization.Parameters,
+    Discretization.Potentials,
+    Discretization.Barrier,
+    Discretization.Averages,
+    Discretization.UpperBarrier,
+    Discretization.Iteration,
+    Discretization.PotentialArgument,
+    Discretization.EdgeCases.CardOne,
+    Discretization.EdgeCases.SmallEffectiveDim,
+    Discretization.EdgeCases.BothEdgeCases,
+    Discretization.BSS,
     CutQueryComplexity.MinCut.Contraction,
     CutQueryComplexity.MinCut.SpanTree,
     CutQueryComplexity.MinCut.TreePacking,
@@ -2082,6 +2100,7 @@ open CutQueryComplexityChecks.AxiomAudit
     CutQueryComplexity.DirectedMincut.extract_valid,
     CutQueryComplexity.DirectedMincut.termSpec_lpTerminal,
     RMT.matrix_bernstein_inequality_hdp_all,
+    Discretization.bss_of_sum_eq_one,
     CutQueryComplexity.Spectral.abs_quad_le_norm,
     CutQueryComplexity.Spectral.norm_le_of_abs_quad_le,
     CutQueryComplexity.Spectral.sq_quad_le,

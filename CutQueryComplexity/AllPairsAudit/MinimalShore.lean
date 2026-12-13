@@ -157,20 +157,30 @@ theorem lemma34 {G : WeightedGraph V} (hG : Unweighted G)
     have := crossing_nonneg G S s
     linarith
 
-/-- For every pair, choose the correct terminal orientation before shrinking.
-The useful minimum is either friendly or becomes friendly after removing its terminal. -/
-theorem exists_structured_minimum {G : WeightedGraph V} (hG : Unweighted G)
+/-- In the unfriendly branch the erased shore is strictly cheaper. By `cut_erase`,
+`c(S ∖ {s}) = c(S) + d(s) − 2·crossing_S(s)`, and `6·crossing_S(s) > 5·d(s) ≥ 3·d(s)`. -/
+theorem cut_erase_lt_of_unfriendly (G : WeightedGraph V) {s : V} {S : Finset V} (hs : s ∈ S)
+    (hbad : 5 * G.degree s < 6 * crossing G S s) : G.cut (S.erase s) < G.cut S := by
+  rw [cut_erase G hs]
+  have := degree_nonneg G s
+  linarith
+
+/-- Lemma 25 of det-sparsifier.tex (`lem:friendly`; Kenneth-Mordoch and Krauthgamer, Claim 3.3
+and Lemma 3.4). Let `G` be simple with minimum degree at least two, and `s ≠ t`. Some minimum
+cut between the terminals, given by its shore `S` containing the terminal `r` and not the other
+terminal `q`, is friendly, or `X = S ∖ {r}` is friendly and `c_G(X) ≤ c_G(S)`.
+
+The proof shrinks the shore of an unfriendly terminal to an inclusion-minimal minimum shore
+(`exists_minimal_unfriendly_inside`), where `lemma34` gives the friendliness of `X` and
+`cut_erase_lt_of_unfriendly` the (strict) inequality, using the same witness
+`5·d(r) < 6·crossing_S(r)`. -/
+theorem exists_friendly_minimum {G : WeightedGraph V} (hG : Unweighted G)
     (hdeg : ∀ v, 2 ≤ G.degree v) {s t : V} (hst : s ≠ t) :
     ∃ r q S, ((r = s ∧ q = t) ∨ (r = t ∧ q = s)) ∧ IsSTMinCut G r q S ∧
-      ((Friendly G S ∧ G.cut S ≤ 2 * Fintype.card V) ∨
-       (Friendly G (S.erase r) ∧ G.cut (S.erase r) ≤ 2 * Fintype.card V)) := by
+      (Friendly G S ∨ (Friendly G (S.erase r) ∧ G.cut (S.erase r) ≤ G.cut S)) := by
   obtain ⟨S, hS⟩ := exists_st_minimum G hst
   by_cases hf : Friendly G S
-  · refine ⟨s, t, S, Or.inl ⟨rfl, rfl⟩, hS, Or.inl ⟨hf, ?_⟩⟩
-    have := st_cut_le_degree G hS
-    have := unweighted_degree_le_card hG s
-    have := Nat.cast_nonneg (α := ℝ) (Fintype.card V)
-    linarith
+  · exact ⟨s, t, S, Or.inl ⟨rfl, rfl⟩, hS, Or.inl hf⟩
   · obtain ⟨x, hx⟩ : ∃ x, 5 * G.degree x < 6 * crossing G S x := by
       simpa only [Friendly, not_forall, not_le] using hf
     have hxterm : x = s ∨ x = t := by
@@ -182,11 +192,10 @@ theorem exists_structured_minimum {G : WeightedGraph V} (hG : Unweighted G)
     have aux {r q : V} {U : Finset V} (hU : IsSTMinCut G r q U)
         (hbad : 5 * G.degree r < 6 * crossing G U r) :
         ∃ T, IsSTMinCut G r q T ∧ Friendly G (T.erase r) ∧
-          G.cut (T.erase r) ≤ 2 * Fintype.card V := by
+          G.cut (T.erase r) ≤ G.cut T := by
       obtain ⟨T, -, hT, hbadT⟩ := exists_minimal_unfriendly_inside G hU hbad
-      obtain ⟨hfT, hbT⟩ := lemma34 hG hdeg hT hbadT
-      have := unweighted_degree_le_card hG r
-      exact ⟨T, hT.1, hfT, by linarith⟩
+      exact ⟨T, hT.1, (lemma34 hG hdeg hT hbadT).1,
+        (cut_erase_lt_of_unfriendly G hT.1.1 hbadT).le⟩
     rcases hxterm with hxs | hxt
     · subst x
       obtain ⟨T, hT, hfT, hbT⟩ := aux hS hx
@@ -194,6 +203,26 @@ theorem exists_structured_minimum {G : WeightedGraph V} (hG : Unweighted G)
     · subst x
       obtain ⟨T, hT, hfT, hbT⟩ := aux (st_compl G hS) (by simpa using hx)
       exact ⟨t, s, T, Or.inr ⟨rfl, rfl⟩, hT, Or.inr ⟨hfT, hbT⟩⟩
+
+/-- For every pair, choose the correct terminal orientation before shrinking.
+The useful minimum is either friendly or becomes friendly after removing its terminal.
+This is the interface used by the all-pairs endpoints (threshold `2|V|`); it follows from
+`exists_friendly_minimum`, since a minimum cut costs at most `d(r) ≤ |V|`. -/
+theorem exists_structured_minimum {G : WeightedGraph V} (hG : Unweighted G)
+    (hdeg : ∀ v, 2 ≤ G.degree v) {s t : V} (hst : s ≠ t) :
+    ∃ r q S, ((r = s ∧ q = t) ∨ (r = t ∧ q = s)) ∧ IsSTMinCut G r q S ∧
+      ((Friendly G S ∧ G.cut S ≤ 2 * Fintype.card V) ∨
+       (Friendly G (S.erase r) ∧ G.cut (S.erase r) ≤ 2 * Fintype.card V)) := by
+  obtain ⟨r, q, S, horient, hS, hshape⟩ := exists_friendly_minimum hG hdeg hst
+  have hcard : G.cut S ≤ 2 * Fintype.card V := by
+    have := st_cut_le_degree G hS
+    have := unweighted_degree_le_card hG r
+    have := Nat.cast_nonneg (α := ℝ) (Fintype.card V)
+    linarith
+  refine ⟨r, q, S, horient, hS, ?_⟩
+  rcases hshape with hf | ⟨hf, hle⟩
+  · exact Or.inl ⟨hf, hcard⟩
+  · exact Or.inr ⟨hf, hle.trans hcard⟩
 
 end
 end CutQueryComplexity.AllPairsAudit

@@ -1,10 +1,10 @@
 name = "CutQueryComplexity"
-version = "0.3.0"
+version = "0.4.0"
 description = "Deterministic, randomized, and quantum cut-query complexity"
 license = "Apache-2.0"
 homepage = "https://github.com/troyjlee/cut-query-complexity"
 keywords = ["cut-query", "minimum-cut", "query-complexity", "graph-algorithms", "formalization", "mathlib"]
-defaultTargets = ["CutQueryComplexity", "CutQueryComplexityChecks", "SLT"]
+defaultTargets = ["CutQueryComplexity", "CutQueryComplexityChecks", "SLT", "BasicResults", "Discretization"]
 
 [[require]]
 name = "QuantumQueryComplexity"
@@ -34,6 +34,26 @@ name = "SLT"
 # The vendored files have no root module; the glob lists every module.
 roots = []
 globs = ["SLT.+"]
+
+[lean_lib.leanOptions]
+autoImplicit = false
+
+# Vendored from Lean-Discretization (see Discretization/README.md): the import closure of
+# `Discretization.BSS`, the finite-vector Batson–Spielman–Srivastava theorem. The upstream
+# libraries `BasicResults` and `Discretization` keep their module names; as for `SLT`, the globs
+# list every vendored module and there is no root module.
+[[lean_lib]]
+name = "BasicResults"
+roots = []
+globs = ["BasicResults.+"]
+
+[lean_lib.leanOptions]
+autoImplicit = false
+
+[[lean_lib]]
+name = "Discretization"
+roots = []
+globs = ["Discretization.+"]
 
 [lean_lib.leanOptions]
 autoImplicit = false

@@ -44,25 +44,64 @@ proved bound is the literal statement, which in two cells is stronger.
 
 | Problem | Model | Table bound | Lean theorem | Proved bound | Source |
 | --- | --- | --- | --- | --- | --- |
-| Global | Deterministic | `O(n^{3/2} log² n)` | `BoundedFlowMinCut.program_correct` | `n + C n (⌊√n⌋+1) (⌈log₂(2n+2)⌉+1)² + 1`, `C = 83 + 48·3⁸` | [KM26] Thm. 1.1, cutoff rebalanced |
+| Global | Deterministic | `O(n^{4/3} log² n)` | `UnitGlobalMinCut.deterministic_mincut_four_thirds` (all minimum cuts: `UnitGlobalMinCut.deterministic_all_mincuts_four_thirds`; earlier route `BoundedFlowMinCut.program_correct`, `n + C n (⌊√n⌋+1) (⌈log₂(2n+2)⌉+1)² + 1`, `C = 83 + 48·3⁸`, after [KM26] Thm. 1.1) | `2·10⁶ n^{4/3} ⌈log₂ 2n⌉²` | [DCS] Thm. 2 |
 | Global | Certificate | `O(n log² n)` | `Certificate.exists_minCut_witnessCertificate` (weighted) | `18 n ⌈log₂ 2n⌉²`, any competitor | [P1] Thm. 1 |
 | Global | Randomized | `O(n)` | `StarContraction2022.Randomized.exists_uniform_linear_program` | `C n` | [AEG+22] Thm. 1.1 |
 | Global | Quantum | `O(√n log⁵ n)` | `StarContraction2022.Quantum.Global.public_natural_log_five_endpoint` | `C √n ln⁵(2n)` | [AEG+22] Thm. 1.3 |
-| s–t | Deterministic | `O(n^{3/2} log³ n)` | `CanonicalST.exists_terminal_sqrt_program` | `⌈2²³ n√n ⌈log₂ 2n⌉³⌉`, also returns a maximum flow | [P2] Thm. 1 |
+| s–t | Deterministic | `O(n^{3/2} log n)` | `UnitSTMinCut.deterministic_st_three_halves` (target value from the Gomory–Hu tree; without it: `UnitSTMinCut.deterministic_st_three_halves_direct`; earlier route `CanonicalST.exists_terminal_sqrt_program`, `⌈2²³ n√n ⌈log₂ 2n⌉³⌉`, after [P2] Thm. 1) | `2²⁵ n^{3/2} ⌈log₂ 2n⌉` (direct program), also returns a maximum flow | [DCS] Thm. 2(c), Rem. 35 |
 | s–t | Certificate | `O(n)` | `Certificate.TreePattern.exists_terminal_tree_certificate` (weighted) | `4n`, any competitor | [P1] Lemma 2 |
 | s–t | Randomized | `O(n^{3/2} log² n)` | `AllPairs.allPairsProgram_spec` (all pairs) | `600000 (σ+8) n√n (⌈log₂ n⌉+4)²`, failure `≤ (6n+2)^{-σ}` | [KK26] Thm. 1.2 |
 | s–t | Quantum | `O(n)` | `Quantum.LinearReconstruction.exists_unit_terminal` | `6n`, probability one | [LSZ21] Thm. 28 |
-| All-pairs | Deterministic | `O(n^{5/3} log⁵ n)` | `DeterministicAPMCExpansion.Pruning.deterministic_allPairs` | `C n^{5/3} (⌈log₂(2n+2)⌉+1)⁵` | [P2] Thm. 2 |
+| All-pairs | Deterministic | `O(n^{3/2} √log n)` | `UnitAllPairsMinCut.deterministic_gomoryHu_three_halves` (a Gomory–Hu tree; answer table: `UnitAllPairsMinCut.deterministic_allPairs_three_halves`; earlier route `DeterministicAPMCExpansion.Pruning.deterministic_allPairs`, `C n^{5/3} (⌈log₂(2n+2)⌉+1)⁵`, after [P2] Thm. 2) | `C n^{3/2} √⌈log₂ 2n⌉` | [DCS] Thm. 2 |
 | All-pairs | Certificate | `O(n²/log n)` | `Certificate.UnitAllPairs.exists_unit_allPairs_certificate` | **`3n`**, unit competitor | three queries per vertex |
 | All-pairs | Randomized | `O(n^{3/2} log² n)` | `AllPairs.allPairsProgram_spec` | as for s–t | [KK26] Thm. 1.2 |
 | All-pairs | Quantum | `O(n)` | `Quantum.LinearReconstruction.exists_unit_allPairs` | `6n`, probability one | [LSZ21] Thm. 28 |
 
 `L(n) = max(1, ⌈log₂ 2n⌉)` is `DetMinCut.logL`. The deterministic global
-cell uses the source's two branches (a `2δ` threshold certificate for small
+cell follows Sections 7–8 of the manuscript *Deterministic cut sparsification
+across the full distortion range* [DCS] (not yet public), with the plan in
+[`DETERMINISTIC_GLOBAL_MINCUT_PLAN.md`](DETERMINISTIC_GLOBAL_MINCUT_PLAN.md).
+The program (`UnitGlobalMinCut.program`) returns the minimum-cut value and the
+complete family of minimum-cut shores; the cell's shore is one member of the
+family, chosen offline. Below minimum degree `max(32, s)`, `s = ⌈n^{1/3}⌉ L`, it
+recovers a forest certificate at level `δ + 1`. Otherwise it runs two passes of
+deterministic rerouting (representatives chosen by a potential argument, middle
+edges learned by dyadic rectangle sums) followed by an offline split of the blocks
+and the library's shaving step, so that every minimum cut with both sides of size
+at least two remains a union of blocks with `O(n s)` interblock edges; it then
+learns those edges exactly and compares all unions of blocks with all singletons
+and their complements. The earlier route `BoundedFlowMinCut` uses the two branches
+of [KM26] (a `2δ` threshold certificate for small
 minimum degree `δ`, bounded max-flows from a dominating set for large `δ`) with
 the degree cutoff `(⌊√n⌋+1)(⌈log₂(2n+2)⌉+1)` instead of `√n`, which balances
 them to `log²` (`BoundedFlowMinCut`). The
 weighted `log⁵` theorem below still covers this cell as well.
+
+The deterministic all-pairs cell follows Section 9 of [DCS], with the plan in
+[`DETERMINISTIC_ALL_PAIRS_MINCUT_PLAN.md`](DETERMINISTIC_ALL_PAIRS_MINCUT_PLAN.md).
+The program (`UnitAllPairsMinCut.program`) works on the triangle-padded graph
+(`N = 3n`, minimum degree at least two) and carries a block map that keeps every
+one-sixth-friendly cut of value at most `2N` a union of blocks. At levels
+`j₀ = ⌈log₂ B⌉, ⌊3j₀/4⌋, …` (while `j > 80`, `B = ⌊√N⌋ + 1`) it routes edges along rank
+intervals of step `s = 2^j (⌊√j⌋ + 1)` inside groups of `b = min(B(⌊√j⌋ + 1), N)`
+singleton vertices, which gives an explicit graph of quality `1 + 2s` on the
+blocks; the rank searches are binary searches batched per row and depth, whose
+left-child counts are decoded per dyadic mass band from fixed test families
+(coordinates for small bands, the library's dense families otherwise). An offline split and the library's shaving step then keep the
+invariant with `O(N √(sN))` interblock edges. Finally it recovers every residual
+row by sparse decoding, forms the explicit block star, and returns an offline
+Steiner cut tree of the star on the original vertices, which is a Gomory–Hu tree
+of the input.
+
+The deterministic s–t cell follows Section 8 of [DCS] (Theorem 2(c), Remark 35), with the plan in
+section 4 of [`DETERMINISTIC_SPARSIFIER_PLAN.md`](DETERMINISTIC_SPARSIFIER_PLAN.md). Both programs
+(`UnitSTMinCut/`) peel vertices of degree below `D = ⌈√n L⌉`, decoding their rows with sparse
+count families, keep `D` learned neighbours per core vertex, and grow the explicit graph by
+phases with integer shore weights `2^{h − c_J(S)}`, sparse augmentation and the long-edge search,
+so each phase halves the flow deficit. The first takes the target value and the shore from the
+deterministic Gomory–Hu tree; the second finds the value by midpoint phases and the shore by
+residual reachability, and does not import `UnitAllPairsMinCut`. Both stop with a default output
+at the first reply that no simple graph gives (`UnitSTMinCut.Guard.guard`).
 
 The table bound `n²/log n` of the unweighted all-pairs certificate comes from
 Grebinski–Kucherov reconstruction [GK00]. The Lean certificate is linear: for
@@ -207,6 +246,9 @@ algorithm with a finite worst-case budget, however large.
 - [AEG+22] S. Apers, Y. Efron, P. Gawrychowski, T. Lee, S. Mukhopadhyay, and
   D. Nanongkai. Cut query algorithms with star contraction. FOCS 2022;
   [arXiv:2201.05674](https://arxiv.org/abs/2201.05674).
+- [DCS] T. Lee. Deterministic sparsifiers and exact minimum cuts from cut queries
+  (earlier title: Deterministic cut sparsification across the full distortion range).
+  Manuscript, not yet public; Theorem 2 of its current draft.
 - [GK00] V. Grebinski and G. Kucherov. Optimal reconstruction of graphs under
   the additive model. *Algorithmica* 28 (2000), 104–124;
   [doi:10.1007/s004530010033](https://doi.org/10.1007/s004530010033).

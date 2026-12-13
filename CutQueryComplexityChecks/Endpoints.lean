@@ -14,6 +14,8 @@ import CutQueryComplexity.TreeCutSparsifier.TwoStage
 import CutQueryComplexity.AllMinCuts.Endpoint
 import CutQueryComplexity.AllMinCuts.Count
 import CutQueryComplexity.AllMinCuts.Randomized
+import CutQueryComplexity.UnitGlobalMinCut.Endpoint
+import CutQueryComplexity.UnitAllPairsMinCut.Endpoint
 import CutQueryComplexity.Certificate.Main
 import CutQueryComplexity.Certificate.LowerBound
 import CutQueryComplexity.Certificate.Windmill
@@ -382,6 +384,26 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexity.AllMinCuts.Endpoint,
   CutQueryComplexity.AllMinCuts.Count,
   CutQueryComplexity.AllMinCuts.Randomized,
+  CutQueryComplexity.UnitGlobalMinCut.Decode,
+  CutQueryComplexity.UnitGlobalMinCut.Partition,
+  CutQueryComplexity.UnitGlobalMinCut.Representatives,
+  CutQueryComplexity.UnitGlobalMinCut.Routing,
+  CutQueryComplexity.UnitGlobalMinCut.Budget,
+  CutQueryComplexity.UnitGlobalMinCut.Endpoint,
+  CutQueryComplexity.UnitAllPairsMinCut.Rect,
+  CutQueryComplexity.UnitAllPairsMinCut.TerminalTree,
+  CutQueryComplexity.UnitAllPairsMinCut.FriendlyPartition,
+  CutQueryComplexity.UnitAllPairsMinCut.Layout,
+  CutQueryComplexity.UnitAllPairsMinCut.IntervalRouting,
+  CutQueryComplexity.UnitAllPairsMinCut.BatchedRanks,
+  CutQueryComplexity.UnitAllPairsMinCut.RankCost,
+  CutQueryComplexity.UnitAllPairsMinCut.RoundData,
+  CutQueryComplexity.UnitAllPairsMinCut.Params,
+  CutQueryComplexity.UnitAllPairsMinCut.Rounds,
+  CutQueryComplexity.UnitAllPairsMinCut.Recovery,
+  CutQueryComplexity.UnitAllPairsMinCut.Core,
+  CutQueryComplexity.UnitAllPairsMinCut.Budget,
+  CutQueryComplexity.UnitAllPairsMinCut.Endpoint,
   CutQueryComplexityChecks.CoverageProducers,
   CutQueryComplexityChecks.CoverageQuantumReconstruction,
   CutQueryComplexityChecks.CoverageClassical,
@@ -405,6 +427,33 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexity.AllPairsAudit.MinimalShore,
   CutQueryComplexity.AllPairsAudit.Star,
   CutQueryComplexity.AllPairsAudit.Endpoint,
+  CutQueryComplexity.DeterministicSparsifier.Energy,
+  CutQueryComplexity.DeterministicSparsifier.LowerBound,
+  CutQueryComplexity.Recovery.BoundedCounts,
+  CutQueryComplexity.DeterministicSparsifier.Spectral,
+  CutQueryComplexity.DeterministicSparsifier.Interface,
+  CutQueryComplexity.DeterministicSparsifier.SpectralFacts,
+  CutQueryComplexity.DeterministicSparsifier.ExplicitBSS,
+  CutQueryComplexity.DeterministicSparsifier.Blocks,
+  CutQueryComplexity.DeterministicSparsifier.Cover,
+  CutQueryComplexity.DeterministicSparsifier.Rows,
+  CutQueryComplexity.DeterministicSparsifier.Attachments,
+  CutQueryComplexity.DeterministicSparsifier.Middle,
+  CutQueryComplexity.DeterministicSparsifier.Assembly,
+  CutQueryComplexity.DeterministicSparsifier.Recursion,
+  CutQueryComplexity.DeterministicSparsifier.Params,
+  CutQueryComplexity.DeterministicSparsifier.OneRound,
+  CutQueryComplexity.DeterministicSparsifier.Grid,
+  CutQueryComplexity.DeterministicSparsifier.EndpointProof,
+  CutQueryComplexity.DeterministicSparsifier.Endpoint,
+  CutQueryComplexity.DeterministicSparsifier.GlobalViaSparsifier,
+  CutQueryComplexity.UnitSTMinCut.Guard,
+  CutQueryComplexity.UnitSTMinCut.Core,
+  CutQueryComplexity.UnitSTMinCut.Lemmas,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase,
+  CutQueryComplexity.UnitSTMinCut.Budget,
+  CutQueryComplexity.UnitSTMinCut.Endpoint,
+  CutQueryComplexity.UnitSTMinCut.Direct,
   CutQueryComplexity.Quantum.WeightedGlobalMinCut.Basic,
   CutQueryComplexity.Quantum.WeightedGlobalMinCut.DualTools,
   CutQueryComplexity.Quantum.WeightedGlobalMinCut.Monge,
@@ -865,7 +914,43 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexity.GlobalSTReduction.Randomized,
   CutQueryComplexity.GlobalSTReduction.Asymptotics,
   CutQueryComplexity.GlobalSTReduction.Examples,
-  CutQueryComplexity.GlobalSTReduction.Main
+  CutQueryComplexity.GlobalSTReduction.Main,
+  CutQueryComplexity.MaxCutLowerBound.Spec,
+  CutQueryComplexity.MaxCutLowerBound.Model,
+  CutQueryComplexity.MaxCutLowerBound.QuadraticMoment,
+  CutQueryComplexity.MaxCutLowerBound.Projection,
+  CutQueryComplexity.MaxCutLowerBound.Trimming,
+  CutQueryComplexity.MaxCutLowerBound.Incidence,
+  CutQueryComplexity.MaxCutLowerBound.SignSelection,
+  CutQueryComplexity.MaxCutLowerBound.Adversary,
+  CutQueryComplexity.MaxCutLowerBound.Endpoint,
+  CutQueryComplexity.Rigidity.Grid,
+  CutQueryComplexity.Rigidity.Energy,
+  CutQueryComplexity.Rigidity.Obstacle,
+  CutQueryComplexity.Rigidity.Exceptional,
+  CutQueryComplexity.Rigidity.Trace,
+  CutQueryComplexity.Rigidity.Packing,
+  CutQueryComplexity.Rigidity.Wave,
+  CutQueryComplexity.Rigidity.Factor,
+  CutQueryComplexity.Rigidity.Signal,
+  CutQueryComplexity.Rigidity.Diagonal,
+  CutQueryComplexity.Rigidity.Localization,
+  CutQueryComplexity.Rigidity.Cycle,
+  CutQueryComplexity.Rigidity.ProjectedEnergy,
+  CutQueryComplexity.Rigidity.Deficit,
+  CutQueryComplexity.Rigidity.SecondMoment,
+  CutQueryComplexity.Rigidity.Restriction,
+  CutQueryComplexity.Rigidity.Ambient,
+  CutQueryComplexity.Rigidity.RigidSet,
+  CutQueryComplexity.Rigidity.Main,
+  CutQueryComplexity.Rigidity.Separation,
+  CutQueryComplexity.Rigidity.Certificate,
+  CutQueryComplexity.Rigidity.Witness,
+  CutQueryComplexity.MaxCutLowerBound.RationalKernel,
+  CutQueryComplexity.MaxCutLowerBound.QuadraticAdversary,
+  CutQueryComplexity.MaxCutLowerBound.Quadratic,
+  CutQueryComplexity.MaxCutLowerBound.LinearQueries,
+  CutQueryComplexity.MaxCutLowerBound.LinearPromise
 ] pins [
   CutQueryComplexity.DetMinCut.SafePartition,
   CutQueryComplexity.TreeCutSparsifier.normalize_safe,
@@ -967,6 +1052,50 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexity.AllMinCuts.randomAllMinCuts_correct,
   CutQueryComplexity.AllMinCuts.randomBudget_le,
   CutQueryComplexity.AllMinCuts.randomized_all_mincuts,
+  CutQueryComplexity.UnitGlobalMinCut.strictCertificate_family,
+  CutQueryComplexity.UnitGlobalMinCut.decode_correct,
+  CutQueryComplexity.UnitGlobalMinCut.exists_leafPartition,
+  CutQueryComplexity.UnitGlobalMinCut.shave_respects,
+  CutQueryComplexity.UnitGlobalMinCut.pass_spec,
+  CutQueryComplexity.UnitGlobalMinCut.pass_contract,
+  CutQueryComplexity.UnitGlobalMinCut.recoverRows_cost,
+  CutQueryComplexity.UnitGlobalMinCut.select_spec,
+  CutQueryComplexity.UnitGlobalMinCut.routed_quality,
+  CutQueryComplexity.UnitGlobalMinCut.middleQuery_spec,
+  CutQueryComplexity.UnitGlobalMinCut.routePass_spec,
+  CutQueryComplexity.UnitGlobalMinCut.budget_le_real,
+  CutQueryComplexity.UnitGlobalMinCut.mainProg_correct,
+  CutQueryComplexity.UnitGlobalMinCut.mainProg_cost,
+  CutQueryComplexity.UnitGlobalMinCut.program_correct,
+  CutQueryComplexity.UnitGlobalMinCut.program_cost,
+  CutQueryComplexity.UnitGlobalMinCut.deterministic_all_mincuts_four_thirds,
+  CutQueryComplexity.UnitGlobalMinCut.deterministic_mincut_four_thirds,
+  CutQueryComplexity.UnitAllPairsMinCut.rectQ_eval,
+  CutQueryComplexity.UnitAllPairsMinCut.degreeQ_eval,
+  CutQueryComplexity.UnitAllPairsMinCut.friendlyPass_eval,
+  CutQueryComplexity.UnitAllPairsMinCut.exists_terminalTree,
+  CutQueryComplexity.UnitAllPairsMinCut.terminalTree_spec,
+  CutQueryComplexity.UnitAllPairsMinCut.terminalTree_transfer,
+  CutQueryComplexity.UnitAllPairsMinCut.friendlyPass_spec,
+  CutQueryComplexity.UnitAllPairsMinCut.card_pinnedLabels_le_B,
+  CutQueryComplexity.UnitAllPairsMinCut.routedH_quality,
+  CutQueryComplexity.UnitAllPairsMinCut.routeGraph_cut,
+  CutQueryComplexity.UnitAllPairsMinCut.searchProg_honest,
+  CutQueryComplexity.UnitAllPairsMinCut.dense_card_mul_le,
+  CutQueryComplexity.UnitAllPairsMinCut.searchProg_cost,
+  CutQueryComplexity.UnitAllPairsMinCut.routeData_honest,
+  CutQueryComplexity.UnitAllPairsMinCut.routeData_cost,
+  CutQueryComplexity.UnitAllPairsMinCut.boundary_step,
+  CutQueryComplexity.UnitAllPairsMinCut.round_spec,
+  CutQueryComplexity.UnitAllPairsMinCut.rounds_spec,
+  CutQueryComplexity.UnitAllPairsMinCut.recoverProg_eval,
+  CutQueryComplexity.UnitAllPairsMinCut.recoverProg_cost,
+  CutQueryComplexity.UnitAllPairsMinCut.core_spec,
+  CutQueryComplexity.UnitAllPairsMinCut.program_correct,
+  CutQueryComplexity.UnitAllPairsMinCut.program_cost,
+  CutQueryComplexity.UnitAllPairsMinCut.budget_le_real,
+  CutQueryComplexity.UnitAllPairsMinCut.deterministic_gomoryHu_three_halves,
+  CutQueryComplexity.UnitAllPairsMinCut.deterministic_allPairs_three_halves,
   CutQueryComplexity.AllPairsAudit.cut_erase,
   CutQueryComplexity.AllPairsAudit.crossing_erase_inside,
   CutQueryComplexity.AllPairsAudit.crossing_erase_outside,
@@ -979,6 +1108,9 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexity.AllPairsAudit.degree_two_crossing_zero,
   CutQueryComplexity.AllPairsAudit.lemma34,
   CutQueryComplexity.AllPairsAudit.exists_structured_minimum,
+  -- det-sparsifier.tex, Lemma 25 (`lem:friendly`)
+  CutQueryComplexity.AllPairsAudit.cut_erase_lt_of_unfriendly,
+  CutQueryComplexity.AllPairsAudit.exists_friendly_minimum,
   CutQueryComplexity.AllPairsAudit.star_cut_energy,
   CutQueryComplexity.AllPairsAudit.star_cut_dominates,
   CutQueryComplexity.AllPairsAudit.star_cut_lift,
@@ -990,6 +1122,1304 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexity.AllPairsAudit.star_minimum_extract,
   CutQueryComplexity.AllPairsAudit.all_pairs_minimum_values,
   CutQueryComplexity.AllPairsAudit.star_minimum_extract_simple,
+  -- det-sparsifier.tex, Lemma 26 (`lem:star`) at a real threshold
+  CutQueryComplexity.AllPairsAudit.PreservesFriendlyUpTo,
+  CutQueryComplexity.AllPairsAudit.preservesFriendly_iff_upTo,
+  CutQueryComplexity.AllPairsAudit.PreservesFriendlyUpTo.mono,
+  CutQueryComplexity.AllPairsAudit.exists_exact_minimum_lift_upTo,
+  CutQueryComplexity.AllPairsAudit.star_minimum_extract_upTo,
+  CutQueryComplexity.AllPairsAudit.star_cut_gt_of_lt,
+  CutQueryComplexity.AllPairsAudit.star_graph_lemma,
+  CutQueryComplexity.AllPairsAudit.star_minimum_extract_card,
+  -- det-sparsifier.tex, Lemma 5 (`lem:path`)
+  CutQueryComplexity.DeterministicSparsifier.three_edge_path_lower,
+  CutQueryComplexity.DeterministicSparsifier.three_edge_path_upper,
+  CutQueryComplexity.DeterministicSparsifier.three_edge_path,
+  -- det-sparsifier.tex, Proposition 15 (`prop:lower`)
+  CutQueryComplexity.DeterministicSparsifier.ApproximatesCuts,
+  CutQueryComplexity.DeterministicSparsifier.approximatesCuts_self,
+  CutQueryComplexity.DeterministicSparsifier.ApproximatesCuts.cut_eq_zero,
+  CutQueryComplexity.DeterministicSparsifier.natCard_support_edgeSet,
+  CutQueryComplexity.DeterministicSparsifier.card_le_edgeCount_add_one_of_connected,
+  CutQueryComplexity.DeterministicSparsifier.exists_zero_shore_of_edgeCount_add_one_lt,
+  CutQueryComplexity.DeterministicSparsifier.exists_sparse_replay,
+  CutQueryComplexity.DeterministicSparsifier.card_sub_one_le_cost_unitComplete,
+  CutQueryComplexity.DeterministicSparsifier.n_sub_one_le_cost_unitComplete,
+  CutQueryComplexity.DeterministicSparsifier.exists_input_n_sub_one_le_cost,
+  CutQueryComplexity.DeterministicSparsifier.exists_tree_approximatesCuts,
+  -- det-sparsifier.tex, Lemma 18 (`lem:counts`)
+  CutQueryComplexity.Recovery.singletonFamily_card_le,
+  CutQueryComplexity.Recovery.capSupport,
+  CutQueryComplexity.Recovery.capBand,
+  CutQueryComplexity.Recovery.bandIndices,
+  CutQueryComplexity.Recovery.bandTests,
+  CutQueryComplexity.Recovery.liftBand,
+  CutQueryComplexity.Recovery.countFamily,
+  CutQueryComplexity.Recovery.bandAnswers,
+  CutQueryComplexity.Recovery.bandDecode,
+  CutQueryComplexity.Recovery.mem_capSupport,
+  CutQueryComplexity.Recovery.mem_capBand,
+  CutQueryComplexity.Recovery.mem_capBand_log,
+  CutQueryComplexity.Recovery.countCandidate,
+  CutQueryComplexity.Recovery.countCandidate_correct,
+  CutQueryComplexity.Recovery.countDecode,
+  CutQueryComplexity.Recovery.countDecode_sound,
+  CutQueryComplexity.Recovery.countDecode_eq_zero_of_malformed,
+  CutQueryComplexity.Recovery.countDecodeInt_sound,
+  CutQueryComplexity.Recovery.countDecodeInt_eq_zero_of_malformed,
+  CutQueryComplexity.Recovery.sparseCountDecode_sound,
+  CutQueryComplexity.Recovery.bandTests_separates,
+  CutQueryComplexity.Recovery.liftBand_mem,
+  CutQueryComplexity.Recovery.measure_liftBand,
+  CutQueryComplexity.Recovery.bandAnswers_signature,
+  CutQueryComplexity.Recovery.bandDecode_signature,
+  CutQueryComplexity.Recovery.countDecode_correct,
+  CutQueryComplexity.Recovery.signatureInt,
+  CutQueryComplexity.Recovery.countDecodeInt,
+  CutQueryComplexity.Recovery.countDecodeInt_correct,
+  CutQueryComplexity.Recovery.countFamily_eq_empty_of_caps_zero,
+  CutQueryComplexity.Recovery.countFamily_eq_empty_of_isEmpty,
+  CutQueryComplexity.Recovery.log_bandCap_le,
+  CutQueryComplexity.Recovery.natLog_succ_le_log,
+  CutQueryComplexity.Recovery.one_le_card_capBand,
+  CutQueryComplexity.Recovery.bandTests_card_le,
+  CutQueryComplexity.Recovery.countFamily_card_le_sum,
+  CutQueryComplexity.Recovery.countFamily_card_le_card,
+  CutQueryComplexity.Recovery.bandIndices_card_le,
+  CutQueryComplexity.Recovery.sum_capBand,
+  CutQueryComplexity.Recovery.countFamily_card_le,
+  CutQueryComplexity.Recovery.countFamily_card_bound,
+  CutQueryComplexity.Recovery.sparseCountFamily,
+  CutQueryComplexity.Recovery.sparseCountDecode,
+  CutQueryComplexity.Recovery.sparseCountFamily_separates,
+  CutQueryComplexity.Recovery.sparseCountDecode_correct,
+  CutQueryComplexity.Recovery.card_ones_eq_sum,
+  CutQueryComplexity.Recovery.sparseCountFamily_card_le_card,
+  CutQueryComplexity.Recovery.sparseCountFamily_of_card_le,
+  CutQueryComplexity.Recovery.sparseCountFamily_card_le,
+  CutQueryComplexity.Recovery.quarterRoot_le_iff,
+  CutQueryComplexity.Recovery.lem_counts_i,
+  CutQueryComplexity.Recovery.lem_counts_i_real,
+  CutQueryComplexity.Recovery.lem_counts_ii,
+  -- det-sparsifier.tex, Section 1: quad, SpectralApprox, L
+  CutQueryComplexity.DeterministicSparsifier.quad,
+  CutQueryComplexity.DeterministicSparsifier.SpectralApprox,
+  CutQueryComplexity.DeterministicSparsifier.logLen,
+  -- det-sparsifier.tex, Definition 6 (`def:T`), Lemma 9 lists, Lemma 10 routing data
+  CutQueryComplexity.DeterministicSparsifier.TStatement,
+  CutQueryComplexity.DeterministicSparsifier.CoverList,
+  CutQueryComplexity.DeterministicSparsifier.CoverProvider,
+  CutQueryComplexity.DeterministicSparsifier.RouteData,
+  CutQueryComplexity.DeterministicSparsifier.RouteData.Valid,
+  -- det-sparsifier.tex, facts on quad and SpectralApprox, Loewner order, relabelling
+  CutQueryComplexity.DeterministicSparsifier.quad_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.quad_zero,
+  CutQueryComplexity.DeterministicSparsifier.quad_congr,
+  CutQueryComplexity.DeterministicSparsifier.quad_add,
+  CutQueryComplexity.DeterministicSparsifier.quad_scale,
+  CutQueryComplexity.DeterministicSparsifier.quad_finiteSum,
+  CutQueryComplexity.DeterministicSparsifier.quad_sumGraphs,
+  CutQueryComplexity.DeterministicSparsifier.quad_mono,
+  CutQueryComplexity.DeterministicSparsifier.quad_add_const,
+  CutQueryComplexity.DeterministicSparsifier.quad_indicator,
+  CutQueryComplexity.DeterministicSparsifier.SpectralApprox.cut_le,
+  CutQueryComplexity.DeterministicSparsifier.SpectralApprox.refl,
+  CutQueryComplexity.DeterministicSparsifier.SpectralApprox.mono,
+  CutQueryComplexity.DeterministicSparsifier.SpectralApprox.trans,
+  CutQueryComplexity.DeterministicSparsifier.SpectralApprox.add,
+  CutQueryComplexity.DeterministicSparsifier.SpectralApprox.zero,
+  CutQueryComplexity.DeterministicSparsifier.SpectralApprox.finiteSum,
+  CutQueryComplexity.DeterministicSparsifier.SpectralApprox.sumGraphs_map,
+  CutQueryComplexity.DeterministicSparsifier.SpectralApprox.scale,
+  CutQueryComplexity.DeterministicSparsifier.spectralApprox_scale_of_bounds,
+  CutQueryComplexity.DeterministicSparsifier.SpectralApprox.lower,
+  CutQueryComplexity.DeterministicSparsifier.SpectralApprox.upper,
+  CutQueryComplexity.DeterministicSparsifier.edgeWeight,
+  CutQueryComplexity.DeterministicSparsifier.edgeWeight_mk,
+  CutQueryComplexity.DeterministicSparsifier.edgeWeight_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.laplacian,
+  CutQueryComplexity.DeterministicSparsifier.sum_sum_sym2_mk,
+  CutQueryComplexity.DeterministicSparsifier.quad_eq_energy,
+  CutQueryComplexity.DeterministicSparsifier.quad_eq_dotProduct_laplacian,
+  CutQueryComplexity.DeterministicSparsifier.laplacian_isHermitian,
+  CutQueryComplexity.DeterministicSparsifier.laplacian_posSemidef,
+  CutQueryComplexity.DeterministicSparsifier.spectralApprox_iff_loewner,
+  CutQueryComplexity.DeterministicSparsifier.comapGraph,
+  CutQueryComplexity.DeterministicSparsifier.comapGraph_w,
+  CutQueryComplexity.DeterministicSparsifier.pushGraph,
+  CutQueryComplexity.DeterministicSparsifier.pushGraph_w_apply,
+  CutQueryComplexity.DeterministicSparsifier.pushGraph_w_eq_zero,
+  CutQueryComplexity.DeterministicSparsifier.quad_pushGraph,
+  CutQueryComplexity.DeterministicSparsifier.cut_pushGraph,
+  CutQueryComplexity.DeterministicSparsifier.quad_comapGraph,
+  CutQueryComplexity.DeterministicSparsifier.cut_comapGraph,
+  CutQueryComplexity.DeterministicSparsifier.SpectralApprox.pushGraph,
+  CutQueryComplexity.DeterministicSparsifier.edgeCount_le_card_of_cover,
+  CutQueryComplexity.DeterministicSparsifier.edgeCount_le_of_support_le,
+  CutQueryComplexity.DeterministicSparsifier.edgeCount_zero,
+  CutQueryComplexity.DeterministicSparsifier.edgeCount_add_le,
+  -- det-sparsifier.tex, Proposition 4 (`prop:bss`)
+  CutQueryComplexity.DeterministicSparsifier.BSS.cplx,
+  CutQueryComplexity.DeterministicSparsifier.BSS.cplx_apply,
+  CutQueryComplexity.DeterministicSparsifier.BSS.star_cplx,
+  CutQueryComplexity.DeterministicSparsifier.BSS.dotProduct_cplx,
+  CutQueryComplexity.DeterministicSparsifier.BSS.quadForm_sum_vecMulVec,
+  CutQueryComplexity.DeterministicSparsifier.BSS.quadForm_smul_one,
+  CutQueryComplexity.DeterministicSparsifier.BSS.sum_sq_le_of_le,
+  CutQueryComplexity.DeterministicSparsifier.BSS.le_sum_sq_of_le,
+  CutQueryComplexity.DeterministicSparsifier.BSS.incidenceFun,
+  CutQueryComplexity.DeterministicSparsifier.BSS.incidence,
+  CutQueryComplexity.DeterministicSparsifier.BSS.incidence_apply,
+  CutQueryComplexity.DeterministicSparsifier.BSS.norm_sq_incidence,
+  CutQueryComplexity.DeterministicSparsifier.BSS.img,
+  CutQueryComplexity.DeterministicSparsifier.BSS.rk,
+  CutQueryComplexity.DeterministicSparsifier.BSS.rk_le,
+  CutQueryComplexity.DeterministicSparsifier.BSS.quad_eq_zero_of_rk_eq_zero,
+  CutQueryComplexity.DeterministicSparsifier.BSS.onb,
+  CutQueryComplexity.DeterministicSparsifier.BSS.edgeVec,
+  CutQueryComplexity.DeterministicSparsifier.BSS.sum_edgeVec,
+  CutQueryComplexity.DeterministicSparsifier.BSS.sum_coord_edgeVec,
+  CutQueryComplexity.DeterministicSparsifier.BSS.sum_coord_sq,
+  CutQueryComplexity.DeterministicSparsifier.BSS.reweight,
+  CutQueryComplexity.DeterministicSparsifier.BSS.quad_reweight,
+  CutQueryComplexity.DeterministicSparsifier.BSS.reweight_support,
+  CutQueryComplexity.DeterministicSparsifier.BSS.reweight_edgeCount,
+  CutQueryComplexity.DeterministicSparsifier.BSS.sqrt_ratio_le,
+  CutQueryComplexity.DeterministicSparsifier.BSS.exists_reweight,
+  CutQueryComplexity.DeterministicSparsifier.explicit_bss,
+  CutQueryComplexity.DeterministicSparsifier.BSS.explicit_bss_36,
+  CutQueryComplexity.DeterministicSparsifier.BSS.compress,
+  CutQueryComplexity.DeterministicSparsifier.BSS.compress_support,
+  CutQueryComplexity.DeterministicSparsifier.BSS.compress_edgeCount,
+  CutQueryComplexity.DeterministicSparsifier.BSS.compress_spectral,
+  -- det-sparsifier.tex, Lemma 7 (`lem:block`)
+  CutQueryComplexity.DeterministicSparsifier.Blocks.ofDTree,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.run_ofDTree,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.eval_ofDTree,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.cost_ofDTree,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.rect,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.rect_eval,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.rect_cost,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.pieceGraph,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.pieceGraph_w_eq_zero,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.cut_pieceGraph_self,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.cut_pieceGraph_of_disjoint,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.pieceQuery,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.disjoint_inter_sdiff,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.pieceQuery_eval,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.pieceQuery_cost_le,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.pieceEmb,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.range_pieceEmb,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.pieceGraph_w_of_not_range,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.pieceProg,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.pieceQuery_map_eval,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.pieceProg_eval,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.pieceProg_cost_le,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.quad_eq_zero_of_card_le_one,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.pieceProg_spec,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.block,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.mem_block,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.card_block_le,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.block_eq_or_disjoint,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.numBlocks,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.le_mul_numBlocks,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.numBlocks_le,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.numBlocks_mul_le,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.pieces,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.card_pieces_le,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.sum_pieceGraph,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.blocksProg,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.blocksProg_spec,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.learnProg,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.learnProg_eval,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.learnProg_cost,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.add_choose_two_le,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.params,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.Cblk,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.Cblk_eq,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.GoodProg,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.family,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.family_good,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.blocksT,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.blocksT_spec,
+  CutQueryComplexity.DeterministicSparsifier.Blocks.blocks,
+  -- det-sparsifier.tex, Lemma 9 (`lem:cover`), the public lists
+  CutQueryComplexity.DeterministicSparsifier.Cover.ThreeQuarter,
+  CutQueryComplexity.DeterministicSparsifier.Cover.exists_subset_sum_le,
+  CutQueryComplexity.DeterministicSparsifier.Cover.half_heavy_of_threeQuarter,
+  CutQueryComplexity.DeterministicSparsifier.Cover.card_filter_many_le,
+  CutQueryComplexity.DeterministicSparsifier.Cover.exp_neg_four_le,
+  CutQueryComplexity.DeterministicSparsifier.Cover.miss_pow_le,
+  CutQueryComplexity.DeterministicSparsifier.Cover.bad_count_lt,
+  CutQueryComplexity.DeterministicSparsifier.Cover.one_le_logLen,
+  CutQueryComplexity.DeterministicSparsifier.Cover.exists_threeQuarter,
+  CutQueryComplexity.DeterministicSparsifier.Cover.length_filter_ofFn,
+  CutQueryComplexity.DeterministicSparsifier.Cover.coverList_ofFn,
+  CutQueryComplexity.DeterministicSparsifier.Cover.coverLists,
+  CutQueryComplexity.DeterministicSparsifier.Cover.coverProvider_coverLists,
+  CutQueryComplexity.DeterministicSparsifier.Cover.exists_coverProvider,
+  -- det-sparsifier.tex, Lemmas 8 and 9 (`lem:peel`, `lem:cover`), programs
+  CutQueryComplexity.DeterministicSparsifier.Rows.forFun,
+  CutQueryComplexity.DeterministicSparsifier.Rows.eval_forFun,
+  CutQueryComplexity.DeterministicSparsifier.Rows.cost_forFun,
+  CutQueryComplexity.DeterministicSparsifier.Rows.sums,
+  CutQueryComplexity.DeterministicSparsifier.Rows.node,
+  CutQueryComplexity.DeterministicSparsifier.Rows.node_sublist,
+  CutQueryComplexity.DeterministicSparsifier.Rows.node_nodup,
+  CutQueryComplexity.DeterministicSparsifier.Rows.node_children,
+  CutQueryComplexity.DeterministicSparsifier.Rows.node_children_disjoint,
+  CutQueryComplexity.DeterministicSparsifier.Rows.node_disjoint,
+  CutQueryComplexity.DeterministicSparsifier.Rows.node_length_child,
+  CutQueryComplexity.DeterministicSparsifier.Rows.node_depth,
+  CutQueryComplexity.DeterministicSparsifier.Rows.depth_lt_of_two_le,
+  CutQueryComplexity.DeterministicSparsifier.Rows.PeelState,
+  CutQueryComplexity.DeterministicSparsifier.Rows.Peeled,
+  CutQueryComplexity.DeterministicSparsifier.Rows.peelInit,
+  CutQueryComplexity.DeterministicSparsifier.Rows.peelLoop,
+  CutQueryComplexity.DeterministicSparsifier.Rows.peel,
+  CutQueryComplexity.DeterministicSparsifier.Rows.peelPot,
+  CutQueryComplexity.DeterministicSparsifier.Rows.PeelStop,
+  CutQueryComplexity.DeterministicSparsifier.Rows.PeelInv,
+  CutQueryComplexity.DeterministicSparsifier.Rows.peelInv_init,
+  CutQueryComplexity.DeterministicSparsifier.Rows.PeelInv.drop_empty,
+  CutQueryComplexity.DeterministicSparsifier.Rows.PeelInv.remove_leaf,
+  CutQueryComplexity.DeterministicSparsifier.Rows.PeelInv.split,
+  CutQueryComplexity.DeterministicSparsifier.Rows.sum_insert_le_nat,
+  CutQueryComplexity.DeterministicSparsifier.Rows.peelPot_erase,
+  CutQueryComplexity.DeterministicSparsifier.Rows.peelPot_split,
+  CutQueryComplexity.DeterministicSparsifier.Rows.peelLoop_cost,
+  CutQueryComplexity.DeterministicSparsifier.Rows.peelLoop_spec,
+  CutQueryComplexity.DeterministicSparsifier.Rows.trace_length_le,
+  CutQueryComplexity.DeterministicSparsifier.Rows.PeelSpec,
+  CutQueryComplexity.DeterministicSparsifier.Rows.peel_spec,
+  CutQueryComplexity.DeterministicSparsifier.Rows.PeelSpec.dichotomy,
+  CutQueryComplexity.DeterministicSparsifier.Rows.heavy,
+  CutQueryComplexity.DeterministicSparsifier.Rows.heavy_spec,
+  CutQueryComplexity.DeterministicSparsifier.Rows.halve,
+  CutQueryComplexity.DeterministicSparsifier.Rows.HalveGood,
+  CutQueryComplexity.DeterministicSparsifier.Rows.halve_spec,
+  CutQueryComplexity.DeterministicSparsifier.Rows.fill,
+  CutQueryComplexity.DeterministicSparsifier.Rows.fill_le_cap,
+  CutQueryComplexity.DeterministicSparsifier.Rows.fill_eq_zero,
+  CutQueryComplexity.DeterministicSparsifier.Rows.fill_sum,
+  CutQueryComplexity.DeterministicSparsifier.Rows.slotProb,
+  CutQueryComplexity.DeterministicSparsifier.Rows.select,
+  CutQueryComplexity.DeterministicSparsifier.Rows.two_pow_clog_lt,
+  CutQueryComplexity.DeterministicSparsifier.Rows.select_spec,
+  CutQueryComplexity.DeterministicSparsifier.Rows.table,
+  CutQueryComplexity.DeterministicSparsifier.Rows.table_spec,
+  CutQueryComplexity.DeterministicSparsifier.Rows.best,
+  CutQueryComplexity.DeterministicSparsifier.Rows.greedy,
+  CutQueryComplexity.DeterministicSparsifier.Rows.greedy_sound,
+  CutQueryComplexity.DeterministicSparsifier.Rows.greedy_card,
+  CutQueryComplexity.DeterministicSparsifier.Rows.sum_card_filter_eq,
+  CutQueryComplexity.DeterministicSparsifier.Rows.best_halves,
+  CutQueryComplexity.DeterministicSparsifier.Rows.greedy_complete,
+  CutQueryComplexity.DeterministicSparsifier.Rows.cover_spec,
+  CutQueryComplexity.DeterministicSparsifier.Rows.cover_rows,
+  CutQueryComplexity.DeterministicSparsifier.Rows.resRow,
+  CutQueryComplexity.DeterministicSparsifier.Rows.resRow_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Rows.resRow_le,
+  CutQueryComplexity.DeterministicSparsifier.Rows.rect,
+  CutQueryComplexity.DeterministicSparsifier.Rows.rect_eval,
+  CutQueryComplexity.DeterministicSparsifier.Rows.rect_cost,
+  CutQueryComplexity.DeterministicSparsifier.Rows.rowSum,
+  CutQueryComplexity.DeterministicSparsifier.Rows.rowSum_eval,
+  CutQueryComplexity.DeterministicSparsifier.Rows.rowSum_cost,
+  CutQueryComplexity.DeterministicSparsifier.Rows.onRow,
+  CutQueryComplexity.DeterministicSparsifier.Rows.eval_onRow,
+  CutQueryComplexity.DeterministicSparsifier.Rows.cost_onRow_le,
+  -- det-sparsifier.tex, Lemma 10 (`lem:attach`)
+  CutQueryComplexity.DeterministicSparsifier.Attach.prodS,
+  CutQueryComplexity.DeterministicSparsifier.Attach.ell,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Params,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Status,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Status.parent,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Status.mass,
+  CutQueryComplexity.DeterministicSparsifier.Attach.peelRow,
+  CutQueryComplexity.DeterministicSparsifier.Attach.peelAll,
+  CutQueryComplexity.DeterministicSparsifier.Attach.kval,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Kgraph,
+  CutQueryComplexity.DeterministicSparsifier.Attach.unif,
+  CutQueryComplexity.DeterministicSparsifier.Attach.point,
+  CutQueryComplexity.DeterministicSparsifier.Attach.IsExc,
+  CutQueryComplexity.DeterministicSparsifier.Attach.tableFor,
+  CutQueryComplexity.DeterministicSparsifier.Attach.qual,
+  CutQueryComplexity.DeterministicSparsifier.Attach.rowsOf,
+  CutQueryComplexity.DeterministicSparsifier.Attach.assign,
+  CutQueryComplexity.DeterministicSparsifier.Attach.stepFor,
+  CutQueryComplexity.DeterministicSparsifier.Attach.RoundOut,
+  CutQueryComplexity.DeterministicSparsifier.Attach.RoundOut.empty,
+  CutQueryComplexity.DeterministicSparsifier.Attach.roundProg,
+  CutQueryComplexity.DeterministicSparsifier.Attach.initStatus,
+  CutQueryComplexity.DeterministicSparsifier.Attach.before,
+  CutQueryComplexity.DeterministicSparsifier.Attach.rounds,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out,
+  CutQueryComplexity.DeterministicSparsifier.Attach.attach,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.K,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.μ,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.status,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.final,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.type,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.p,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.pool,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.Z,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.T,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.toRouteData,
+  CutQueryComplexity.DeterministicSparsifier.Attach.eval_forFun_univ,
+  CutQueryComplexity.DeterministicSparsifier.Attach.cost_forFun_univ,
+  CutQueryComplexity.DeterministicSparsifier.Attach.tabOf,
+  CutQueryComplexity.DeterministicSparsifier.Attach.roundProg_eval,
+  CutQueryComplexity.DeterministicSparsifier.Attach.roundProg_cost,
+  CutQueryComplexity.DeterministicSparsifier.Attach.rounds_eval_succ,
+  CutQueryComplexity.DeterministicSparsifier.Attach.rounds_cost_succ,
+  CutQueryComplexity.DeterministicSparsifier.Attach.rounds_eval_stable,
+  CutQueryComplexity.DeterministicSparsifier.Attach.rounds_eval_stable',
+  CutQueryComplexity.DeterministicSparsifier.Attach.before_stable,
+  CutQueryComplexity.DeterministicSparsifier.Attach.prodS_succ,
+  CutQueryComplexity.DeterministicSparsifier.Attach.prodS_pos,
+  CutQueryComplexity.DeterministicSparsifier.Attach.ell_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Hyp,
+  CutQueryComplexity.DeterministicSparsifier.Attach.omega,
+  CutQueryComplexity.DeterministicSparsifier.Attach.parentsOf,
+  CutQueryComplexity.DeterministicSparsifier.Attach.poolOf,
+  CutQueryComplexity.DeterministicSparsifier.Attach.ActInv,
+  CutQueryComplexity.DeterministicSparsifier.Attach.AttInv,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Good,
+  CutQueryComplexity.DeterministicSparsifier.Attach.omega_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Attach.omega_le,
+  CutQueryComplexity.DeterministicSparsifier.Attach.omega_of_mem,
+  CutQueryComplexity.DeterministicSparsifier.Attach.mu_eq,
+  CutQueryComplexity.DeterministicSparsifier.Attach.mu_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Attach.resRow_empty,
+  CutQueryComplexity.DeterministicSparsifier.Attach.peelRow_spec,
+  CutQueryComplexity.DeterministicSparsifier.Attach.peelAll_eval,
+  CutQueryComplexity.DeterministicSparsifier.Attach.peelAll_cost,
+  CutQueryComplexity.DeterministicSparsifier.Attach.kval_eq,
+  CutQueryComplexity.DeterministicSparsifier.Attach.K_le,
+  CutQueryComplexity.DeterministicSparsifier.Attach.K_ge,
+  CutQueryComplexity.DeterministicSparsifier.Attach.degree_subtract_le,
+  CutQueryComplexity.DeterministicSparsifier.Attach.unif_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Attach.unif_le,
+  CutQueryComplexity.DeterministicSparsifier.Attach.sum_unif,
+  CutQueryComplexity.DeterministicSparsifier.Attach.exists_mem_of_unif,
+  CutQueryComplexity.DeterministicSparsifier.Attach.sum_point,
+  CutQueryComplexity.DeterministicSparsifier.Attach.point_dyadic,
+  CutQueryComplexity.DeterministicSparsifier.Attach.card_ge_of_cap,
+  CutQueryComplexity.DeterministicSparsifier.Attach.rowsOf_mem,
+  CutQueryComplexity.DeterministicSparsifier.Attach.mem_parentsOf,
+  CutQueryComplexity.DeterministicSparsifier.Attach.good_init,
+  CutQueryComplexity.DeterministicSparsifier.Attach.T_bound,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Z_bound,
+  CutQueryComplexity.DeterministicSparsifier.Attach.yrow,
+  CutQueryComplexity.DeterministicSparsifier.Attach.tab_active,
+  CutQueryComplexity.DeterministicSparsifier.Attach.tableFor_cost,
+  CutQueryComplexity.DeterministicSparsifier.Attach.qual_eq,
+  CutQueryComplexity.DeterministicSparsifier.Attach.step_idle,
+  CutQueryComplexity.DeterministicSparsifier.Attach.step_done,
+  CutQueryComplexity.DeterministicSparsifier.Attach.step_none,
+  CutQueryComplexity.DeterministicSparsifier.Attach.step_exc,
+  CutQueryComplexity.DeterministicSparsifier.Attach.step_heavy,
+  CutQueryComplexity.DeterministicSparsifier.Attach.step_last,
+  CutQueryComplexity.DeterministicSparsifier.Attach.prodS_pos_of_le,
+  CutQueryComplexity.DeterministicSparsifier.Attach.mass_pos,
+  CutQueryComplexity.DeterministicSparsifier.Attach.assign_spec,
+  CutQueryComplexity.DeterministicSparsifier.Attach.assign_chosen,
+  CutQueryComplexity.DeterministicSparsifier.Attach.attInv_exc,
+  CutQueryComplexity.DeterministicSparsifier.Attach.attInv_heavy,
+  CutQueryComplexity.DeterministicSparsifier.Attach.attInv_last,
+  CutQueryComplexity.DeterministicSparsifier.Attach.actInv_next,
+  CutQueryComplexity.DeterministicSparsifier.Attach.assign_eq_none,
+  CutQueryComplexity.DeterministicSparsifier.Attach.chosen_card,
+  CutQueryComplexity.DeterministicSparsifier.Attach.active_facts,
+  CutQueryComplexity.DeterministicSparsifier.Attach.round_good,
+  CutQueryComplexity.DeterministicSparsifier.Attach.round_pool,
+  CutQueryComplexity.DeterministicSparsifier.Attach.round_row,
+  CutQueryComplexity.DeterministicSparsifier.Attach.clog_le_logLen,
+  CutQueryComplexity.DeterministicSparsifier.Attach.round_cost,
+  CutQueryComplexity.DeterministicSparsifier.Attach.roundBound,
+  CutQueryComplexity.DeterministicSparsifier.Attach.rounds_good,
+  CutQueryComplexity.DeterministicSparsifier.Attach.final_round,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Bounds,
+  CutQueryComplexity.DeterministicSparsifier.Attach.attach_eval,
+  CutQueryComplexity.DeterministicSparsifier.Attach.attach_cost,
+  CutQueryComplexity.DeterministicSparsifier.Attach.cost_arith,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.type_of_done,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.p_of_done,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.type_of_idle,
+  CutQueryComplexity.DeterministicSparsifier.Attach.Out.p_of_idle,
+  CutQueryComplexity.DeterministicSparsifier.Attach.attach_spec,
+  -- det-sparsifier.tex, Lemma 11 (`lem:middle`)
+  CutQueryComplexity.DeterministicSparsifier.Routing.TypePair,
+  CutQueryComplexity.DeterministicSparsifier.Routing.typePair_comm,
+  CutQueryComplexity.DeterministicSparsifier.Routing.pairGraph,
+  CutQueryComplexity.DeterministicSparsifier.Routing.PointPair,
+  CutQueryComplexity.DeterministicSparsifier.Routing.denom,
+  CutQueryComplexity.DeterministicSparsifier.Routing.outerOf,
+  CutQueryComplexity.DeterministicSparsifier.Routing.proj,
+  CutQueryComplexity.DeterministicSparsifier.Routing.massDiag,
+  CutQueryComplexity.DeterministicSparsifier.Routing.massOff,
+  CutQueryComplexity.DeterministicSparsifier.Routing.typeSet,
+  CutQueryComplexity.DeterministicSparsifier.Routing.pairDeg,
+  CutQueryComplexity.DeterministicSparsifier.Routing.outer,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midWeight,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midWeight_swap,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midDiag,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOffW,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOff,
+  CutQueryComplexity.DeterministicSparsifier.Routing.subtract_w_eq,
+  CutQueryComplexity.DeterministicSparsifier.Routing.subtract_w_le,
+  CutQueryComplexity.DeterministicSparsifier.Routing.w_le_degree,
+  CutQueryComplexity.DeterministicSparsifier.Routing.degree_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Routing.one_le_type_left,
+  CutQueryComplexity.DeterministicSparsifier.Routing.one_le_type_right,
+  CutQueryComplexity.DeterministicSparsifier.Routing.sum_p_compl,
+  CutQueryComplexity.DeterministicSparsifier.Routing.sum_p_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Routing.sum_p_le_one,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midWeight_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midDiag_w,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOff_w_inl_inr,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOff_w_inr_inl,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOff_w_inl_inl,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOff_w_inr_inr,
+  CutQueryComplexity.DeterministicSparsifier.Routing.pairGraph_w_le,
+  CutQueryComplexity.DeterministicSparsifier.Routing.pairDeg_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Routing.pairDeg_le,
+  CutQueryComplexity.DeterministicSparsifier.Routing.type_of_pairDeg_ne,
+  CutQueryComplexity.DeterministicSparsifier.Routing.pairDeg_mul_p_self,
+  CutQueryComplexity.DeterministicSparsifier.Routing.outerOf_w,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midWeight_support,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midDiag_support,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOff_support,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quad_proj,
+  CutQueryComplexity.DeterministicSparsifier.Routing.sum_pairGraph_diag,
+  CutQueryComplexity.DeterministicSparsifier.Routing.sum_pairGraph_off,
+  CutQueryComplexity.DeterministicSparsifier.Routing.sum_route_exchange,
+  CutQueryComplexity.DeterministicSparsifier.Routing.sum_mul_one_sub,
+  CutQueryComplexity.DeterministicSparsifier.Routing.sim_unordered,
+  CutQueryComplexity.DeterministicSparsifier.Routing.cut_midDiag,
+  CutQueryComplexity.DeterministicSparsifier.Routing.toLeft_compl,
+  CutQueryComplexity.DeterministicSparsifier.Routing.toRight_compl,
+  CutQueryComplexity.DeterministicSparsifier.Routing.cut_midOff_eq,
+  CutQueryComplexity.DeterministicSparsifier.Routing.cut_midOff,
+  CutQueryComplexity.DeterministicSparsifier.Routing.cut_midDiag_unordered,
+  CutQueryComplexity.DeterministicSparsifier.Routing.cut_midOff_unordered,
+  CutQueryComplexity.DeterministicSparsifier.Routing.residualCross_cost,
+  CutQueryComplexity.DeterministicSparsifier.Routing.pairGraph_cross,
+  CutQueryComplexity.DeterministicSparsifier.Routing.bilinQuery,
+  CutQueryComplexity.DeterministicSparsifier.Routing.bilinQuery_cost,
+  CutQueryComplexity.DeterministicSparsifier.Routing.bilinQuery_eval,
+  CutQueryComplexity.DeterministicSparsifier.Routing.bitSet,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quadQuery,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quadQuery_cost,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quadQuery_eval,
+  CutQueryComplexity.DeterministicSparsifier.Routing.numer,
+  CutQueryComplexity.DeterministicSparsifier.Routing.simCut,
+  CutQueryComplexity.DeterministicSparsifier.Routing.simCut_cost,
+  CutQueryComplexity.DeterministicSparsifier.Routing.lt_two_pow_log,
+  CutQueryComplexity.DeterministicSparsifier.Routing.simCut_eval,
+  CutQueryComplexity.DeterministicSparsifier.Routing.sum_p_dyadic,
+  CutQueryComplexity.DeterministicSparsifier.Routing.denom_pos,
+  CutQueryComplexity.DeterministicSparsifier.Routing.pointPair_of_lt,
+  CutQueryComplexity.DeterministicSparsifier.Routing.sum_p_denom,
+  CutQueryComplexity.DeterministicSparsifier.Routing.massDiag_denom,
+  CutQueryComplexity.DeterministicSparsifier.Routing.massOff_denom,
+  CutQueryComplexity.DeterministicSparsifier.Routing.cost_denom_le,
+  CutQueryComplexity.DeterministicSparsifier.Routing.cost_denom_point,
+  CutQueryComplexity.DeterministicSparsifier.Routing.cost_denom_pointPair,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midDiagQuery,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOffQuery,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midDiagQuery_cost,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOffQuery_cost,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midDiagQuery_cost_point,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOffQuery_cost_point,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midDiagQuery_spec,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOffQuery_spec,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midDiag_simulate,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOff_simulate,
+  CutQueryComplexity.DeterministicSparsifier.Routing.rowQuery,
+  CutQueryComplexity.DeterministicSparsifier.Routing.typedSet,
+  CutQueryComplexity.DeterministicSparsifier.Routing.rowList,
+  CutQueryComplexity.DeterministicSparsifier.Routing.rowSumsQuery,
+  CutQueryComplexity.DeterministicSparsifier.Routing.degOf,
+  CutQueryComplexity.DeterministicSparsifier.Routing.degreesQuery,
+  CutQueryComplexity.DeterministicSparsifier.Routing.pairDeg_eq_row,
+  CutQueryComplexity.DeterministicSparsifier.Routing.degreesQuery_eval,
+  CutQueryComplexity.DeterministicSparsifier.Routing.degreesQuery_cost,
+  CutQueryComplexity.DeterministicSparsifier.Routing.degreesQuery_spec,
+  -- det-sparsifier.tex, Lemma 12 (`lem:assembly`)
+  CutQueryComplexity.DeterministicSparsifier.Routing.qform,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quad_eq_qform,
+  CutQueryComplexity.DeterministicSparsifier.Routing.qform_add,
+  CutQueryComplexity.DeterministicSparsifier.Routing.qform_smul,
+  CutQueryComplexity.DeterministicSparsifier.Routing.qform_sum,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quad_nonneg_aux,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quad_le_of_w_le,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quad_eq_of_offdiag,
+  CutQueryComplexity.DeterministicSparsifier.Routing.pairs,
+  CutQueryComplexity.DeterministicSparsifier.Routing.mem_pairs,
+  CutQueryComplexity.DeterministicSparsifier.Routing.assemble,
+  CutQueryComplexity.DeterministicSparsifier.Routing.assemble_congr,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quad_assemble,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOnV,
+  CutQueryComplexity.DeterministicSparsifier.Routing.routedJ,
+  CutQueryComplexity.DeterministicSparsifier.Routing.outerSq,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midSq,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midSq_symm,
+  CutQueryComplexity.DeterministicSparsifier.Routing.path_lower,
+  CutQueryComplexity.DeterministicSparsifier.Routing.path_upper,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quad_outerOf,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quad_outer,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quad_midDiag,
+  CutQueryComplexity.DeterministicSparsifier.Routing.sum_midWeight_sq,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quad_midOff,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midSq_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Routing.pairGraph_ne_zero,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midEnergy,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midEnergy_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Routing.routed_lower,
+  CutQueryComplexity.DeterministicSparsifier.Routing.routed_upper,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quad_outer_le,
+  CutQueryComplexity.DeterministicSparsifier.Routing.w_eq_K_add_pairs,
+  CutQueryComplexity.DeterministicSparsifier.Routing.quad_decomp,
+  CutQueryComplexity.DeterministicSparsifier.Routing.midOnV_bounds,
+  CutQueryComplexity.DeterministicSparsifier.Routing.assembly,
+  CutQueryComplexity.DeterministicSparsifier.Routing.assemble_learned,
+  -- det-sparsifier.tex, Proposition 14 (`prop:grid`), recursive calls and exact learning
+  CutQueryComplexity.DeterministicSparsifier.Rec.TGuarantee,
+  CutQueryComplexity.DeterministicSparsifier.Rec.tStatement_iff,
+  CutQueryComplexity.DeterministicSparsifier.Rec.tProg,
+  CutQueryComplexity.DeterministicSparsifier.Rec.tProg_spec,
+  CutQueryComplexity.DeterministicSparsifier.Rec.TGuarantee.cost_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Rec.Simulates,
+  CutQueryComplexity.DeterministicSparsifier.Rec.Simulates.subst_eval,
+  CutQueryComplexity.DeterministicSparsifier.Rec.Simulates.subst_cost,
+  CutQueryComplexity.DeterministicSparsifier.Rec.simRect,
+  CutQueryComplexity.DeterministicSparsifier.Rec.simRect_eval,
+  CutQueryComplexity.DeterministicSparsifier.Rec.simRect_cost,
+  CutQueryComplexity.DeterministicSparsifier.Rec.SpectralApprox.comap_of_push,
+  CutQueryComplexity.DeterministicSparsifier.Rec.edgeCount_pushGraph_le,
+  CutQueryComplexity.DeterministicSparsifier.Rec.edgeCount_comapGraph_le,
+  CutQueryComplexity.DeterministicSparsifier.Rec.enum,
+  CutQueryComplexity.DeterministicSparsifier.Rec.enum_mem,
+  CutQueryComplexity.DeterministicSparsifier.Rec.enum_equivFin,
+  CutQueryComplexity.DeterministicSparsifier.Rec.range_enum,
+  CutQueryComplexity.DeterministicSparsifier.Rec.w_eq_zero_of_support,
+  CutQueryComplexity.DeterministicSparsifier.Rec.pullShore,
+  CutQueryComplexity.DeterministicSparsifier.Rec.padGraph,
+  CutQueryComplexity.DeterministicSparsifier.Rec.liftOut,
+  CutQueryComplexity.DeterministicSparsifier.Rec.cut_padGraph,
+  CutQueryComplexity.DeterministicSparsifier.Rec.approx_liftOut,
+  CutQueryComplexity.DeterministicSparsifier.Rec.liftOut_support,
+  CutQueryComplexity.DeterministicSparsifier.Rec.edgeCount_liftOut_le,
+  CutQueryComplexity.DeterministicSparsifier.Rec.embedProg,
+  CutQueryComplexity.DeterministicSparsifier.Rec.Simulates.pad,
+  CutQueryComplexity.DeterministicSparsifier.Rec.embedProg_eval,
+  CutQueryComplexity.DeterministicSparsifier.Rec.embedProg_cost_le,
+  CutQueryComplexity.DeterministicSparsifier.Rec.embedProg_spec,
+  CutQueryComplexity.DeterministicSparsifier.Rec.embedProg_support,
+  CutQueryComplexity.DeterministicSparsifier.Rec.embedProg_edgeCount,
+  CutQueryComplexity.DeterministicSparsifier.Rec.embedProg_tspec,
+  CutQueryComplexity.DeterministicSparsifier.Rec.crossPiece,
+  CutQueryComplexity.DeterministicSparsifier.Rec.crossPiece_support,
+  CutQueryComplexity.DeterministicSparsifier.Rec.cut_crossPiece,
+  CutQueryComplexity.DeterministicSparsifier.Rec.disjoint_shore_inter_sdiff,
+  CutQueryComplexity.DeterministicSparsifier.Rec.pieceSim,
+  CutQueryComplexity.DeterministicSparsifier.Rec.Simulates.piece,
+  CutQueryComplexity.DeterministicSparsifier.Rec.sideGroup,
+  CutQueryComplexity.DeterministicSparsifier.Rec.numGroups,
+  CutQueryComplexity.DeterministicSparsifier.Rec.sideGroup_subset,
+  CutQueryComplexity.DeterministicSparsifier.Rec.card_sideGroup_le,
+  CutQueryComplexity.DeterministicSparsifier.Rec.sideGroup_disjoint,
+  CutQueryComplexity.DeterministicSparsifier.Rec.eq_of_mem_sideGroup,
+  CutQueryComplexity.DeterministicSparsifier.Rec.card_le_numGroups_mul,
+  CutQueryComplexity.DeterministicSparsifier.Rec.numGroups_mul_le,
+  CutQueryComplexity.DeterministicSparsifier.Rec.exists_mem_sideGroup,
+  CutQueryComplexity.DeterministicSparsifier.Rec.bipartite_comm,
+  CutQueryComplexity.DeterministicSparsifier.Rec.sum_crossPiece,
+  CutQueryComplexity.DeterministicSparsifier.Rec.pieceRun,
+  CutQueryComplexity.DeterministicSparsifier.Rec.bipartiteProg,
+  CutQueryComplexity.DeterministicSparsifier.Rec.bipartiteProg_eval_eq,
+  CutQueryComplexity.DeterministicSparsifier.Rec.bipartiteProg_cost_eq,
+  CutQueryComplexity.DeterministicSparsifier.Rec.piece_spec,
+  CutQueryComplexity.DeterministicSparsifier.Rec.bipartiteProg_spec,
+  CutQueryComplexity.DeterministicSparsifier.Rec.exists_mem_of_sumGraphs_ne_zero,
+  CutQueryComplexity.DeterministicSparsifier.Rec.bipartiteProg_support,
+  CutQueryComplexity.DeterministicSparsifier.Rec.edgeCount_sumGraphs_le,
+  CutQueryComplexity.DeterministicSparsifier.Rec.bipartiteProg_edgeCount,
+  CutQueryComplexity.DeterministicSparsifier.Rec.TGuarantee.div_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Rec.bipartiteProg_tspec,
+  CutQueryComplexity.DeterministicSparsifier.Rec.bipartiteProg_cost_le,
+  CutQueryComplexity.DeterministicSparsifier.Rec.learnedGraph,
+  CutQueryComplexity.DeterministicSparsifier.Rec.exactProg,
+  CutQueryComplexity.DeterministicSparsifier.Rec.simRect_singleton,
+  CutQueryComplexity.DeterministicSparsifier.Rec.exactProg_eval,
+  CutQueryComplexity.DeterministicSparsifier.Rec.exactProg_cost,
+  CutQueryComplexity.DeterministicSparsifier.Rec.exactProg_spec,
+  CutQueryComplexity.DeterministicSparsifier.Rec.exactProg_support,
+  CutQueryComplexity.DeterministicSparsifier.Rec.exactProg_edgeCount,
+  CutQueryComplexity.DeterministicSparsifier.Rec.pairs_of_support,
+  CutQueryComplexity.DeterministicSparsifier.Rec.pairs_of_bipartite,
+  CutQueryComplexity.DeterministicSparsifier.Rec.simulates_midDiag,
+  CutQueryComplexity.DeterministicSparsifier.Rec.simulates_midDiag_point,
+  CutQueryComplexity.DeterministicSparsifier.Rec.simulates_midOff,
+  CutQueryComplexity.DeterministicSparsifier.Rec.simulates_midOff_point,
+  CutQueryComplexity.DeterministicSparsifier.Rec.simulates_midDiag_pointMass,
+  CutQueryComplexity.DeterministicSparsifier.Rec.simulates_midOff_pointMass,
+  CutQueryComplexity.DeterministicSparsifier.Rec.disjoint_inl_inr,
+  CutQueryComplexity.DeterministicSparsifier.Rec.midOff_bipartite,
+  -- det-sparsifier.tex, Proposition 14 and Theorem 1, the numbers (`eq:slack`, `eq:absorb`, `eq:product`)
+  CutQueryComplexity.DeterministicSparsifier.Params.gridPt,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridF,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridPt_zero,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridPt_pos,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridPt_succ,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridPt_le_half,
+  CutQueryComplexity.DeterministicSparsifier.Params.three_halves_gridPt_succ,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridPt_succ_le_third,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridPt_anti,
+  CutQueryComplexity.DeterministicSparsifier.Params.exists_gridPt_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_log_two_div,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridF_pos,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridF_half,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridF_three_halves_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridF_anti,
+  CutQueryComplexity.DeterministicSparsifier.Params.inv_le_gridF,
+  CutQueryComplexity.DeterministicSparsifier.Params.four_le_gridF,
+  CutQueryComplexity.DeterministicSparsifier.Params.depth,
+  CutQueryComplexity.DeterministicSparsifier.Params.pExp,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_depth,
+  CutQueryComplexity.DeterministicSparsifier.Params.pExp_one,
+  CutQueryComplexity.DeterministicSparsifier.Params.pExp_succ,
+  CutQueryComplexity.DeterministicSparsifier.Params.pExp_mono,
+  CutQueryComplexity.DeterministicSparsifier.Params.pExp_depth,
+  CutQueryComplexity.DeterministicSparsifier.Params.depth_half,
+  CutQueryComplexity.DeterministicSparsifier.Params.depth_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.slack_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.slack_lt,
+  CutQueryComplexity.DeterministicSparsifier.Params.slack_sum,
+  CutQueryComplexity.DeterministicSparsifier.Params.pExp_le_of_lt_depth,
+  CutQueryComplexity.DeterministicSparsifier.Params.pExp_le_of_le_depth,
+  CutQueryComplexity.DeterministicSparsifier.Params.pExp_pos,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_logLen,
+  CutQueryComplexity.DeterministicSparsifier.Params.two_le_logLen,
+  CutQueryComplexity.DeterministicSparsifier.Params.two_mul_le_pow_logLen,
+  CutQueryComplexity.DeterministicSparsifier.Params.pow_logLen_lt,
+  CutQueryComplexity.DeterministicSparsifier.Params.log_le_logLen_mul,
+  CutQueryComplexity.DeterministicSparsifier.Params.logLen_mul_lt,
+  CutQueryComplexity.DeterministicSparsifier.Params.logLen_le_log,
+  CutQueryComplexity.DeterministicSparsifier.Params.log_thousand_logLen_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.Nthr,
+  CutQueryComplexity.DeterministicSparsifier.Params.Absorb,
+  CutQueryComplexity.DeterministicSparsifier.Params.absorb_real,
+  CutQueryComplexity.DeterministicSparsifier.Params.absorb_of_Nthr_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.lt_Nthr_of_not_absorb,
+  CutQueryComplexity.DeterministicSparsifier.Params.sq_le_Nthr_mul,
+  CutQueryComplexity.DeterministicSparsifier.Params.Nthr_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_thousand_logLen,
+  CutQueryComplexity.DeterministicSparsifier.Params.rpow_mono_exp,
+  CutQueryComplexity.DeterministicSparsifier.Params.absorb_rpow,
+  CutQueryComplexity.DeterministicSparsifier.Params.absorb_pow,
+  CutQueryComplexity.DeterministicSparsifier.Params.thousand_logLen_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.logLen_le_rpow,
+  CutQueryComplexity.DeterministicSparsifier.Params.thousand_le_rpow,
+  CutQueryComplexity.DeterministicSparsifier.Params.rpow_sigma_mul_logLen_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.sPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.PPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.rExp,
+  CutQueryComplexity.DeterministicSparsifier.Params.rPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.MPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.half_le_floor,
+  CutQueryComplexity.DeterministicSparsifier.Params.ceil_le_two_mul,
+  CutQueryComplexity.DeterministicSparsifier.Params.sPar_one,
+  CutQueryComplexity.DeterministicSparsifier.Params.sPar_of_two_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_rpow_nat,
+  CutQueryComplexity.DeterministicSparsifier.Params.sPar_le_sigma,
+  CutQueryComplexity.DeterministicSparsifier.Params.sPar_le_rho,
+  CutQueryComplexity.DeterministicSparsifier.Params.half_le_sPar_one,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_sPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.ten_logLen_le_sPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.two_le_sPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.PPar_zero,
+  CutQueryComplexity.DeterministicSparsifier.Params.PPar_succ,
+  CutQueryComplexity.DeterministicSparsifier.Params.PPar_one,
+  CutQueryComplexity.DeterministicSparsifier.Params.PPar_pos,
+  CutQueryComplexity.DeterministicSparsifier.Params.PPar_mono,
+  CutQueryComplexity.DeterministicSparsifier.Params.sPar_one_le_PPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.PPar_le_rpow,
+  CutQueryComplexity.DeterministicSparsifier.Params.rpow_le_PPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.PPar_le_A,
+  CutQueryComplexity.DeterministicSparsifier.Params.PPar_le_n,
+  CutQueryComplexity.DeterministicSparsifier.Params.rPar_pos,
+  CutQueryComplexity.DeterministicSparsifier.Params.rpow_le_rPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.rPar_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.rExp_add_one_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.natLog_two_mul_rPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.natClog_two_mul_rPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.logb_two_mul_rPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.ratio_le_MPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_ten_logLen,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_ratio,
+  CutQueryComplexity.DeterministicSparsifier.Params.MPar_le_two_mul,
+  CutQueryComplexity.DeterministicSparsifier.Params.MPar_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.MPar_succ_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.MPar_anti,
+  CutQueryComplexity.DeterministicSparsifier.Params.rpow_le_MPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.rpow_t_le_MPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.rpow_le_MPar_of_lt,
+  CutQueryComplexity.DeterministicSparsifier.Params.two_le_MPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.pool_le_MPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.set_le_MPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.loadPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.loadPar_of_lt,
+  CutQueryComplexity.DeterministicSparsifier.Params.loadPar_depth,
+  CutQueryComplexity.DeterministicSparsifier.Params.early_load_le_PPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.early_load_le_A,
+  CutQueryComplexity.DeterministicSparsifier.Params.last_load_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.loadPar_le_of_lt,
+  CutQueryComplexity.DeterministicSparsifier.Params.loadPar_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_loadPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.loadPar_mono,
+  CutQueryComplexity.DeterministicSparsifier.Params.last_type_cost_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.last_type_cost_rExp_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.last_type_cost_natLog_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.MPar_mul_le_one,
+  CutQueryComplexity.DeterministicSparsifier.Params.MPar_mul_rpow_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.two_le_rpow_MPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.max_two_le_rpow,
+  CutQueryComplexity.DeterministicSparsifier.Params.max_two_le_rpow_two_mul,
+  CutQueryComplexity.DeterministicSparsifier.Params.div_max_two_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.groups_sq_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.ceilDiv_mul_lt,
+  CutQueryComplexity.DeterministicSparsifier.Params.product_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.max_two_mul_load_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.BPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.BPar_of_lt,
+  CutQueryComplexity.DeterministicSparsifier.Params.BPar_of_not_lt,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_BPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.two_le_BPar,
+  CutQueryComplexity.DeterministicSparsifier.Params.MPar_mul_div_BPar_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.aFac,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_aFac,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_aFac_mul,
+  CutQueryComplexity.DeterministicSparsifier.Params.term_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.card_pairs_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_add_le_aFac,
+  CutQueryComplexity.DeterministicSparsifier.Params.factor_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.factor_le_doubleSum,
+  CutQueryComplexity.DeterministicSparsifier.Params.n_le_q,
+  CutQueryComplexity.DeterministicSparsifier.Params.logLen_mul_sum_sPar_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.row_cost_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.depth_add_three_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.poly_le_exp,
+  CutQueryComplexity.DeterministicSparsifier.Params.blocks_const_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridC,
+  CutQueryComplexity.DeterministicSparsifier.Params.K_step,
+  CutQueryComplexity.DeterministicSparsifier.Params.K_base,
+  CutQueryComplexity.DeterministicSparsifier.Params.K_bound,
+  CutQueryComplexity.DeterministicSparsifier.Params.gExp,
+  CutQueryComplexity.DeterministicSparsifier.Params.tauExp,
+  CutQueryComplexity.DeterministicSparsifier.Params.uExp,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridIdx,
+  CutQueryComplexity.DeterministicSparsifier.Params.chosenIdx,
+  CutQueryComplexity.DeterministicSparsifier.Params.chosenT,
+  CutQueryComplexity.DeterministicSparsifier.Params.logExp,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridPt_gridIdx_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.lt_gridPt_gridIdx,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_logb_logLen,
+  CutQueryComplexity.DeterministicSparsifier.Params.tauExp_pos,
+  CutQueryComplexity.DeterministicSparsifier.Params.tauExp_pow_three,
+  CutQueryComplexity.DeterministicSparsifier.Params.tauExp_mul_logLen,
+  CutQueryComplexity.DeterministicSparsifier.Params.logExp_eq_div,
+  CutQueryComplexity.DeterministicSparsifier.Params.one_le_logExp,
+  CutQueryComplexity.DeterministicSparsifier.Params.gExp_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Params.rpow_gExp,
+  CutQueryComplexity.DeterministicSparsifier.Params.le_gExp,
+  CutQueryComplexity.DeterministicSparsifier.Params.uExp_pos,
+  CutQueryComplexity.DeterministicSparsifier.Params.uExp_le_half,
+  CutQueryComplexity.DeterministicSparsifier.Params.uExp_le_max,
+  CutQueryComplexity.DeterministicSparsifier.Params.min_tau_le_uExp,
+  CutQueryComplexity.DeterministicSparsifier.Params.min_g_le_uExp,
+  CutQueryComplexity.DeterministicSparsifier.Params.chosenT_eq,
+  CutQueryComplexity.DeterministicSparsifier.Params.chosenT_pos,
+  CutQueryComplexity.DeterministicSparsifier.Params.chosenT_le_half,
+  CutQueryComplexity.DeterministicSparsifier.Params.chosenT_le_uExp,
+  CutQueryComplexity.DeterministicSparsifier.Params.lt_chosenT,
+  CutQueryComplexity.DeterministicSparsifier.Params.beta_valid,
+  CutQueryComplexity.DeterministicSparsifier.Params.sq_div_min_eq,
+  CutQueryComplexity.DeterministicSparsifier.Params.max_le_mul_rpow,
+  CutQueryComplexity.DeterministicSparsifier.Params.gridF_chosenT_le,
+  CutQueryComplexity.DeterministicSparsifier.Params.pow_eight_le_two_pow,
+  CutQueryComplexity.DeterministicSparsifier.Params.two_pow_lt_pow_eight,
+  CutQueryComplexity.DeterministicSparsifier.Params.tauExp_le_half_iff,
+  CutQueryComplexity.DeterministicSparsifier.Params.bound_ii,
+  CutQueryComplexity.DeterministicSparsifier.Params.logLen_lt_of_lt_tauExp,
+  CutQueryComplexity.DeterministicSparsifier.Params.bound_i,
+  CutQueryComplexity.DeterministicSparsifier.Params.le_sq_div,
+  CutQueryComplexity.DeterministicSparsifier.Params.theorem1_bounds,
+  -- det-sparsifier.tex, Remark 13 (`rem:one-round`), one round
+  CutQueryComplexity.DeterministicSparsifier.OneRound.tAbs,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.sOne,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.rOne,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.oneParams,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.oneParams_h,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.loadOne,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.routeOne,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.oneRoundProg,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.tAbs_pos,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.tAbs_le_half,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.tAbs_div_eight_le,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.logLen_cube_le,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.logLen_sq_le,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.rpow_mul_rpow,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.mul_rpow_eq,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.one_le_floor_rpow,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.two_le_sOne,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.sOne_le,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.half_le_sOne,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.sOne_le_rpow,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.rpow_le_rOne,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.rOne_le,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.natLog_rOne_le,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.n_div_rOne_le,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.n_le_rpow,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.loadOne_one,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.loadOne_one_le,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.oneParams_hyp,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.attach_one,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.degrees_one,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.q11_one,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.pairs_one,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.assembly_one,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.routeOne_spec,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.aOne,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.bOne,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.one_le_bOne,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.oneRoundProg_spec,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.oneRoundFamily,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.oneRoundT,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.oneRoundT_spec,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.one_round_explicit,
+  CutQueryComplexity.DeterministicSparsifier.OneRound.one_round,
+  -- det-sparsifier.tex, Proposition 14 (`prop:grid`)
+  CutQueryComplexity.DeterministicSparsifier.Grid.Family,
+  CutQueryComplexity.DeterministicSparsifier.Grid.attParams,
+  CutQueryComplexity.DeterministicSparsifier.Grid.diagProg,
+  CutQueryComplexity.DeterministicSparsifier.Grid.offProg,
+  CutQueryComplexity.DeterministicSparsifier.Grid.offPairs,
+  CutQueryComplexity.DeterministicSparsifier.Grid.pairStage,
+  CutQueryComplexity.DeterministicSparsifier.Grid.routeProg,
+  CutQueryComplexity.DeterministicSparsifier.Grid.gridProg,
+  CutQueryComplexity.DeterministicSparsifier.Grid.attParams_hyp,
+  CutQueryComplexity.DeterministicSparsifier.Grid.ell_attParams,
+  CutQueryComplexity.DeterministicSparsifier.Grid.attach_stage,
+  CutQueryComplexity.DeterministicSparsifier.Grid.degrees_stage,
+  CutQueryComplexity.DeterministicSparsifier.Grid.Regime,
+  CutQueryComplexity.DeterministicSparsifier.Grid.RecHyp,
+  CutQueryComplexity.DeterministicSparsifier.Grid.Learned,
+  CutQueryComplexity.DeterministicSparsifier.Grid.diag_recursive,
+  CutQueryComplexity.DeterministicSparsifier.Grid.diag_last,
+  CutQueryComplexity.DeterministicSparsifier.Grid.off_recursive,
+  CutQueryComplexity.DeterministicSparsifier.Grid.off_last,
+  CutQueryComplexity.DeterministicSparsifier.Grid.mem_offPairs,
+  CutQueryComplexity.DeterministicSparsifier.Grid.pairStage_fst,
+  CutQueryComplexity.DeterministicSparsifier.Grid.pairStage_snd,
+  CutQueryComplexity.DeterministicSparsifier.Grid.pairStage_cost,
+  CutQueryComplexity.DeterministicSparsifier.Grid.pairStage_spec,
+  CutQueryComplexity.DeterministicSparsifier.Grid.route_cost_arith,
+  CutQueryComplexity.DeterministicSparsifier.Grid.assembly_stage,
+  CutQueryComplexity.DeterministicSparsifier.Grid.routeProg_cost,
+  CutQueryComplexity.DeterministicSparsifier.Grid.route_spec,
+  CutQueryComplexity.DeterministicSparsifier.Grid.Cprog,
+  CutQueryComplexity.DeterministicSparsifier.Grid.bFac,
+  CutQueryComplexity.DeterministicSparsifier.Grid.one_le_bFac,
+  CutQueryComplexity.DeterministicSparsifier.Grid.two_le_aFac,
+  CutQueryComplexity.DeterministicSparsifier.Grid.gridProg_spec,
+  CutQueryComplexity.DeterministicSparsifier.Grid.step,
+  CutQueryComplexity.DeterministicSparsifier.Grid.Crec,
+  CutQueryComplexity.DeterministicSparsifier.Grid.Crec_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.Grid.step_const_le,
+  CutQueryComplexity.DeterministicSparsifier.Grid.tStatement_mono,
+  CutQueryComplexity.DeterministicSparsifier.Grid.prop14_explicit,
+  CutQueryComplexity.DeterministicSparsifier.Grid.prop14,
+  -- det-sparsifier.tex, Theorem 1 (`thm:main`), the choice of the exponent
+  CutQueryComplexity.DeterministicSparsifier.Final.Large,
+  CutQueryComplexity.DeterministicSparsifier.Final.target,
+  CutQueryComplexity.DeterministicSparsifier.Final.target_valid,
+  CutQueryComplexity.DeterministicSparsifier.Final.two_le_of_large,
+  CutQueryComplexity.DeterministicSparsifier.Final.gridProg,
+  CutQueryComplexity.DeterministicSparsifier.Final.gridProg_spec,
+  CutQueryComplexity.DeterministicSparsifier.Final.prog,
+  CutQueryComplexity.DeterministicSparsifier.Final.budget,
+  CutQueryComplexity.DeterministicSparsifier.Final.tree,
+  CutQueryComplexity.DeterministicSparsifier.Final.prog_cost_le,
+  CutQueryComplexity.DeterministicSparsifier.Final.tree_correct,
+  CutQueryComplexity.DeterministicSparsifier.Final.budget_small,
+  CutQueryComplexity.DeterministicSparsifier.Final.budget_large,
+  CutQueryComplexity.DeterministicSparsifier.Final.sparsifier_of_grid,
+  -- det-sparsifier.tex, Theorem 1 (`thm:main`)
+  CutQueryComplexity.DeterministicSparsifier.deterministic_sparsifier,
+  -- det-sparsifier.tex, Theorem 2(a) via Theorem 1 (`thm:exact`(a) with the first pass from `thm:main`)
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.SparsifierTarget,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.sparsifierTarget,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.thmQ,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.thmT,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.thmT_spec,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.firstConst,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.firstConst_spec,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.alphaOne,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.alphaOne_nonneg,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.alphaOne_cube,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.two_le_alphaOne,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.alphaOne_le,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.alphaOne_le_cubeRoot_sq,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.sq_div_alphaOne,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaFirstPass,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaFirstPass_spectral,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.pull_id_eq,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaFirstPass_quality,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaFirstPass_cost,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.thmQ_alphaOne_le,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaHighBranch,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaHighBranch_correct,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.rest_arith,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaHighBranch_cost,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaMainProg,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.le_card_of_high,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaMainProg_correct,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaBudget,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaMainProg_cost,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaProgram,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaProgram_correct,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaConst,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaConst_pos,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.thmQ_alphaOne_le_real,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.viaBudget_le_real,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.all_mincuts_of_sparsifier,
+  CutQueryComplexity.DeterministicSparsifier.GlobalVia.all_mincuts_four_thirds_via_sparsifier,
+  -- det-sparsifier.tex, Theorem 2(c) and Remark 35, checking raw cut replies
+  CutQueryComplexity.UnitSTMinCut.Guard.unit_cross_nat,
+  CutQueryComplexity.UnitSTMinCut.Guard.rawOk,
+  CutQueryComplexity.UnitSTMinCut.Guard.rawOk_cut,
+  CutQueryComplexity.UnitSTMinCut.Guard.rawOk_spec,
+  CutQueryComplexity.UnitSTMinCut.Guard.rawOk_of_neg,
+  CutQueryComplexity.UnitSTMinCut.Guard.guard,
+  CutQueryComplexity.UnitSTMinCut.Guard.guard_pure,
+  CutQueryComplexity.UnitSTMinCut.Guard.guard_query,
+  CutQueryComplexity.UnitSTMinCut.Guard.transcript,
+  CutQueryComplexity.UnitSTMinCut.Guard.guard_run_of_ok,
+  CutQueryComplexity.UnitSTMinCut.Guard.guard_eval_of_reject,
+  CutQueryComplexity.UnitSTMinCut.Guard.guard_eval_cases,
+  CutQueryComplexity.UnitSTMinCut.Guard.guard_cost_le,
+  CutQueryComplexity.UnitSTMinCut.Guard.transcript_ok_honest,
+  CutQueryComplexity.UnitSTMinCut.Guard.guard_eval_honest,
+  CutQueryComplexity.UnitSTMinCut.Guard.guard_cost_honest,
+  -- det-sparsifier.tex, Theorem 2(c), preprocessing with Lemma 18(ii) (`lem:counts`)
+  CutQueryComplexity.UnitSTMinCut.Core.adj,
+  CutQueryComplexity.UnitSTMinCut.Core.mem_adj,
+  CutQueryComplexity.UnitSTMinCut.Core.crossNat,
+  CutQueryComplexity.UnitSTMinCut.Core.crossNat_le,
+  CutQueryComplexity.UnitSTMinCut.Core.cross_eq_crossNat,
+  CutQueryComplexity.UnitSTMinCut.Core.crossNat_singleton,
+  CutQueryComplexity.UnitSTMinCut.Core.decodeCount,
+  CutQueryComplexity.UnitSTMinCut.Core.decodeCount_natCast,
+  CutQueryComplexity.UnitSTMinCut.Core.decodeCount_le,
+  CutQueryComplexity.UnitSTMinCut.Core.rectDecode,
+  CutQueryComplexity.UnitSTMinCut.Core.rectQ,
+  CutQueryComplexity.UnitSTMinCut.Core.rectQ_eval,
+  CutQueryComplexity.UnitSTMinCut.Core.rectQ_raw,
+  CutQueryComplexity.UnitSTMinCut.Core.rectQ_cost,
+  CutQueryComplexity.UnitSTMinCut.Core.degree_eq_card_adj,
+  CutQueryComplexity.UnitSTMinCut.Core.degreeQ,
+  CutQueryComplexity.UnitSTMinCut.Core.degreeQ_eval,
+  CutQueryComplexity.UnitSTMinCut.Core.degreeQ_cost,
+  CutQueryComplexity.UnitSTMinCut.Core.degreeQ_le,
+  CutQueryComplexity.UnitSTMinCut.Core.rectQ_le,
+  CutQueryComplexity.UnitSTMinCut.Core.rowFamily,
+  CutQueryComplexity.UnitSTMinCut.Core.rowDecode,
+  CutQueryComplexity.UnitSTMinCut.Core.rowVector,
+  CutQueryComplexity.UnitSTMinCut.Core.rowVector_le_one,
+  CutQueryComplexity.UnitSTMinCut.Core.filter_rowVector,
+  CutQueryComplexity.UnitSTMinCut.Core.measure_rowVector,
+  CutQueryComplexity.UnitSTMinCut.Core.sum_rowVector,
+  CutQueryComplexity.UnitSTMinCut.Core.rowDecode_answers,
+  CutQueryComplexity.UnitSTMinCut.Core.rowDecode_eval,
+  CutQueryComplexity.UnitSTMinCut.Core.rowDecode_subset,
+  CutQueryComplexity.UnitSTMinCut.Core.rowDecode_card_le,
+  CutQueryComplexity.UnitSTMinCut.Core.rowDecode_cost,
+  CutQueryComplexity.UnitSTMinCut.Core.peelLoop,
+  CutQueryComplexity.UnitSTMinCut.Core.rowDecode_peel,
+  CutQueryComplexity.UnitSTMinCut.Core.peelLoop_correct,
+  CutQueryComplexity.UnitSTMinCut.Core.peelLoop_C_subset,
+  CutQueryComplexity.UnitSTMinCut.Core.peelLoop_cost_add,
+  CutQueryComplexity.UnitSTMinCut.Core.prefixRow,
+  CutQueryComplexity.UnitSTMinCut.Core.prefixTest,
+  CutQueryComplexity.UnitSTMinCut.Core.seedRow,
+  CutQueryComplexity.UnitSTMinCut.Core.seedEdges,
+  CutQueryComplexity.UnitSTMinCut.Core.inter_adj_eq_rowSupport,
+  CutQueryComplexity.UnitSTMinCut.Core.prefixTest_eval,
+  CutQueryComplexity.UnitSTMinCut.Core.prefixTest_cost,
+  CutQueryComplexity.UnitSTMinCut.Core.left_mono,
+  CutQueryComplexity.UnitSTMinCut.Core.left_zero,
+  CutQueryComplexity.UnitSTMinCut.Core.left_card,
+  CutQueryComplexity.UnitSTMinCut.Core.prefixRow_mono,
+  CutQueryComplexity.UnitSTMinCut.Core.prefixRow_zero,
+  CutQueryComplexity.UnitSTMinCut.Core.not_mem_rowSupport_self,
+  CutQueryComplexity.UnitSTMinCut.Core.prefixRow_card,
+  CutQueryComplexity.UnitSTMinCut.Core.prefixRow_card_succ_le,
+  CutQueryComplexity.UnitSTMinCut.Core.mem_left_of_lt_of_range_eq,
+  CutQueryComplexity.UnitSTMinCut.Core.seedRow_eval,
+  CutQueryComplexity.UnitSTMinCut.Core.seedRow_subset,
+  CutQueryComplexity.UnitSTMinCut.Core.seedRow_card_le,
+  CutQueryComplexity.UnitSTMinCut.Core.seedRow_cost_le,
+  CutQueryComplexity.UnitSTMinCut.Core.seedEdges_eval,
+  CutQueryComplexity.UnitSTMinCut.Core.mem_seedEdges,
+  CutQueryComplexity.UnitSTMinCut.Core.seedEdges_card_le,
+  CutQueryComplexity.UnitSTMinCut.Core.seedEdges_cost_le,
+  CutQueryComplexity.UnitSTMinCut.Core.prepProgram,
+  CutQueryComplexity.UnitSTMinCut.Core.degrees_eval,
+  CutQueryComplexity.UnitSTMinCut.Core.seed_spec,
+  CutQueryComplexity.UnitSTMinCut.Core.prep_spec,
+  CutQueryComplexity.UnitSTMinCut.Core.prepBound,
+  CutQueryComplexity.UnitSTMinCut.Core.prepProgram_cost_le,
+  CutQueryComplexity.UnitSTMinCut.Core.prepProgram_cost_le_of_pow4,
+  CutQueryComplexity.UnitSTMinCut.Core.stDegree,
+  CutQueryComplexity.UnitSTMinCut.Core.one_le_logLen,
+  CutQueryComplexity.UnitSTMinCut.Core.logLen_le_stDegree,
+  CutQueryComplexity.UnitSTMinCut.Core.one_le_stDegree,
+  CutQueryComplexity.UnitSTMinCut.Core.two_le_stDegree,
+  CutQueryComplexity.UnitSTMinCut.Core.sqrt_le_stDegree,
+  CutQueryComplexity.UnitSTMinCut.Core.card_le_stDegree_pow4,
+  CutQueryComplexity.UnitSTMinCut.Core.log_succ_add_one_le_stDegree,
+  CutQueryComplexity.UnitSTMinCut.Core.stDegree_le,
+  CutQueryComplexity.UnitSTMinCut.Core.card_mul_stDegree_le,
+  CutQueryComplexity.UnitSTMinCut.Core.card_div_stDegree_mul_le,
+  CutQueryComplexity.UnitSTMinCut.Core.sq_div_stDegree_le,
+  CutQueryComplexity.UnitSTMinCut.Core.prepConst,
+  CutQueryComplexity.UnitSTMinCut.Core.prep_cost_stDegree,
+  CutQueryComplexity.UnitSTMinCut.Core.prep_cost_stDegree_real,
+  CutQueryComplexity.UnitSTMinCut.Core.prep_exact_of_card_le,
+  CutQueryComplexity.UnitSTMinCut.Core.prep_empty_core,
+  CutQueryComplexity.UnitSTMinCut.Core.prep_candidate_terminal,
+  CutQueryComplexity.UnitSTMinCut.Core.prep_canonical_optimum,
+  CutQueryComplexity.UnitSTMinCut.Core.prep_canonical_optimum_input,
+  CutQueryComplexity.UnitSTMinCut.Core.emptyCore,
+  CutQueryComplexity.UnitSTMinCut.Core.prepTree,
+  CutQueryComplexity.UnitSTMinCut.Core.prepTree_eval,
+  CutQueryComplexity.UnitSTMinCut.Core.prepTree_cost,
+  CutQueryComplexity.UnitSTMinCut.Core.prepBound_stDegree,
+  CutQueryComplexity.UnitSTMinCut.Core.prep_stDegree,
+  -- det-sparsifier.tex, Lemmas 31-33 (`lem:shore-count`, `lem:short-augment`, `lem:long-edge`)
+  CutQueryComplexity.UnitSTMinCut.shore_count_le,
+  CutQueryComplexity.UnitSTMinCut.lem_shore_count,
+  CutQueryComplexity.UnitSTMinCut.canonicalFamily_card_le_one_of_empty,
+  CutQueryComplexity.UnitSTMinCut.shore_count_le_rpow,
+  CutQueryComplexity.UnitSTMinCut.lem_shore_count_rpow,
+  CutQueryComplexity.UnitSTMinCut.lem_shore_count_prep,
+  CutQueryComplexity.UnitSTMinCut.edgeCount_eq_edgeMass,
+  CutQueryComplexity.UnitSTMinCut.lem_short_augment,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.binIndex,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.binCount,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.bin_lower,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.bin_upper,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.binIndex_lt_count,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.bin_forward,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.bin_gap_length,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.bin_backward,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.binTestSets,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.binTests,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.binTests_length,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.binTests_disjoint,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.match_gap,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.binTests_sound,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.binTests_cover,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.realLongEdgeBudget,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.realLongEdge,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.Outcome,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.realLongEdge_correct,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.realLongEdge_cost,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.clog_le_log_div,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.clog_le_log_two_mul,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.clog_binCount_le,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.longEdgeConst,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.realLongEdgeBudget_le,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.realDeletionLongEdge,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.realDeletionLongEdge_correct,
+  CutQueryComplexity.UnitSTMinCut.LongEdgeReal.realDeletionLongEdge_cost,
+  CutQueryComplexity.UnitSTMinCut.lem_long_edge,
+  -- det-sparsifier.tex, Lemma 34 (`lem:phase`)
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.ofDTree,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.run_ofDTree,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.eval_ofDTree,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.cost_ofDTree,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.crossCount,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.crossCount_eq_cut,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.shoreWeight,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.totalWeight,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.vertexWeight,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.separatedWeight,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.potential,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.shoreWeight_pos_iff,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.shoreWeight_eq_zero_iff,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.totalWeight_eq_zero_iff,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.totalWeight_pos_iff,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.vertexWeight_le_totalWeight,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.potential_nonneg,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.potential_le_one,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.potential_eq_zero,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.potential_eq_one,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.potential_mul_totalWeight,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.potential_separation,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.variation_le,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.crossCount_addEdge,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.shoreWeight_addEdge_sep,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.shoreWeight_addEdge_not_sep,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.totalWeight_addEdge,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.totalWeight_contraction,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.level,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.shoreWeight_le_two_pow,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.totalWeight_le,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.weight,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.phasePotential,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.phaseBits,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.fuel,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.phaseBudget,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.unit_cross_nat,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.subtract_unit,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.residualDecode,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.validRect,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.validRect_sound,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.validRect_eval,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.vSearchPositive,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.vSearchPositive_eval,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.vFindPositive,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.vFindPositive_eval,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.vFindCross,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.vFindCross_eval,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.vScan,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.vScan_eval,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.validLongEdge,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.validLongEdge_eval,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.resolve,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.resolveValid,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.step,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.run,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.phase,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.step_cost_le,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.run_cost_le,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.phase_cost_le,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.crossCount_lower,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.weight_le,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.weight_le_two_pow,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.empty_success,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.weight_pos_le,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.exists_long_unknown_edge,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.search_refutes,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.learn_contracts,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.StepSpec,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.step_correct,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.RunSpec,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.run_correct,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.phase_correct,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.lemma34,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.threshold_bounds,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.phaseBits_add_one_le,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.fuel_le,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.phaseBudget_le,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.phaseBudget_le_split,
+  CutQueryComplexity.UnitSTMinCut.WeightedPhase.lemma34_cost,
+  -- det-sparsifier.tex, proof of Theorem 2(c), halving the deficit
+  CutQueryComplexity.UnitSTMinCut.Budget.Halving,
+  CutQueryComplexity.UnitSTMinCut.Budget.sqrtSum_zero,
+  CutQueryComplexity.UnitSTMinCut.Budget.sum_sqrt_le_sqrtSum,
+  CutQueryComplexity.UnitSTMinCut.Budget.sum_sqrt_le,
+  CutQueryComplexity.UnitSTMinCut.Budget.sum_inv_sqrt_le_reciprocalSqrtSum,
+  CutQueryComplexity.UnitSTMinCut.Budget.sum_inv_sqrt_le,
+  CutQueryComplexity.UnitSTMinCut.Budget.sum_phase_shape_le,
+  CutQueryComplexity.UnitSTMinCut.Budget.deficit,
+  CutQueryComplexity.UnitSTMinCut.Budget.halving,
+  CutQueryComplexity.UnitSTMinCut.Budget.deficitProgram,
+  CutQueryComplexity.UnitSTMinCut.Budget.trace,
+  CutQueryComplexity.UnitSTMinCut.Budget.halving_cost_le_trace,
+  CutQueryComplexity.UnitSTMinCut.Budget.deficit_le,
+  CutQueryComplexity.UnitSTMinCut.Budget.lower_deficit,
+  CutQueryComplexity.UnitSTMinCut.Budget.le_of_deficit_eq_zero,
+  CutQueryComplexity.UnitSTMinCut.Budget.deficit_le_half,
+  CutQueryComplexity.UnitSTMinCut.Budget.deficit_cast_eq,
+  CutQueryComplexity.UnitSTMinCut.Budget.halving_correct,
+  CutQueryComplexity.UnitSTMinCut.Budget.trace_spec,
+  CutQueryComplexity.UnitSTMinCut.Budget.halving_cost_le,
+  CutQueryComplexity.UnitSTMinCut.Budget.halving_cost_eq_zero,
+  CutQueryComplexity.UnitSTMinCut.Budget.deficit_eq_zero_of_card_lt,
+  CutQueryComplexity.UnitSTMinCut.Budget.deficitProgram_correct,
+  CutQueryComplexity.UnitSTMinCut.Budget.deficitProgram_learned_eq,
+  CutQueryComplexity.UnitSTMinCut.Budget.deficitProgram_cost_le,
+  CutQueryComplexity.UnitSTMinCut.Budget.rpow_three_halves,
+  CutQueryComplexity.UnitSTMinCut.Budget.one_le_sqrt_mul_log,
+  CutQueryComplexity.UnitSTMinCut.Budget.sq_div_le,
+  CutQueryComplexity.UnitSTMinCut.Budget.mul_le_of_le,
+  CutQueryComplexity.UnitSTMinCut.Budget.sqrt_log_le,
+  CutQueryComplexity.UnitSTMinCut.Budget.deficitProgram_cost_three_halves,
+  CutQueryComplexity.UnitSTMinCut.Budget.total_le,
+  -- det-sparsifier.tex, Theorem 2(c) (`thm:exact`(c))
+  CutQueryComplexity.UnitSTMinCut.ViaAllPairs.decodeTarget,
+  CutQueryComplexity.UnitSTMinCut.ViaAllPairs.decodeTarget_natCast,
+  CutQueryComplexity.UnitSTMinCut.ViaAllPairs.decodeTarget_le,
+  CutQueryComplexity.UnitSTMinCut.ViaAllPairs.stBody,
+  CutQueryComplexity.UnitSTMinCut.ViaAllPairs.stProgram,
+  CutQueryComplexity.UnitSTMinCut.ViaAllPairs.stBudget,
+  CutQueryComplexity.UnitSTMinCut.ViaAllPairs.stConst,
+  CutQueryComplexity.UnitSTMinCut.ViaAllPairs.stConst_pos,
+  CutQueryComplexity.UnitSTMinCut.ViaAllPairs.stBudget_le,
+  CutQueryComplexity.UnitSTMinCut.ViaAllPairs.stProgram_correct,
+  CutQueryComplexity.UnitSTMinCut.deterministic_st_three_halves,
+  -- det-sparsifier.tex, Remark 35 (`rem:direct`)
+  CutQueryComplexity.UnitSTMinCut.Direct.sq_le_two_pow,
+  CutQueryComplexity.UnitSTMinCut.Direct.logFactor_sq_le,
+  CutQueryComplexity.UnitSTMinCut.Direct.logFactor_le_two_sqrt,
+  CutQueryComplexity.UnitSTMinCut.Direct.mul_logFactor_sq_le,
+  CutQueryComplexity.UnitSTMinCut.Direct.phaseBits_add_one_le_general,
+  CutQueryComplexity.UnitSTMinCut.Direct.phaseBudget_le_general,
+  CutQueryComplexity.UnitSTMinCut.Direct.Contracting,
+  CutQueryComplexity.UnitSTMinCut.Direct.sqrt_le_of_contract,
+  CutQueryComplexity.UnitSTMinCut.Direct.sum_sqrt_le_contracting,
+  CutQueryComplexity.UnitSTMinCut.Direct.sum_inv_sqrt_le_contracting,
+  CutQueryComplexity.UnitSTMinCut.Direct.sum_inv_sqrt_le_eight,
+  CutQueryComplexity.UnitSTMinCut.Direct.SearchState,
+  CutQueryComplexity.UnitSTMinCut.Direct.lowerValue,
+  CutQueryComplexity.UnitSTMinCut.Direct.width,
+  CutQueryComplexity.UnitSTMinCut.Direct.deficitOf,
+  CutQueryComplexity.UnitSTMinCut.Direct.targetOf,
+  CutQueryComplexity.UnitSTMinCut.Direct.update,
+  CutQueryComplexity.UnitSTMinCut.Direct.test,
+  CutQueryComplexity.UnitSTMinCut.Direct.search,
+  CutQueryComplexity.UnitSTMinCut.Direct.SearchSpec,
+  CutQueryComplexity.UnitSTMinCut.Direct.lowerValue_cast,
+  CutQueryComplexity.UnitSTMinCut.Direct.le_pred_of_lt,
+  CutQueryComplexity.UnitSTMinCut.Direct.test_correct,
+  CutQueryComplexity.UnitSTMinCut.Direct.search_correct,
+  CutQueryComplexity.UnitSTMinCut.Direct.widthTrace,
+  CutQueryComplexity.UnitSTMinCut.Direct.test_cost_le,
+  CutQueryComplexity.UnitSTMinCut.Direct.search_cost_le_trace,
+  CutQueryComplexity.UnitSTMinCut.Direct.widthTrace_spec,
+  CutQueryComplexity.UnitSTMinCut.Direct.deficitOf_sqrt_bounds,
+  CutQueryComplexity.UnitSTMinCut.Direct.search_cost_le,
+  CutQueryComplexity.UnitSTMinCut.Direct.defaultOutput,
+  CutQueryComplexity.UnitSTMinCut.Direct.finishBody,
+  CutQueryComplexity.UnitSTMinCut.Direct.finishComp,
+  CutQueryComplexity.UnitSTMinCut.Direct.finishComp_cost_le,
+  CutQueryComplexity.UnitSTMinCut.Direct.finishComp_value,
+  CutQueryComplexity.UnitSTMinCut.Direct.finishComp_correct,
+  CutQueryComplexity.UnitSTMinCut.Direct.initialState,
+  CutQueryComplexity.UnitSTMinCut.Direct.directBody,
+  CutQueryComplexity.UnitSTMinCut.Direct.directProgram,
+  CutQueryComplexity.UnitSTMinCut.Direct.finishBudget_le_nL,
+  CutQueryComplexity.UnitSTMinCut.Direct.initialState_spec,
+  CutQueryComplexity.UnitSTMinCut.Direct.final_spec,
+  CutQueryComplexity.UnitSTMinCut.Direct.directProgram_correct,
+  CutQueryComplexity.UnitSTMinCut.Direct.search_cost_three_halves,
+  CutQueryComplexity.UnitSTMinCut.Direct.directProgram_cost_le,
+  CutQueryComplexity.UnitSTMinCut.deterministic_st_three_halves_direct,
   -- Quantum weighted global minimum cut, first deliverable: exact search given `H`
   CutQueryComplexity.Quantum.WeightedGlobalMinCut.logP,
   CutQueryComplexity.Quantum.WeightedGlobalMinCut.Good,
@@ -5369,7 +6799,45 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexityChecks.CoverageQuantum.Undirected.tiny_has_zero_native_calls,
   CutQueryComplexityChecks.CoverageQuantumReconstruction.no_honesty_needed_for_normalization,
   CutQueryComplexityChecks.CoverageQuantumReconstruction.physical_public_reconstruction,
-  CutQueryComplexityChecks.CoverageQuantumReconstruction.unit_and_symmetrized_counts
+  CutQueryComplexityChecks.CoverageQuantumReconstruction.unit_and_symmetrized_counts,
+  CutQueryComplexity.MaxCutLowerBound.fails_of_family,
+  CutQueryComplexity.MaxCutLowerBound.exists_run_above_threshold,
+  CutQueryComplexity.MaxCutLowerBound.sum_quad_pow_le,
+  CutQueryComplexity.MaxCutLowerBound.two_point,
+  CutQueryComplexity.MaxCutLowerBound.det_gram_erase,
+  CutQueryComplexity.MaxCutLowerBound.card_diag_one_le,
+  CutQueryComplexity.MaxCutLowerBound.exists_trim,
+  CutQueryComplexity.MaxCutLowerBound.cut_ofWeights,
+  CutQueryComplexity.MaxCutLowerBound.exists_good_signs,
+  CutQueryComplexity.MaxCutLowerBound.exists_row_basis,
+  CutQueryComplexity.MaxCutLowerBound.exists_indistinguishable_graph,
+  CutQueryComplexity.MaxCutLowerBound.deterministic_maxCut_lower_bound,
+  CutQueryComplexity.MaxCutLowerBound.deterministicComplexity_maxCut_lower_bound,
+  CutQueryComplexity.MaxCutLowerBound.no_subquadratic_maxCut_approx,
+  CutQueryComplexity.Rigidity.average_rigidity_pairs,
+  CutQueryComplexity.Rigidity.rank_deficit,
+  CutQueryComplexity.Rigidity.product_rigidity,
+  CutQueryComplexity.Rigidity.rademacher_L1,
+  CutQueryComplexity.Rigidity.rowError_sum,
+  CutQueryComplexity.Rigidity.exists_far_row,
+  CutQueryComplexity.Rigidity.rows_rigid,
+  CutQueryComplexity.Rigidity.average_rigidity,
+  CutQueryComplexity.Rigidity.one_sided_rank,
+  CutQueryComplexity.Rigidity.rank_of_average_budget,
+  CutQueryComplexity.Rigidity.rank_of_budget,
+  CutQueryComplexity.Rigidity.certifies_iff,
+  CutQueryComplexity.Rigidity.certificate_size_iff,
+  CutQueryComplexity.Rigidity.linear_certificate_rank,
+  CutQueryComplexity.Rigidity.exists_kernel_witness,
+  CutQueryComplexity.MaxCutLowerBound.rational_kernel,
+  CutQueryComplexity.MaxCutLowerBound.quadratic_adversary,
+  CutQueryComplexity.MaxCutLowerBound.deterministic_maxCut_quadratic,
+  CutQueryComplexity.MaxCutLowerBound.deterministicComplexity_maxCut_quadratic,
+  CutQueryComplexity.MaxCutLowerBound.maxCut_51_99_quadratic,
+  CutQueryComplexity.MaxCutLowerBound.linear_transcript_certificate,
+  CutQueryComplexity.MaxCutLowerBound.linear_maxCut_quadratic,
+  CutQueryComplexity.MaxCutLowerBound.linear_adversary,
+  CutQueryComplexity.MaxCutLowerBound.linear_maxCut_promised_quadratic
 ]
 
 /- Literal contracts for the completed undirected decoder, output wrapper,
@@ -12242,6 +13710,209 @@ end AllMinCutsExtras
 #audit_cut_decl CutQueryComplexity.AllMinCuts.randomAllMinCuts_correct
 #audit_cut_decl CutQueryComplexity.AllMinCuts.randomized_all_mincuts
 
+section UnitGlobalMinCutEndpoint
+open UnitGlobalMinCut
+
+-- All global minimum cuts of a simple graph in `O(n^{4/3} log² n)` deterministic cut queries,
+-- with `Correct` and `Unweighted` unfolded: one public tree per `n`, the cap on every answer
+-- function, and on every simple graph the value and exactly the minimum-cut shores.
+example : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
+    ∃ q : ℕ, (q : ℝ) ≤ C * (n : ℝ) ^ (4 / 3 : ℝ) * (Nat.clog 2 (2 * n) : ℝ) ^ 2 ∧
+      ∃ D : DTree (Finset (Fin n)) ℝ (Option (AllMinCuts.Output (Fin n))) q,
+        (∀ read, D.cost read ≤ q) ∧
+        ∀ G : WeightedGraph (Fin n), (∀ u v, G.w u v = 0 ∨ G.w u v = 1) →
+          ∃ out, D.eval G.cut = some out ∧ out.value = mincutValue G ∧
+            ∀ S : Finset (Fin n), S ∈ out.cuts ↔ IsMinCut G S :=
+  deterministic_all_mincuts_four_thirds
+
+-- The plan's target proposition.
+example : FourThirdsTarget := fourThirdsTarget
+
+-- The public tree is the main program compiled at the public cap `10⁶ n ⌈n^{1/3}⌉ L²`.
+example (n : ℕ) : program n = (mainProg (V := Fin n)).toDTree (UnitGlobalMinCut.budget n) := rfl
+
+example (n : ℕ) : UnitGlobalMinCut.budget n =
+    10 ^ 6 * n * cubeRoot n * Nat.clog 2 (2 * n) ^ 2 := rfl
+
+-- The program: degrees, then the forest certificate below `max(32, s)`, else the two passes.
+example {V : Type} [Fintype V] [DecidableEq V] :
+    mainProg (V := V) = (BoundedFlowMinCut.degreeProg (V := V)).bind fun degN =>
+      if h : (Finset.univ : Finset V).Nonempty then
+        if degN (BoundedFlowMinCut.minVertex degN h) < max 32 (sParam (Fintype.card V)) then
+          forestBranch (degN (BoundedFlowMinCut.minVertex degN h))
+        else highBranch degN (degN (BoundedFlowMinCut.minVertex degN h))
+      else Prog.pure defaultOutput := rfl
+
+-- The high-degree branch: routing on the identity blocks with `b₁ = max(r², s)`, a partition
+-- pass at quality `1 + 8 b₁`, routing on the new blocks with `b = s`, a partition pass at quality
+-- `1 + 8 s`, capped recovery of the interblock edges, and the decoder.
+example {V : Type} [Fintype V] [DecidableEq V] (degN : V → ℕ) (δ : ℕ) :
+    highBranch degN δ =
+      (routePass id (bOne (Fintype.card V)) (sParam (Fintype.card V)) degN).bind fun H₁ =>
+        (GHReduction.liftDTree (AllPairs.shaveProgram (passLeaves id H₁ (qualOne (Fintype.card V)) δ)
+          (passTau δ))).bind fun p₁ =>
+        (routePass p₁ (sParam (Fintype.card V)) (sParam (Fintype.card V)) degN).bind fun H₂ =>
+        (GHReduction.liftDTree (AllPairs.shaveProgram (passLeaves p₁ H₂ (qualTwo (Fintype.card V)) δ)
+          (passTau δ))).bind fun p₂ =>
+        (GHReduction.liftDTree (AllPairs.recoverCapped p₂ (recoveryCap (Fintype.card V)))).map
+          fun R => R.elim defaultOutput fun R => decode p₂ (fun v => (degN v : ℝ)) R := rfl
+
+-- The strict certificate transfer behind the forest branch.
+example {V : Type} [Fintype V] [DecidableEq V] (G H : WeightedGraph V) (r : ℕ)
+    (hc : IsThresholdCertificate r G H) (hr : mincutValue G < (r : ℝ)) :
+    AllMinCuts.Correct G (AllMinCuts.familyOf H) :=
+  strictCertificate_family G H r hc hr
+
+-- The decoder: exact degrees, a graph agreeing with `G` on unions of blocks, and every
+-- nontrivial minimum cut a union of blocks give the complete family.
+example {V : Type} [Fintype V] [DecidableEq V] {G : WeightedGraph V}
+    (hn : 2 ≤ Fintype.card V) {p : V → V} {deg : V → ℝ} {R : WeightedGraph V}
+    (hdeg : ∀ v, deg v = G.degree v) (hR : ∀ S, Respects p S → R.cut S = G.cut S)
+    (htarget : ∀ S, IsMinCut G S → 2 ≤ S.card → 2 ≤ Sᶜ.card → Respects p S) :
+    AllMinCuts.Correct G (decode p deg R) :=
+  decode_correct hn hdeg hR htarget
+
+-- Quality of routing: for every label set `T`, `c_G(p⁻¹T) ≤ c_H(T) ≤ (1 + 8b) c_G(p⁻¹T)`.
+example {V : Type} [Fintype V] [DecidableEq V] (G : WeightedGraph V) (p : V → V)
+    (μ : V → V → ℝ) {b : ℝ} (hμ0 : ∀ v a, 0 ≤ μ v a) (hμ1 : ∀ v, ∑ a, μ v a = 1)
+    (hcharge : ∀ v (T : Finset V), G.degree v * routeSep p μ T v ≤
+      2 * b * ∑ w, G.w v w * separated T (p v) (p w)) (T : Finset V) :
+    G.cut (WeightedGraph.pull p T) ≤ (routedGraph p G.degree μ (routeMiddle G μ)).cut T ∧
+      (routedGraph p G.degree μ (routeMiddle G μ)).cut T ≤
+        (1 + 8 * b) * G.cut (WeightedGraph.pull p T) :=
+  routed_quality G p μ hμ0 hμ1 hcharge T
+
+-- Nonvacuity: the empty graph on two vertices is simple, and the tree reports its family.
+example : ∃ out, (program 2).eval (0 : WeightedGraph (Fin 2)).cut = some out ∧
+    AllMinCuts.Correct (0 : WeightedGraph (Fin 2)) out :=
+  program_correct 2 le_rfl 0 (fun _ _ => Or.inl rfl)
+
+-- At `n = 128` (two disjoint 64-cliques have minimum degree 63), `r = 6`, `L = 8`, `s = 48`,
+-- so the high-degree branch runs.
+example : UnitGlobalMinCut.logL 128 = 8 ∧ cubeRoot 128 = 6 ∧ ¬ (63 < max 32 (sParam 128)) := by
+  have hL : UnitGlobalMinCut.logL 128 = 8 := by decide
+  have hr : cubeRoot 128 = 6 := by
+    unfold cubeRoot
+    rw [Nat.find_eq_iff]
+    exact ⟨by norm_num, fun k hk => by interval_cases k <;> norm_num⟩
+  refine ⟨hL, hr, ?_⟩
+  rw [sParam, hL, hr]
+  norm_num
+
+-- The single-shore corollary: one minimum shore and its exact value, as in the coverage table.
+example : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
+    ∃ q : ℕ, (q : ℝ) ≤ C * (n : ℝ) ^ (4 / 3 : ℝ) * (Nat.clog 2 (2 * n) : ℝ) ^ 2 ∧
+      ∃ D : DTree (Finset (Fin n)) ℝ (Option (AllPairs.STAnswer (Fin n))) q,
+        (∀ read, D.cost read ≤ q) ∧
+        ∀ G : WeightedGraph (Fin n), (∀ u v, G.w u v = 0 ∨ G.w u v = 1) →
+          ∃ out, D.eval G.cut = some out ∧ IsMinCut G out.shore ∧ out.value = G.cut out.shore :=
+  deterministic_mincut_four_thirds
+
+end UnitGlobalMinCutEndpoint
+
+#audit_cut_decl CutQueryComplexity.UnitGlobalMinCut.program_correct
+#audit_cut_decl CutQueryComplexity.UnitGlobalMinCut.deterministic_all_mincuts_four_thirds
+#audit_cut_decl CutQueryComplexity.UnitGlobalMinCut.deterministic_mincut_four_thirds
+
+section UnitAllPairsMinCutEndpoint
+open UnitAllPairsMinCut
+
+-- Gomory–Hu trees of simple graphs in `O(n^{3/2} √L)` deterministic cut queries, with
+-- `Unweighted` and `IsGomoryHuTree` unfolded: one public tree per `n`, the cap on every answer
+-- function, and on every simple graph a tree on the original vertices whose every child–parent
+-- fundamental shore is a minimum shore between the two endpoints, with its exact value.
+example : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
+    ∃ q : ℕ, (q : ℝ) ≤ C * (n : ℝ) ^ (3 / 2 : ℝ) * Real.sqrt (Nat.clog 2 (2 * n) : ℝ) ∧
+      ∃ D : DTree (Finset (Fin n)) ℝ (Option (GHReduction.CutTree (Fin n))) q,
+        (∀ read, D.cost read ≤ q) ∧
+        ∀ G : WeightedGraph (Fin n), (∀ u v, G.w u v = 0 ∨ G.w u v = 1) →
+          ∃ T, D.eval G.cut = some T ∧ ∀ v, v ≠ T.topology.root →
+            IsSTMinCut G v (T.topology.parent v) (T.topology.D v) ∧
+              T.weight v = G.cut (T.topology.D v) :=
+  deterministic_gomoryHu_three_halves
+
+-- The plan's target proposition.
+example : DeterministicAllPairsTarget := deterministicAllPairsTarget
+
+-- The public tree: the core program on the padded graph, the offline terminal tree, compiled
+-- once at the public cap, padded queries substituted.
+example (n : ℕ) : program n = ((((((coreProg (V := AllPairs.Padded (Fin n))).map
+    (treeOfStar n)).toDTree (UnitAllPairsMinCut.budget n)).substitute AllPairs.paddedQuery).map
+      Option.join)).cast (Nat.mul_one _) := rfl
+
+example (n : ℕ) : UnitAllPairsMinCut.budget n = coreCap (3 * n) := budget_eq n
+
+-- The core: the level schedule from the identity blocks at `j₀ = ⌈log₂ B⌉`, final recovery,
+-- and the explicit block star.
+example {V : Type} [Fintype V] [DecidableEq V] :
+    coreProg (V := V) = (roundsProg (level0 (Fintype.card V) + 1) (level0 (Fintype.card V)) id).bind
+      fun p => (recoverProg p (sqB (Fintype.card V))).toProg.map fun Rd =>
+        AllPairs.publicStar p Rd.1 Rd.2 := rfl
+
+-- One round: the queries, the routed graph, and the friendly pass at quality `1 + 2s`.
+example {V : Type} [Fintype V] [DecidableEq V] (p : V → V) (j : ℕ) :
+    roundProg p j = (routeDataProg p (layout p j) (rankStep j)).toProg.bind fun D =>
+      (friendlyPass p (routedH p (layout p j) (rankStep j) D) (1 + 2 * rankStep j)).toProg := rfl
+
+-- Every rectangle is accepted only as an integer in `[0, |S| |T|]`, every degree only as an
+-- integer in `[0, N − 1]`; malformed replies give the public default `0`.
+example {V : Type} [Fintype V] [DecidableEq V] (S T : Finset V) :
+    rectQ S T = (Search.Comp.ask S).bind fun a => (Search.Comp.ask T).bind fun b =>
+      (Search.Comp.ask (S ∪ T)).bind fun c =>
+        Search.Comp.pure (decodeCount (S.card * T.card) ((a + b - c) / 2)) := rfl
+example (bound : ℕ) (a : ℝ) : decodeCount bound a ≤ bound := decodeCount_le bound a
+example {V : Type} [Fintype V] [DecidableEq V] (v : V) :
+    degreeQ v = (Search.Comp.ask ({v} : Finset V)).map
+      (BoundedFlowMinCut.decodeDegree (Fintype.card V)) := rfl
+
+-- The public parameters: `h_j = ⌊√j⌋ + 1`, `s = 2^j h_j`, `b = min(B h_j, N)`, next level
+-- `⌊3j/4⌋`, `B = ⌊√N⌋ + 1`, `j₀ = ⌈log₂ B⌉`.
+example (j : ℕ) : rankStep j = 2 ^ j * (Nat.sqrt j + 1) := rfl
+example (N j : ℕ) : groupSize N j = min ((Nat.sqrt N + 1) * (Nat.sqrt j + 1)) N := rfl
+example (j : ℕ) : nextLevel j = 3 * j / 4 := rfl
+example (N : ℕ) : level0 N = Nat.clog 2 (Nat.sqrt N + 1) := rfl
+
+-- The offline terminal tree exists for every explicit graph and injected terminal set.
+example {W U : Type} [Fintype W] [DecidableEq W] [Fintype U] [DecidableEq U] [Nonempty U]
+    (H : WeightedGraph W) (i : U → W) (hi : Function.Injective i) :
+    ∃ T : GHReduction.SteinerCutTree W U, T.terminal = i ∧ GHReduction.IsSteinerCutTree H T :=
+  exists_terminalTree _ H i hi rfl Fintype.card_pos
+
+-- The transfer from the block star of the padded graph.
+example {V : Type} [Fintype V] [DecidableEq V] (G : WeightedGraph V)
+    (hG : AllPairsAudit.Unweighted G) (p : AllPairs.Padded V → AllPairs.Padded V)
+    (hp : AllPairsAudit.PreservesFriendly (AllPairs.paddedGraph G) p)
+    (T : GHReduction.SteinerCutTree (AllPairs.Padded V ⊕ AllPairs.Padded V) V)
+    (hi : ∀ u, T.terminal u = Sum.inl (Sum.inl u))
+    (hT : GHReduction.IsSteinerCutTree (AllPairsAudit.star (AllPairs.paddedGraph G) p) T) :
+    GHReduction.IsGomoryHuTree G T.tree :=
+  terminalTree_transfer G hG p hp T hi hT
+
+-- Nonvacuity: the empty graph is simple, and the tree returns a Gomory–Hu tree of it.
+example (n : ℕ) (hn : 2 ≤ n) : ∃ T, (program n).eval (0 : WeightedGraph (Fin n)).cut = some T ∧
+    GHReduction.IsGomoryHuTree (0 : WeightedGraph (Fin n)) T :=
+  program_correct n hn 0 (fun _ _ => Or.inl rfl)
+
+-- A concrete instance elaborates (the cap is irreducible).
+example (G : WeightedGraph (Fin 4)) (hG : AllPairsAudit.Unweighted G) :
+    ∃ T, (program 4).eval G.cut = some T ∧ GHReduction.IsGomoryHuTree G T :=
+  program_correct 4 (by norm_num) G hG
+
+-- The answer-table corollary.
+example : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n →
+    ∃ q : ℕ, (q : ℝ) ≤ C * (n : ℝ) ^ (3 / 2 : ℝ) * Real.sqrt (Nat.clog 2 (2 * n) : ℝ) ∧
+      ∃ D : DTree (Finset (Fin n)) ℝ (AllPairs.Answers (Fin n)) q,
+        (∀ read, D.cost read ≤ q) ∧
+        ∀ G : WeightedGraph (Fin n), (∀ u v, G.w u v = 0 ∨ G.w u v = 1) →
+          AllPairs.allPairsGood G (D.eval G.cut) :=
+  deterministic_allPairs_three_halves
+
+end UnitAllPairsMinCutEndpoint
+
+#audit_cut_decl CutQueryComplexity.UnitAllPairsMinCut.program_correct
+#audit_cut_decl CutQueryComplexity.UnitAllPairsMinCut.deterministic_gomoryHu_three_halves
+#audit_cut_decl CutQueryComplexity.UnitAllPairsMinCut.deterministic_allPairs_three_halves
+
 section CertificateComplexity
 open CutQueryComplexity.Certificate
 
@@ -12339,6 +14010,56 @@ example (k q : ℕ) (T : DTree (Finset (Fin (3 * k + 1))) ℝ (Option (Finset (F
   Windmill.two_mul_sub_three_le_shore_budget k hT
 
 end CertificateComplexity
+
+/- Proposition 4 of det-sparsifier.tex (`prop:bss`), with `SpectralApprox` unfolded: a reweighted
+subgraph with at most `d (|V| − 1)` positive edges and `J ⪯ J' ⪯ ((√d+1)/(√d−1))² J`. -/
+example {V : Type} [Fintype V] [DecidableEq V] (d : ℕ) (hd : 1 < d) (J : WeightedGraph V) :
+    ∃ J' : WeightedGraph V, J'.support ≤ J.support ∧
+      J'.edgeCount ≤ d * (Fintype.card V - 1) ∧
+      ∀ x : V → ℝ, DeterministicSparsifier.quad J x ≤ DeterministicSparsifier.quad J' x ∧
+        DeterministicSparsifier.quad J' x ≤
+          ((Real.sqrt d + 1) / (Real.sqrt d - 1)) ^ 2 * DeterministicSparsifier.quad J x :=
+  DeterministicSparsifier.explicit_bss d hd J
+
+/- Theorem 1 of det-sparsifier.tex (`thm:main`), literally: one tree family with the cap on every
+answer function, the spectral guarantee (`SpectralApprox` unfolded), `L = ⌈log₂ 2n⌉` written out, and
+both budgets. -/
+example : ∃ (q : ℕ → ℝ → ℕ)
+    (T : (n : ℕ) → (α : ℝ) → DTree (Finset (Fin n)) ℝ (Option (WeightedGraph (Fin n))) (q n α)),
+    (∀ (n : ℕ) (α : ℝ) (read : Finset (Fin n) → ℝ), (T n α).cost read ≤ q n α) ∧
+    (∀ (n : ℕ) (α : ℝ), 2 ≤ n → 2 ≤ α → α ≤ n → ∀ G : WeightedGraph (Fin n),
+      ∃ H, (T n α).eval G.cut = some H ∧ H.edgeCount ≤ 36 * (n - 1) ∧
+        ∀ x : Fin n → ℝ, DeterministicSparsifier.quad G x ≤ DeterministicSparsifier.quad H x ∧
+          DeterministicSparsifier.quad H x ≤ α * DeterministicSparsifier.quad G x) ∧
+    (∀ ε : ℝ, 0 < ε → ε < 1 → ∃ C : ℝ, ∀ (n : ℕ) (α : ℝ), 2 ≤ n → 2 ≤ α →
+      α ≤ (n : ℝ) ^ (1 - ε) → (q n α : ℝ) ≤ C * (n : ℝ) ^ 2 / α) ∧
+    (∃ C : ℝ, ∀ (n : ℕ) (α : ℝ), 2 ≤ n → 2 ≤ α → α ≤ n →
+      (q n α : ℝ) ≤ (n : ℝ) ^ 2 / α * Real.exp (C * ((Nat.clog 2 (2 * n) : ℝ) ^ 2 *
+        Real.logb 2 (Nat.clog 2 (2 * n))) ^ (1 / 3 : ℝ))) :=
+  DeterministicSparsifier.deterministic_sparsifier
+
+/- Theorem 1 of det-sparsifier.tex (`thm:main`), the cut form of the guarantee (`quad_indicator`) as a
+consequence. -/
+example : ∃ (q : ℕ → ℝ → ℕ)
+    (T : (n : ℕ) → (α : ℝ) → DTree (Finset (Fin n)) ℝ (Option (WeightedGraph (Fin n))) (q n α)),
+    (∀ (n : ℕ) (α : ℝ), 2 ≤ n → 2 ≤ α → α ≤ n → ∀ G : WeightedGraph (Fin n),
+      ∃ H, (T n α).eval G.cut = some H ∧ H.edgeCount ≤ 36 * (n - 1) ∧
+        ∀ S : Finset (Fin n), G.cut S ≤ H.cut S ∧ H.cut S ≤ α * G.cut S) := by
+  obtain ⟨q, T, -, hT, -, -⟩ := DeterministicSparsifier.deterministic_sparsifier
+  refine ⟨q, T, fun n α hn hα hαn G => ?_⟩
+  obtain ⟨H, hH, hE, hS⟩ := hT n α hn hα hαn G
+  exact ⟨H, hH, hE, fun S => hS.cut_le S⟩
+
+/- Proposition 15 of det-sparsifier.tex (`prop:lower`), with `ApproximatesCuts` unfolded: a
+deterministic tree that returns, on every nonnegatively weighted input, a graph approximating its
+cuts with some finite factor `α ≥ 1` (which may depend on the input) asks at least `n − 1` queries
+on the unit complete graph. -/
+example {n q : ℕ} (hn : 2 ≤ n)
+    (T : DTree (Finset (Fin n)) ℝ (Option (WeightedGraph (Fin n))) q)
+    (hT : ∀ G : WeightedGraph (Fin n), ∃ H, T.eval G.cut = some H ∧
+      ∃ α : ℝ, 1 ≤ α ∧ ∀ S : Finset (Fin n), G.cut S ≤ H.cut S ∧ H.cut S ≤ α * G.cut S) :
+    n - 1 ≤ T.cost (Certificate.unitComplete (Fin n)).cut :=
+  DeterministicSparsifier.n_sub_one_le_cost_unitComplete hn T hT
 
 #audit_cut_decl CutQueryComplexity.Certificate.certificateComplexity_le_bound
 #audit_cut_decl CutQueryComplexity.Certificate.certificateComplexity_near_linear
@@ -12953,3 +14674,154 @@ end QuantumSimpleGlobalMinCutLower
 #audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.batch_decision_bound
 #audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_batched_lower
 #audit_cut_decl CutQueryComplexity.Quantum.SimpleGlobalMinCut.Lower.simpleGood_batched_lower
+
+section MaxCutLowerBound
+
+open CutQueryComplexity CutQueryComplexity.MaxCutLowerBound
+
+-- `Target` is literally the statement of Theorem 1 in the plan.
+example : Target ↔ ∀ c ρ : ℝ, 1 / 2 < c → c ≤ 1 → 0 < ρ → ρ < 1 →
+    ∃ κ : ℝ, 0 < κ ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+      ∀ (q : ℕ) (T : Tree n q), Correct T c ρ →
+        ∃ G : WeightedGraph (Fin n), Hard ρ G ∧
+          κ * (n : ℝ)^2 ≤ (T.cost G.cut : ℝ) * (DetMinCut.logL n : ℝ)^3 := Iff.rfl
+
+-- The promise and the output relation.
+example {n : ℕ} (ρ : ℝ) (G : WeightedGraph (Fin n)) : Hard ρ G ↔
+    (∀ u v, u ≠ v → ∃ w : ℚ, 0 < w ∧ w < 2 ∧ (w : ℝ) = G.w u v) ∧
+    (∀ v, G.degree v = (n : ℝ) - 1) ∧ ∃ U, ρ * G.edgeMass ≤ G.cut U := Iff.rfl
+
+example {n : ℕ} (c : ℝ) (G : WeightedGraph (Fin n)) (S : Finset (Fin n)) :
+    Good c G S ↔ ∀ U, c * G.cut U ≤ G.cut S := Iff.rfl
+
+-- Theorem 1 at the numerical parameters of the corollary: ratio `51/100`, promise `99/100`.
+example : ∃ κ : ℝ, 0 < κ ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+    ∀ (q : ℕ) (T : Tree n q), Correct T (51 / 100) (99 / 100) →
+      ∃ G : WeightedGraph (Fin n), Hard (99 / 100) G ∧
+        κ * (n : ℝ)^2 ≤ (T.cost G.cut : ℝ) * (DetMinCut.logL n : ℝ)^3 :=
+  deterministic_maxCut_lower_bound (51 / 100) (99 / 100) (by norm_num) (by norm_num) (by norm_num)
+    (by norm_num)
+
+-- The truly subquadratic exclusion at `δ = 1/10`, `C = 10⁶`.
+example : ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n → ∀ (q : ℕ) (T : Tree n q),
+    Correct T (51 / 100) (99 / 100) →
+      ∃ G : WeightedGraph (Fin n), Hard (99 / 100) G ∧
+        (10 ^ 6 : ℝ) * (n : ℝ) ^ (2 - 1 / 10 : ℝ) < (T.cost G.cut : ℝ) :=
+  no_subquadratic_maxCut_approx (1 / 10) (10 ^ 6) (by norm_num)
+
+-- The finite construction at `ε = 1/2`, for any queried family and any output shore.
+example {n : ℕ} (hn : 3 ≤ n) (Q : Finset (Finset (Fin n))) (S₀ : Finset (Fin n)) :
+    ∃ (G : WeightedGraph (Fin n)) (U : Finset (Fin n)) (h : ℕ),
+      (∀ u v, u ≠ v → ∃ w : ℚ, 0 < w ∧ w < 2 ∧ (w : ℝ) = G.w u v) ∧
+      Certificate.Consistent (unitComplete n) G Q ∧
+      G.cut S₀ = (unitComplete n).cut S₀ ∧
+      (∀ v, G.degree v = (n : ℝ) - 1) ∧
+      G.edgeMass = (n : ℝ) * (n - 1) / 2 ∧
+      (h : ℝ) ≤ (1 + 256 / ((1 / 2 : ℚ) : ℝ) ^ 2) * (Q.card + n + 1) *
+        (DetMinCut.logL n : ℝ) ^ 3 ∧
+      2 / (1 + ((1 / 2 : ℚ) : ℝ)) * ((n : ℝ) ^ 2 / 4 - n - h) ≤ G.cut U :=
+  exists_indistinguishable_graph hn (by norm_num) (by norm_num) Q S₀
+
+-- The even-moment (degree-two Bonami) inequality on the sign cube.
+example {k : ℕ} (hk : 1 ≤ k) (n : ℕ) (a : ℝ) (b : Fin n → ℝ) (d : Fin n → Fin n → ℝ) :
+    ∑ z : Fin n → Bool, (a + ∑ i, b i * sgn (z i) +
+        ∑ i, ∑ j, if i < j then d i j * (sgn (z i) * sgn (z j)) else 0) ^ (2 * k) ≤
+      (2 : ℝ) ^ n * (a ^ 2 + (2 * k - 1) * ∑ i, b i ^ 2 +
+        (2 * k - 1) ^ 2 * ∑ i, ∑ j, if i < j then d i j ^ 2 else 0) ^ k :=
+  sum_quad_pow_le hk n a b d
+
+-- Column trimming (manuscript Lemma 2).
+example {ι E : Type} [Fintype ι] [DecidableEq ι] [Fintype E] [DecidableEq E]
+    (B : Matrix ι E ℚ) (hB : ∀ i e, B i e = 0 ∨ B i e = 1)
+    (hH : IsUnit (gram Finset.univ B).det) {τ : ℝ} (hτ0 : 0 < τ) (hτ1 : τ < 1) :
+    ∃ J : Finset E, IsUnit (gram J B).det ∧
+      (∀ e ∈ J, ((proj J B e e : ℚ) : ℝ) ≤ τ ∨ proj J B e e = 1) ∧
+      (Jᶜ.card : ℝ) * τ ≤ 2 * Fintype.card ι * Real.log (Fintype.card E) :=
+  exists_trim B hB hH hτ0 hτ1
+
+end MaxCutLowerBound
+
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.deterministic_maxCut_lower_bound
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.deterministicComplexity_maxCut_lower_bound
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.no_subquadratic_maxCut_approx
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.exists_indistinguishable_graph
+
+section MaxCutQuadratic
+
+open CutQueryComplexity CutQueryComplexity.Rigidity CutQueryComplexity.MaxCutLowerBound
+open scoped Matrix
+
+-- Literal contracts for the rigidity and query lower bounds.
+example {n : ℕ} {E : Type} [Fintype E] [Nonempty E] (p : E ↪ Pair n)
+    (A : Matrix (Cube n) E ℝ) (b : E → ℝ) :
+    let m : ℝ := Fintype.card E
+    let d := (∑ j, mass ((products n).col (p j) - A.col j)) / m
+    let r : ℝ := (Matrix.of fun z i => A z i - b i).rank
+    m * max (1-d) 0 ^ 3 / 600 ≤ r ∧ 1/12 * (1-r/m) ≤ d :=
+  product_rigidity p A b
+
+example {n : ℕ} {E : Type} [Fintype E] (p : E ↪ Pair n) (X : Matrix (Cube n) E ℝ)
+    (hx : ∀ z e, cuts n z (p e) ≤ X z e) {B : ℝ} (hB : B < Fintype.card E)
+    (hb : (∑ z, ∑ e, X z e) ≤ (Fintype.card (Cube n) : ℝ) * B) :
+    (Fintype.card E : ℝ) * (1-B/Fintype.card E)^3/75 ≤ (X.rank : ℝ) :=
+  rank_of_average_budget p X hx hB hb
+
+example (n q : ℕ) (B : ℝ) :
+    (∃ k ≤ q, ∃ L : Matrix (Fin k) (Pair n) ℝ,
+      ∀ w : Pair n → ℝ, 0 ≤ w → L *ᵥ w = L *ᵥ (fun _ => 1) →
+        ∀ z, (cuts n).row z ⬝ᵥ w ≤ B) ↔
+      ∃ X : Matrix (Cube n) (Pair n) ℝ, X.rank ≤ q ∧
+        (∀ z e, cuts n z e ≤ X z e) ∧ ∀ z, ∑ e, X z e ≤ B :=
+  certificate_size_iff n q B
+
+example : ∀ c ρ : ℝ, 1 / 2 < c → c ≤ 1 → 0 < ρ → ρ < 1 →
+    ∃ κ : ℝ, 0 < κ ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+      ∀ (q : ℕ) (T : Tree n q), Correct T c ρ →
+        ∃ G : WeightedGraph (Fin n), Hard ρ G ∧ κ * (n:ℝ)^2 ≤ (T.cost G.cut : ℝ) :=
+  deterministic_maxCut_quadratic
+
+example (c : ℝ) (hc : 1/2 < c) :
+    ∃ κ : ℝ, 0 < κ ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+      ∀ q : ℕ, ∀ T : LinearTree n q, LinearCorrect T c →
+        κ * (n:ℝ)^2 ≤ (T.cost (readLinear (fun _ => 1)) : ℝ) :=
+  linear_maxCut_quadratic c hc
+
+example (c ρ : ℝ) (hc : 1/2 < c) (hρ : 0 < ρ) (hρ1 : ρ < 1) :
+    ∃ κ : ℝ, 0 < κ ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+      ∀ q : ℕ, ∀ T : LinearTree n q, LinearPromiseCorrect T c ρ →
+        ∃ w : Edge n → ℝ, LinearHard ρ w ∧ κ * (n:ℝ)^2 ≤ (T.cost (readLinear w) : ℝ) :=
+  linear_maxCut_promised_quadratic c ρ hc hρ hρ1
+
+open MeasureTheory in
+example {Ω : Type*} [MeasurableSpace Ω] {n : ℕ} (μ : Measure Ω) (σ : Ω → Cube n)
+    [IsProbabilityMeasure μ] {E : Type} [Fintype E] (p : E ↪ Pair n)
+    (hm : ∀ z, MeasurableSet {x | σ x = z})
+    (hu : ∀ z, μ.real {x | σ x = z} = (Fintype.card (Cube n) : ℝ)⁻¹)
+    (V : Submodule ℝ (Ω →₁[μ] ℝ)) [FiniteDimensional ℝ V] (a : E → V) :
+    (Fintype.card E : ℝ) - Module.finrank ℝ V ≤
+      12 * ∑ i, ∫ x, |products n (σ x) (p i) - (a i).val x| ∂μ :=
+  rademacher_L1 μ σ p hm hu V a
+
+end MaxCutQuadratic
+
+#audit_cut_decl CutQueryComplexity.Rigidity.average_rigidity_pairs
+#audit_cut_decl CutQueryComplexity.Rigidity.rank_deficit
+#audit_cut_decl CutQueryComplexity.Rigidity.product_rigidity
+#audit_cut_decl CutQueryComplexity.Rigidity.rademacher_L1
+#audit_cut_decl CutQueryComplexity.Rigidity.average_rigidity
+#audit_cut_decl CutQueryComplexity.Rigidity.one_sided_rank
+#audit_cut_decl CutQueryComplexity.Rigidity.rank_of_average_budget
+#audit_cut_decl CutQueryComplexity.Rigidity.rank_of_budget
+#audit_cut_decl CutQueryComplexity.Rigidity.certifies_iff
+#audit_cut_decl CutQueryComplexity.Rigidity.certificate_size_iff
+#audit_cut_decl CutQueryComplexity.Rigidity.linear_certificate_rank
+#audit_cut_decl CutQueryComplexity.Rigidity.exists_kernel_witness
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.rational_kernel
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.quadratic_adversary
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.deterministic_maxCut_quadratic
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.deterministicComplexity_maxCut_quadratic
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.maxCut_51_99_quadratic
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.linear_transcript_certificate
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.linear_maxCut_quadratic
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.linear_adversary
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.linear_maxCut_promised_quadratic

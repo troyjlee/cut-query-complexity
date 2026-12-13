@@ -37,9 +37,9 @@ and the theorem number in the source. All bounds are `O(·)`.
 | | Deterministic | Certificate | Randomized | Quantum |
 | --- | --- | --- | --- | --- |
 | **Undirected, unweighted** | | | | |
-| Global | n³ᐟ² log² n ✓ [\[KM26\]][KM26] | n log² n ✓ [\[P1\]][P1] | n ✓ [\[AEG+22\]][AEG+22] | √n log⁵ n ✓ [\[AEG+22\]][AEG+22] |
+| Global | n⁴ᐟ³ log² n ✓ [DCS] | n log² n ✓ [\[P1\]][P1] | n ✓ [\[AEG+22\]][AEG+22] | √n log⁵ n ✓ [\[AEG+22\]][AEG+22] |
 | s–t | n³ᐟ² log³ n ✓ [\[P2\]][P2] | n ✓ [\[P1\]][P1] | n³ᐟ² log² n ✓ [\[KK26\]][KK26] | n ✓ [\[LSZ21\]][LSZ21] |
-| All-pairs | n⁵ᐟ³ log⁵ n ✓ [\[P2\]][P2] | n ✓ | n³ᐟ² log² n ✓ [\[KK26\]][KK26] | n ✓ [\[LSZ21\]][LSZ21] |
+| All-pairs | n³ᐟ² √log n ✓ [DCS] | n ✓ | n³ᐟ² log² n ✓ [\[KK26\]][KK26] | n ✓ [\[LSZ21\]][LSZ21] |
 | **Undirected, weighted** | | | | |
 | Global | n³ᐟ² log³ n (log log n)² ✓ [\[P1\]][P1] | n log² n ✓ [\[P1\]][P1] | n log² n ✓ [\[MN20\]][MN20], [\[PRW24\]][PRW24] | n log² n [\[MN20\]][MN20], [\[PRW24\]][PRW24]; integral weights ≤ W: √n log⁵(nW) ✓ [\[QGMC\]][QGMC] |
 | s–t | n² ✓ | n ✓ [\[P1\]][P1] | n² ✓ | n² |
@@ -149,14 +149,23 @@ the theorem or section; — marks an argument given in the library itself.
 | Weak skeleton from an arbitrary explicit `B`-tree cut sparsifier, with the Räcke–Shah hierarchy | `TreeCutSparsifier.exists_conversion_log3loglog2` | `O(n B L(n)³ L(L(n))²)` queries | [\[P1\]][P1] Thm. 6 |
 | Learning an explicit `α`-tree cut sparsifier of a safe quotient with the Räcke–Shah quality (Theorem 5), for `C log(2n)² log(6 log 2n)² ≤ α ≤ √n` | `TreeCutSparsifier.theorem5LL` | `O((n²/α) log(2n)³ log(6 log 2n)²)` queries | [\[P1\]][P1] Thm. 7 |
 | Deterministic maximal spanning forest of the positive support, and connectivity test | `SupportForest.exists_support_forest`, `SupportForest.exists_connectivity_test` | `3n + 4n ⌈log₂ n⌉ ≤ 7 n L(n)` queries | [\[P1\]][P1] Lemma 9 |
-| Deterministic minimum cut of a simple graph | `BoundedFlowMinCut.program_correct` | `n + (83 + 48·3⁸) n (⌊√n⌋+1) (⌈log₂(2n+2)⌉+1)² + 1 = O(n^{3/2} log² n)` queries | [\[KM26\]][KM26] Thm. 1.1 |
+| Deterministic spectral sparsifier at every distortion: for `2 ≤ α ≤ n`, an explicit graph with at most `36(n−1)` edges and `L_G ⪯ L_H ⪯ α L_G`, for every nonnegative real weighted graph | `DeterministicSparsifier.deterministic_sparsifier` | `O_ε(n²/α)` queries for `α ≤ n^{1−ε}`, and `(n²/α) exp(O((L² log₂ L)^{1/3}))`, `L = ⌈log₂ 2n⌉`, on the whole range | [DCS] Thm. 1 |
+| Batson–Spielman–Srivastava compression of an explicit graph: a reweighted subgraph with at most `d(m−1)` edges within `((√d+1)/(√d−1))²` in the Loewner order (offline) | `DeterministicSparsifier.explicit_bss`, from the vendored `Discretization.bss_of_sum_eq_one` | no queries | [DCS] Prop. 4, [BSS12] |
+| Deterministic reporting of all global minimum cuts of a simple graph, through the sparsifier: the first pass from Theorem 1 at `α = n^{2/3}` (the reduction holds for any family with Theorem 1's statement) | `DeterministicSparsifier.GlobalVia.all_mincuts_four_thirds_via_sparsifier`, `GlobalVia.all_mincuts_of_sparsifier` | `O(n^{4/3} log² n)` queries | [DCS] Thm. 2(a) |
+| Deterministic minimum s-t cut of a simple graph with an integral maximum flow, in `O(n^{3/2} log n)` queries: the target value from the Gomory–Hu tree, or found directly by midpoint phases (Remark 35) | `UnitSTMinCut.deterministic_st_three_halves`, `UnitSTMinCut.deterministic_st_three_halves_direct` | `C n^{3/2} ⌈log₂ 2n⌉` queries (`C = 2^25` for the direct program) | [DCS] Thm. 2(c), Rem. 35 |
+| Deterministic minimum cut of a simple graph | `UnitGlobalMinCut.deterministic_mincut_four_thirds` (one shore of the family below) | `2·10⁶ n^{4/3} ⌈log₂ 2n⌉² = O(n^{4/3} log² n)` queries | [DCS] Thm. 2 |
+| Deterministic reporting of all global minimum cuts of a simple graph: the exact value and the complete family of minimum-cut shores, including graphs with zero minimum cut | `UnitGlobalMinCut.deterministic_all_mincuts_four_thirds` | `2·10⁶ n^{4/3} ⌈log₂ 2n⌉²` queries | [DCS] Thm. 2 |
+| Deterministic minimum cut of a simple graph, by bounded max-flows | `BoundedFlowMinCut.program_correct` | `n + (83 + 48·3⁸) n (⌊√n⌋+1) (⌈log₂(2n+2)⌉+1)² + 1 = O(n^{3/2} log² n)` queries | [\[KM26\]][KM26] Thm. 1.1 |
 | Deterministic minimum s-t cut of a simple graph, with a maximum flow | `CanonicalST.exists_terminal_sqrt_program` | `⌈2²³ n^{3/2} ⌈log₂ 2n⌉³⌉` queries | [\[P2\]][P2] Thm. 1 |
 | Minimum-cut certificates | `Certificate.exists_minCut_certificate` | `O(n log² n)` cut values | [\[P1\]][P1] Thm. 1 |
 | Minimum s-t cut certificates | `Certificate.TreePattern.exists_terminal_tree_certificate` | `4n` cut values | [\[P1\]][P1] Lemma 2 |
 | All-pairs minimum-cut certificates of a simple graph against simple competitors | `Certificate.UnitAllPairs.exists_unit_allPairs_certificate` | `3n` cut values | — |
 | Deterministic minimum 2-respecting cut of a given spanning tree | `TwoRespecting.twoRespecting_queryBound` | `72 n (⌈log₂ n⌉ + 1)` queries | [\[P1\]][P1] Thm. 19 |
 | Randomized all-pairs minimum cuts of a simple graph, failure `≤ (6n+2)^{-σ}` | `AllPairs.allPairsProgram_spec` | `600000 (σ+8) n^{3/2} (⌈log₂ n⌉+4)²` queries | [\[KK26\]][KK26] Thm. 1.2 |
-| Deterministic all-pairs minimum cuts of a simple graph | `DeterministicAPMCExpansion.Pruning.deterministic_allPairs` | `O(n^{5/3} L(n)⁵)`, hence `o(n²)`, queries | [\[P2\]][P2] Thm. 2 |
+| Deterministic Gomory–Hu tree of a simple graph on its original vertices; every pair's minimum shore and value from any least-weight edge of its tree path | `UnitAllPairsMinCut.deterministic_gomoryHu_three_halves` (answer table: `deterministic_allPairs_three_halves`) | `C n^{3/2} √⌈log₂ 2n⌉ = O(n^{3/2} √log n)` queries | [DCS] Thm. 2 |
+| Deterministic all-pairs minimum cuts of a simple graph, by expander pruning | `DeterministicAPMCExpansion.Pruning.deterministic_allPairs` | `O(n^{5/3} L(n)⁵)`, hence `o(n²)`, queries | [\[P2\]][P2] Thm. 2 |
+| Deterministic approximation of weighted Max-Cut for fixed `1/2 < c ≤ 1` and `0 < ρ < 1`. Even on regular graphs with degree `n − 1`, rational pair weights in `(0,2)` and a cut carrying at least `ρ` of the total weight | `MaxCutLowerBound.deterministic_maxCut_quadratic`, `deterministicComplexity_maxCut_quadratic`, `maxCut_51_99_quadratic` | `Ω_{c,ρ}(n²)` cut queries on some promised graph | [Quadratic Max-Cut and rigidity](docs/QUADRATIC_MAXCUT.md) |
+| Deterministic Max-Cut with arbitrary real linear queries for fixed `c > 1/2` | `MaxCutLowerBound.linear_maxCut_quadratic`, `linear_maxCut_promised_quadratic` | `Ω_c(n²)` queries on the unit graph for algorithms correct on all nonnegative real weights. Under the regularity and large-cut promise with real weights, `Ω_{c,ρ}(n²)` on some promised graph | [Linear certificates and one-sided rank](docs/QUADRATIC_MAXCUT.md) |
 
 ### Directed graphs
 
@@ -194,6 +203,12 @@ sparsifier. The checks files restate many more intermediate endpoints.
 - \[AEG+22\] S. Apers, Y. Efron, P. Gawrychowski, T. Lee, S. Mukhopadhyay, and
   D. Nanongkai. Cut query algorithms with star contraction. FOCS 2022;
   [arXiv:2201.05674](https://arxiv.org/abs/2201.05674).
+- \[BSS12\] J. Batson, D. A. Spielman, and N. Srivastava. Twice-Ramanujan
+  sparsifiers. *SIAM J. Comput.* 41(6) (2012), 1704–1721;
+  [doi:10.1137/090772873](https://doi.org/10.1137/090772873).
+- \[DCS\] T. Lee. Deterministic sparsifiers and exact minimum cuts from cut queries
+  (earlier title: Deterministic cut sparsification across the full distortion range).
+  Manuscript, not yet public; results are cited by the numbering of its current draft.
 - \[GK00\] V. Grebinski and G. Kucherov. Optimal reconstruction of graphs under
   the additive model. *Algorithmica* 28 (2000), 104–124;
   [doi:10.1007/s004530010033](https://doi.org/10.1007/s004530010033).
@@ -254,7 +269,7 @@ are verified in Lean 4 and whose prose proofs their author has not yet reviewed;
 
 ## Use in another Lean project
 
-Version `0.3.0` uses Lean **4.35.0-rc2**, Mathlib commit
+Version `0.4.0` uses Lean **4.35.0-rc2**, Mathlib commit
 `065356127b1dc0016f66b7283ce0ce2c4055aa55`, QuantumQueryComplexity `v0.1.0`, and
 CommunicationComplexity `v0.1.0` (new in `0.3.0`).
 Add this dependency to your `lakefile.toml`:
@@ -263,7 +278,7 @@ Add this dependency to your `lakefile.toml`:
 [[require]]
 name = "CutQueryComplexity"
 git = "https://github.com/troyjlee/cut-query-complexity"
-rev = "v0.3.0"
+rev = "v0.4.0"
 ```
 
 Then run `lake update` and `lake exe cache get`. `import CutQueryComplexity`
@@ -295,7 +310,7 @@ python3 scripts/check-axiom-audit.py
 ```
 
 The checks files audit disjoint module lists. The first two check every
-declaration of 816 modules transitively and fix the statements of 5,354 named
+declaration of 916 modules transitively and fix the statements of 6,709 named
 declarations; `CutQueryComplexityChecks/MatVecLowerBound.lean` checks the nine
 modules of the matrix-vector lower bound. All allow only `propext`,
 `Classical.choice`, and `Quot.sound`.
@@ -311,6 +326,7 @@ clone takes about 35 minutes on a 30-core machine.
 | `CutQueryComplexity/` | The library |
 | `CutQueryComplexityChecks.lean`, `CutQueryComplexityChecks/` | Statement checks and axiom audits |
 | `SLT/` | The matrix Bernstein inequality, vendored from [lean-stat-learning-theory](https://github.com/YuanheZ/lean-stat-learning-theory) under Apache 2.0, with the adaptation diff |
+| `Discretization/`, `BasicResults/` | The Batson–Spielman–Srivastava sparsification theorem, vendored unchanged from [Lean-Discretization](https://github.com/mario-ullrich/Lean-Discretization) (Mario Ullrich) under Apache 2.0 |
 | `tests/` | Downstream-client and regression checks |
 | `docs/` | Coverage map, notes, and the audit of the Lee–Sidford facts |
 | `papers/` | One folder per preprint (P1–P4) with its PDF and Lean reader; P4's folder also holds a supporting audit note |

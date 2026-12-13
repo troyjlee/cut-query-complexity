@@ -178,6 +178,32 @@ import CutQueryComplexity.TreeCutSparsifier.TwoStage
 import CutQueryComplexity.AllMinCuts.Endpoint
 import CutQueryComplexity.AllMinCuts.Count
 import CutQueryComplexity.AllMinCuts.Randomized
+import CutQueryComplexity.UnitGlobalMinCut.Endpoint
+import CutQueryComplexity.UnitAllPairsMinCut.Endpoint
+import CutQueryComplexity.DeterministicSparsifier.Energy
+import CutQueryComplexity.DeterministicSparsifier.LowerBound
+import CutQueryComplexity.Recovery.BoundedCounts
+import CutQueryComplexity.DeterministicSparsifier.Spectral
+import CutQueryComplexity.DeterministicSparsifier.Interface
+import CutQueryComplexity.DeterministicSparsifier.ExplicitBSS
+import CutQueryComplexity.DeterministicSparsifier.SpectralFacts
+import CutQueryComplexity.DeterministicSparsifier.Blocks
+import CutQueryComplexity.DeterministicSparsifier.Cover
+import CutQueryComplexity.DeterministicSparsifier.Rows
+import CutQueryComplexity.DeterministicSparsifier.Attachments
+import CutQueryComplexity.DeterministicSparsifier.Middle
+import CutQueryComplexity.DeterministicSparsifier.Assembly
+import CutQueryComplexity.DeterministicSparsifier.Recursion
+import CutQueryComplexity.DeterministicSparsifier.Params
+import CutQueryComplexity.DeterministicSparsifier.EndpointProof
+import CutQueryComplexity.DeterministicSparsifier.Grid
+import CutQueryComplexity.DeterministicSparsifier.OneRound
+import CutQueryComplexity.DeterministicSparsifier.GlobalViaSparsifier
+import CutQueryComplexity.UnitSTMinCut.Direct
+import CutQueryComplexity.UnitSTMinCut.Guard
+import CutQueryComplexity.UnitSTMinCut.Lemmas
+import CutQueryComplexity.UnitSTMinCut.Endpoint
+import CutQueryComplexity.DeterministicSparsifier.Endpoint
 import CutQueryComplexity.SupportForest.Endpoint
 import CutQueryComplexity.MinCut.Contraction
 import CutQueryComplexity.MinCut.SpanTree
@@ -185,5 +211,9 @@ import CutQueryComplexity.MinCut.TreePacking
 import CutQueryComplexity.MinCut.Weighted
 import CutQueryComplexity.BoundedFlowMinCut.Endpoint
 import CutQueryComplexity.GlobalSTReduction.Main
+import CutQueryComplexity.MaxCutLowerBound.Endpoint
+import CutQueryComplexity.Rigidity.Ambient
+import CutQueryComplexity.Rigidity.RigidSet
+import CutQueryComplexity.MaxCutLowerBound.LinearPromise
 
 /-! Classical cut-query APIs, without any quantum imports. -/

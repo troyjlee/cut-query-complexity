@@ -1,5 +1,40 @@
 # Changelog
 
+## 0.4.0
+
+- Quadratic deterministic lower bound for approximate Max-Cut, for fixed `1/2 < c ≤ 1` and
+  `0 < ρ < 1`: `MaxCutLowerBound.deterministic_maxCut_quadratic` (cut queries; rational weights
+  in `(0,2)`, all degrees `n − 1`, some cut with a `ρ` fraction of the weight),
+  `linear_maxCut_promised_quadratic` (real linear queries under the same promise) and
+  `linear_maxCut_quadratic` (real linear queries, on the unit complete graph). Each gives
+  `κ n²` queries. The earlier bound `MaxCutLowerBound.deterministic_maxCut_lower_bound`
+  (`κ n² / L(n)³` queries) is kept.
+- `L¹` rigidity of pair products of signs (`Rigidity/`, depending only on Mathlib):
+  `Rigidity.product_rigidity` (for `m` distinct products, average error `d` and rank `r`:
+  `m max(1−d,0)³/600 ≤ r` and `(1 − r/m)/12 ≤ d`), `Rigidity.rademacher_L1` (the Rademacher
+  chaos on any probability space: total `L¹` error at least `(m − dim V)/12`, the case of distinct
+  pair products in Malykhin's question on widths and rigidity), `Rigidity.rank_of_average_budget`
+  and `Rigidity.certificate_size_iff` (one-sided rank and linear-query certificates for Max-Cut),
+  and `Rigidity.rows_rigid` (the rows of the product matrix are at `ℓ¹` distance at least `m/24`
+  from every subspace of dimension at most `m/2`). See `docs/QUADRATIC_MAXCUT.md`.
+- Deterministic spectral sparsifier at every distortion `2 ≤ α ≤ n`:
+  `DeterministicSparsifier.deterministic_sparsifier`, with at most `36(n−1)` edges; and the
+  Batson–Spielman–Srivastava compression of an explicit graph,
+  `DeterministicSparsifier.explicit_bss`. These are Theorem 1 and Proposition 4 of [DCS] (not yet
+  public; see the README).
+- Deterministic minimum cuts of simple graphs, after [DCS] Theorem 2: all global minimum cuts in
+  `O(n^{4/3} log² n)` queries (`UnitGlobalMinCut.deterministic_all_mincuts_four_thirds`,
+  `deterministic_mincut_four_thirds`, and through the sparsifier
+  `DeterministicSparsifier.GlobalVia.all_mincuts_four_thirds_via_sparsifier`), a Gomory–Hu tree in
+  `O(n^{3/2} √log n)` queries (`UnitAllPairsMinCut.deterministic_gomoryHu_three_halves`,
+  `deterministic_allPairs_three_halves`), and a minimum s–t cut in `O(n^{3/2} log n)` queries
+  (`UnitSTMinCut.deterministic_st_three_halves`, `deterministic_st_three_halves_direct`).
+  `docs/COVERAGE.md` records them as the current deterministic bounds for simple graphs.
+- `Discretization/` and `BasicResults/`: the Batson–Spielman–Srivastava theorem, vendored
+  unchanged from Lean-Discretization (Mario Ullrich) under Apache 2.0.
+- The axiom audit `CutQueryComplexityChecks/Endpoints.lean` covers the new modules.
+- Same Lean, Mathlib and dependencies as `0.3.0`.
+
 ## 0.3.0
 
 - Randomized lower bound for minimum cut with matrix-vector queries:

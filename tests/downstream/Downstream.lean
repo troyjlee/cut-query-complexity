@@ -195,3 +195,14 @@ example {V : Type} [Fintype V] [DecidableEq V] (G : WeightedGraph V)
       (2 * U.card) ^ (2 * k) := G.positiveLocalShores_bounded_card U hG hκ k hk
 
 #check WeightedGraph.strengthPiece_bounded_shores_card
+
+-- The quadratic Max-Cut results are available from the root import.
+example : MaxCutLowerBound.QuadraticTarget :=
+  MaxCutLowerBound.deterministic_maxCut_quadratic
+
+example {n : ℕ} (X : Matrix (Rigidity.Cube n) (Rigidity.Pair n) ℝ)
+    (hx : ∀ z e, Rigidity.cuts n z e ≤ X z e) {B : ℝ} (hb : B < Fintype.card (Rigidity.Pair n))
+    (h : ∀ z, ∑ e, X z e ≤ B) :
+    (Fintype.card (Rigidity.Pair n) : ℝ) * (1-B/Fintype.card (Rigidity.Pair n))^3/75 ≤
+      (X.rank : ℝ) :=
+  Rigidity.rank_of_budget X hx hb h
