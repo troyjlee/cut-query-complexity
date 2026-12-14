@@ -72,10 +72,8 @@ def torusF (f : (κ → ZMod q) → ℂ) (η : κ → ZMod q) : ℂ :=
   ((Real.sqrt (Fintype.card (κ → ZMod q)))⁻¹ : ℝ) *
     ∑ U, (ZMod.stdAddChar (-pair η U) : ℂ) * f U
 
-theorem star_stdAddChar (x : ZMod q) : star (ZMod.stdAddChar x : ℂ) = ZMod.stdAddChar (-x) := by
-  rw [AddChar.map_neg_eq_inv, Complex.star_def, Complex.inv_def]
-  have h := norm_stdAddChar x
-  simp [Complex.normSq_eq_norm_sq, h]
+theorem star_stdAddChar (x : ZMod q) : star (ZMod.stdAddChar x : ℂ) = ZMod.stdAddChar (-x) :=
+  QuantumQueryComplexity.CyclicCharacter.star_stdAddChar x
 
 /-- **Parseval** on the torus. -/
 theorem torusF_parseval (f : (κ → ZMod q) → ℂ) :

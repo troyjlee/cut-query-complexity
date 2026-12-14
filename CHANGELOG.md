@@ -1,5 +1,25 @@
 # Changelog
 
+## Unreleased
+
+- Adds the zero-error quantum lower bound for simple global minimum cut
+  (`Quantum/SimpleGlobalMinCut/Lower/ZeroError/`): the regular hard family at every order `N ≥ 272`,
+  the one-sided fixed-budget bound `certifiesHigh_lower`, its form for the additive answer register,
+  and the expected-cost bounds for zero-error algorithms.
+- Updates `QuantumQueryComplexity` from `v0.1.0` to commit
+  `1289c2e2c0241a244ea8cde6fcdc488efed90fbd`.
+- The decoding and thinning lemmas of `WeightedGlobalMinCut/Lower/PhaseDiameter.lean`, the character
+  lemmas `norm_stdAddChar`, `stdAddChar_sum`, `star_stdAddChar`, and the moment comparison of
+  `SimpleGlobalMinCut/Lower/PairLaw.lean` are now proved in `QuantumQueryComplexity`. Every
+  declaration keeps its name, signature and argument names here, with one exception: the unused
+  auxiliary lemma `SimpleGlobalMinCut.Lower.pair_affinity_aux` is removed.
+- Migration: the new `QuantumQueryComplexity` has a type `QuantumQueryComplexity.Prog` (adaptive
+  quantum programs). In a file that opens both `CutQueryComplexity` and `QuantumQueryComplexity`, the
+  short name `Prog` is now ambiguous. Use `open QuantumQueryComplexity hiding Prog` to keep the old
+  spelling, or write `CutQueryComplexity.Prog` and `QuantumQueryComplexity.Prog`. No other short name
+  of an existing declaration becomes ambiguous. In the new namespace `...Lower.ZeroError`, the names
+  `cnt` and `blockFam` also occur in `QuantumQueryComplexity`.
+
 ## 0.4.0
 
 - Quadratic deterministic lower bound for approximate Max-Cut, for fixed `1/2 < c ≤ 1` and

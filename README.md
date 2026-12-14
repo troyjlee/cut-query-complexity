@@ -138,6 +138,7 @@ the theorem or section; — marks an argument given in the library itself.
 | Quantum **lower bound** for global minimum cut of connected simple graphs: any native algorithm finding the exact value, or a minimum shore, with error `≤ 1/3` (also on all simple graphs, and for shore and value together) | `Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_lower`, `simpleGlobalMinCut_lower_allGraphs`, `simpleGood_lower`, `simpleGlobalMinCut_complexity_lower` | `Ω((N / log N)^{1/3})` native queries (`N ≤ C T³ log(2N)`) | [\[QGMC\]][QGMC] Thm. 3, sequential queries; plan [`docs/QUANTUM_SIMPLE_GLOBAL_MINCUT_LOWER_PLAN.md`](docs/QUANTUM_SIMPLE_GLOBAL_MINCUT_LOWER_PLAN.md) |
 | Quantum **lower bound** for global minimum cut of connected simple graphs: any native algorithm making `T` queries in `R` batches of fixed positive widths that finds the exact value, a minimum shore, or both, with error `≤ 1/3` on every connected simple graph | `Quantum.SimpleGlobalMinCut.Lower.simpleGlobalMinCut_batched_lower`, `simpleGood_batched_lower` | `N ≤ C R T² log(2N)`, for universal `C > 0` and `N₀` and every `N ≥ N₀` | [\[QGMC\]][QGMC] Thm. 3; plan [`docs/QUANTUM_SIMPLE_GLOBAL_MINCUT_LOWER_PLAN.md`](docs/QUANTUM_SIMPLE_GLOBAL_MINCUT_LOWER_PLAN.md) |
 | Randomized **lower bound** for weighted global minimum cut with matrix-vector queries (the set `x` is answered by `A_G 1_x`): for every `n ≥ n₀`, a family of connected graphs on `n` vertices with capacities at most `76 n²`, a list of at most `n/2` two-vertex shores containing a shore of every minimum cut, and one graph `H` with at most `2n` edges and `99 c_H ≤ 100 c_G ≤ 100 c_H`; any randomized algorithm returning the minimum cut value with error `≤ 1/3` on the family | `MatVecLowerBound.matVec_lower_bound` (statement `MatVecLowerBound.Target`); `matVec_lower_bound_expected` (statement `TargetExpected`, which implies `Target`); `exists_exact_solver`: `n` queries suffice | some run of positive probability makes `≥ κ n / log n` queries, for a universal `κ > 0`; also the expected number of queries is `≥ κ' n / log n` | [\[QGMC\]][QGMC] Thm. 45, by reduction from randomized disjointness (proved in CommunicationComplexity); plan [`docs/RANDOMIZED_MATVEC_MINCUT_LOWER_PLAN.md`](docs/RANDOMIZED_MATVEC_MINCUT_LOWER_PLAN.md) |
+| Quantum **lower bound** for **one-sided certification** and for **zero-error** global minimum cut of simple graphs. Fixed budget: a native algorithm that reports the higher value `d` with probability `≥ 1/2` on the regular graphs of an explicit family, and with probability zero on every odd set of switches, both averaged over the random blocks. Expected cost: an algorithm that never errs on connected simple graphs (exact value, a minimum shore, or both), with the expectation over the algorithm and the **regular** inputs alone | `Quantum.SimpleGlobalMinCut.Lower.ZeroError.certifiesHigh_lower`, `certifiesHigh_lower_add` (additive answer register), `zeroErrorValue_expected_lower`, `zeroErrorShore_expected_lower`, `zeroErrorGood_expected_lower`, `zeroErrorValue_allGraphs`, `zeroErrorShore_allGraphs` | `N ≤ C T² log(2N)` native queries, so `Ω(√(N / log N))` in expectation, for universal `C > 0` and `N₀` and every `N ≥ N₀`. The expected forms are for stopping algorithms each of whose cutoffs is realized by a fixed-budget algorithm (`PrefixLaw`), which include measured computations with persistent finite quantum memory and adaptive programs | manuscript in preparation, Thm. 142 (constant completeness, all switch sets); plan `docs/QUANTUM_SIMPLE_GLOBAL_MINCUT_ZERO_ERROR_PLAN.md` |
 | Deterministic weighted global minimum cut | `DetMinCut.deterministic_mincut_log5` | `O(n^{3/2} L(n)⁵)` queries | [\[P1\]][P1] Thm. 4 |
 | Deterministic weighted global minimum cut with the Räcke–Shah hierarchy | `DetMinCut.deterministic_mincut_log3loglog2` | `O(n^{3/2} L(n)³ L(L(n))²)`, i.e. `O(n^{3/2} log³ n (log log n)²)` queries | [\[P1\]][P1] Thm. 4 |
 | The same bound by the two-stage composition: connectivity test, Theorem 5 at `α = ⌊√n⌋`, conversion of the learned tree on the safe quotient, skeleton search, pull-back | `TreeCutSparsifier.deterministic_mincut_two_stage` | `O(n^{3/2} L(n)³ L(L(n))²)` queries | [\[P1\]][P1] Thm. 4 |
@@ -285,6 +286,10 @@ Then run `lake update` and `lake exe cache get`. `import CutQueryComplexity`
 imports the whole library; `import CutQueryComplexity.Classical` avoids every
 quantum import, which the downstream check enforces.
 
+The development version on `main` pins QuantumQueryComplexity at commit
+`1289c2e2c0241a244ea8cde6fcdc488efed90fbd` instead (see `lakefile.toml`); the
+zero-error lower bound needs it.
+
 ## Models and conventions
 
 - Deterministic algorithms are decision trees `DTree` and randomized algorithms
@@ -310,7 +315,7 @@ python3 scripts/check-axiom-audit.py
 ```
 
 The checks files audit disjoint module lists. The first two check every
-declaration of 916 modules transitively and fix the statements of 6,709 named
+declaration of 924 modules transitively and fix the statements of 6,804 named
 declarations; `CutQueryComplexityChecks/MatVecLowerBound.lean` checks the nine
 modules of the matrix-vector lower bound. All allow only `propext`,
 `Classical.choice`, and `Quot.sound`.

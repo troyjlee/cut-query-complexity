@@ -1,4 +1,5 @@
 import CutQueryComplexity.Quantum.WeightedGlobalMinCut.Lower.TorusFourier
+import QuantumQueryComplexity.Quantum.LowerBound.ProductOverlap
 
 set_option autoImplicit false
 
@@ -89,53 +90,21 @@ section FiniteOverlap
 
 variable {α : Type} [Fintype α]
 
+/-! The comparison of two laws by their moments is proved in `QuantumQueryComplexity`
+(`Quantum/LowerBound/ProductOverlap.lean`), for an arbitrary constant in place of `3`. The
+declarations below keep their names and signatures; the unused auxiliary lemma `pair_affinity_aux`
+was removed. -/
+
 /-- A difference of moments of two laws is at most their `ℓ¹` distance. -/
 theorem moment_le (p r : α → ℝ) (z : α → ℂ) (hz : ∀ i, ‖z i‖ = 1) :
-    ‖(∑ i, (p i : ℂ) * z i) - ∑ i, (r i : ℂ) * z i‖ ≤ ∑ i, |p i - r i| := by
-  rw [← Finset.sum_sub_distrib]
-  refine (norm_sum_le _ _).trans ?_
-  apply Finset.sum_le_sum
-  intro i _
-  rw [← sub_mul, ← Complex.ofReal_sub, norm_mul, hz, mul_one, Complex.norm_real,
-    Real.norm_eq_abs]
+    ‖(∑ i, (p i : ℂ) * z i) - ∑ i, (r i : ℂ) * z i‖ ≤ ∑ i, |p i - r i| :=
+  QuantumQueryComplexity.ProductOverlap.moment_le p r z hz
 
 /-- The squared `ℓ¹` distance of two laws is at most `8 (1 - affinity)`. -/
 theorem tv_sq_le (f g : α → ℝ) (hf0 : ∀ i, 0 ≤ f i) (hg0 : ∀ i, 0 ≤ g i)
     (hf : ∑ i, (f i) ^ 2 = 1) (hg : ∑ i, (g i) ^ 2 = 1) :
-    (∑ i, |(f i) ^ 2 - (g i) ^ 2|) ^ 2 ≤ 8 * (1 - ∑ i, f i * g i) := by
-  have hv (i : α) : |(f i) ^ 2 - (g i) ^ 2| = |f i - g i| * (f i + g i) := by
-    rw [show (f i) ^ 2 - (g i) ^ 2 = (f i - g i) * (f i + g i) by ring,
-      abs_mul, abs_of_nonneg (add_nonneg (hf0 i) (hg0 i))]
-  simp_rw [hv]
-  have hCS := Finset.sum_mul_sq_le_sq_mul_sq Finset.univ (fun i => |f i - g i|)
-    (fun i => f i + g i)
-  have hm : (∑ i, |f i - g i| ^ 2) = 2 * (1 - ∑ i, f i * g i) := by
-    simp_rw [sq_abs, show ∀ i, (f i - g i) ^ 2 = (f i) ^ 2 + (g i) ^ 2 - 2 * (f i * g i) by
-      intro i; ring]
-    rw [Finset.sum_sub_distrib, Finset.sum_add_distrib, ← Finset.mul_sum, hf, hg]
-    ring
-  have hp : (∑ i, (f i + g i) ^ 2) ≤ 4 := by
-    calc
-      _ ≤ ∑ i, (2 * (f i) ^ 2 + 2 * (g i) ^ 2) := by
-        apply Finset.sum_le_sum
-        intro i _
-        nlinarith [sq_nonneg (f i - g i)]
-      _ = 4 := by
-        rw [Finset.sum_add_distrib, ← Finset.mul_sum, ← Finset.mul_sum, hf, hg]
-        norm_num
-  calc
-    _ ≤ _ := hCS
-    _ ≤ (∑ i, |f i - g i| ^ 2) * 4 :=
-      mul_le_mul_of_nonneg_left hp (Finset.sum_nonneg fun _ _ => sq_nonneg _)
-    _ = _ := by rw [hm]; ring
-
-theorem pair_affinity_aux (a e₁ e₂ d : ℝ) (h₁ : 0 ≤ e₁) (h₂ : 0 ≤ e₂)
-    (h₁' : e₁ ≤ 3 * d) (h₂' : e₂ ≤ 3 * d) (htv : d ^ 2 ≤ 8 * (1 - a)) :
-    a ≤ Real.exp (-(e₁ ^ 2 + e₂ ^ 2) / 144) := by
-  have hs₁ : e₁ ^ 2 ≤ (3 * d) ^ 2 := by gcongr
-  have hs₂ : e₂ ^ 2 ≤ (3 * d) ^ 2 := by gcongr
-  have hlin : a ≤ 1 - (e₁ ^ 2 + e₂ ^ 2) / 144 := by nlinarith
-  exact hlin.trans (by linarith [Real.add_one_le_exp (-(e₁ ^ 2 + e₂ ^ 2) / 144)])
+    (∑ i, |(f i) ^ 2 - (g i) ^ 2|) ^ 2 ≤ 8 * (1 - ∑ i, f i * g i) :=
+  QuantumQueryComplexity.ProductOverlap.tv_sq_le f g hf0 hg0 hf hg
 
 /-- The affinity from the moments of two coordinates. -/
 theorem pair_affinity_of_moments (f g : α → ℝ) (z : Bool → α → ℂ) (u : Bool → ℂ)
@@ -145,24 +114,15 @@ theorem pair_affinity_of_moments (f g : α → ℝ) (z : Bool → α → ℂ) (u
     (hm : ∀ b, (∑ i, (((f i) ^ 2 : ℝ) : ℂ) * z b i) -
           (∑ i, (((g i) ^ 2 : ℝ) : ℂ) * z b i) = (1 - u b) / 3) :
     (∑ i, f i * g i) ≤ Real.exp (-(‖1 - u false‖ ^ 2 + ‖1 - u true‖ ^ 2) / 144) := by
-  let d := ∑ i, |(f i) ^ 2 - (g i) ^ 2|
-  have h (b : Bool) : ‖1 - u b‖ ≤ 3 * d := by
-    have h' := moment_le (fun i => (f i) ^ 2) (fun i => (g i) ^ 2) (z b) (hz b)
-    rw [hm b, norm_div] at h'
-    norm_num at h'
-    dsimp [d]
-    linarith
-  exact pair_affinity_aux _ _ _ d (norm_nonneg _) (norm_nonneg _) (h false) (h true)
-    (tv_sq_le f g hf0 hg0 hf hg)
+  have h := QuantumQueryComplexity.ProductOverlap.affinity_le_of_moments (B := 3) (by norm_num)
+    f g z u hf0 hg0 hf hg hz (by simpa using hm)
+  have e : (16 * (3 : ℝ) ^ 2) = 144 := by norm_num
+  rwa [e] at h
 
 /-- On the event `f ≤ g`, the mass `f²` is at most the affinity. -/
 theorem ambiguous_mass_le (f g : α → ℝ) (hf : ∀ i, 0 ≤ f i) (hg : ∀ i, 0 ≤ g i) :
-    (∑ i, if f i ≤ g i then (f i) ^ 2 else 0) ≤ ∑ i, f i * g i := by
-  apply Finset.sum_le_sum
-  intro i _
-  split_ifs with h
-  · simpa [pow_two] using mul_le_mul_of_nonneg_left h (hf i)
-  · exact mul_nonneg (hf i) (hg i)
+    (∑ i, if f i ≤ g i then (f i) ^ 2 else 0) ≤ ∑ i, f i * g i :=
+  QuantumQueryComplexity.ProductOverlap.ambiguous_mass_le f g hf hg
 
 end FiniteOverlap
 
