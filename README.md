@@ -38,8 +38,8 @@ and the theorem number in the source. All bounds are `O(·)`.
 | --- | --- | --- | --- | --- |
 | **Undirected, unweighted** | | | | |
 | Global | n⁴ᐟ³ log² n ✓ [DCS] | n log² n ✓ [\[P1\]][P1] | n ✓ [\[AEG+22\]][AEG+22] | √n log⁵ n ✓ [\[AEG+22\]][AEG+22] |
-| s–t | n³ᐟ² log³ n ✓ [\[P2\]][P2] | n ✓ [\[P1\]][P1] | n³ᐟ² log² n ✓ [\[KK26\]][KK26] | n ✓ [\[LSZ21\]][LSZ21] |
-| All-pairs | n³ᐟ² √log n ✓ [DCS] | n ✓ | n³ᐟ² log² n ✓ [\[KK26\]][KK26] | n ✓ [\[LSZ21\]][LSZ21] |
+| s–t | n³ᐟ² log n ✓ [DCS] | n ✓ [\[P1\]][P1] | n³ᐟ²/log n ✓ [LS] | n ✓ [\[LSZ21\]][LSZ21] |
+| All-pairs | n³ᐟ² √log n ✓ [DCS] | n ✓ | n³ᐟ²/log¹ᐟ⁵ n ✓ [LS] | n ✓ [\[LSZ21\]][LSZ21] |
 | **Undirected, weighted** | | | | |
 | Global | n³ᐟ² log³ n (log log n)² ✓ [\[P1\]][P1] | n log² n ✓ [\[P1\]][P1] | n log² n ✓ [\[MN20\]][MN20], [\[PRW24\]][PRW24] | n log² n [\[MN20\]][MN20], [\[PRW24\]][PRW24]; integral weights ≤ W: √n log⁵(nW) ✓ [\[QGMC\]][QGMC] |
 | s–t | n² ✓ | n ✓ [\[P1\]][P1] | n² ✓ | n² |
@@ -163,6 +163,10 @@ the theorem or section; — marks an argument given in the library itself.
 | All-pairs minimum-cut certificates of a simple graph against simple competitors | `Certificate.UnitAllPairs.exists_unit_allPairs_certificate` | `3n` cut values | — |
 | Deterministic minimum 2-respecting cut of a given spanning tree | `TwoRespecting.twoRespecting_queryBound` | `72 n (⌈log₂ n⌉ + 1)` queries | [\[P1\]][P1] Thm. 19 |
 | Randomized all-pairs minimum cuts of a simple graph, failure `≤ (6n+2)^{-σ}` | `AllPairs.allPairsProgram_spec` | `600000 (σ+8) n^{3/2} (⌈log₂ n⌉+4)²` queries | [\[KK26\]][KK26] Thm. 1.2 |
+| Randomized Gomory–Hu tree of a simple graph on its original vertices, failure `≤ (6n+2)^{-σ}`; every pair's minimum shore and value from any least-weight edge of its tree path | `RandomizedAllPairs.randomized_gomoryHu_three_halves` (answer table: `randomized_allPairs_three_halves`) | `2¹⁰⁰ (σ+1) n^{3/2}` queries | [RAP] Thm. 1 |
+| Deterministic recovery of the interblock graph of a simple graph, given a block map and a family of `e^β` candidate 0/1 graphs without in-block edges: the output is `none` or the true interblock graph, and the latter whenever it is a candidate; edges inside blocks are arbitrary | `InterblockDecode.interblock_decode` | `2¹⁴ (n^{5/4} + β / log 2n)` queries | [LS] Lemma 2 (see [COVERAGE](docs/COVERAGE.md)) |
+| Randomized minimum s-t cut of a simple graph for one prescribed pair, failure `≤ n^{-σ}`: a minimum shore (its value is one more query); the deterministic part returns a minimum s-t shore from any `H` with `(1 ± 1/(log² 2n + 4))` cut bounds | `AllPairsSaving.singlePair_saving` (deterministic part: `AllPairsSaving.pairTree_spec`, `2²⁵ n^{3/2} / log 2n` queries) | `2⁶⁰ (σ+1) n^{3/2} / log 2n` queries | [LS] Thm. 1 (see [COVERAGE](docs/COVERAGE.md)) |
+| Randomized Gomory–Hu tree of a simple graph on its original vertices, failure `≤ n^{-σ}`; every pair's minimum shore and value from any least-weight edge of its tree path; the deterministic part builds it from any `H` with `(1 ± 1/(log² 2n + 4))` cut bounds | `AllPairsSaving.gomoryHu_saving` (deterministic part: `AllPairsSaving.allPairsTree_correct`, `2³⁵ n^{3/2} / log^{1/5} 2n` queries) | `2⁶⁰ (σ+1) n^{3/2} / log^{1/5} 2n` queries | [LS] Thm. 1 (see [COVERAGE](docs/COVERAGE.md)) |
 | Deterministic Gomory–Hu tree of a simple graph on its original vertices; every pair's minimum shore and value from any least-weight edge of its tree path | `UnitAllPairsMinCut.deterministic_gomoryHu_three_halves` (answer table: `deterministic_allPairs_three_halves`) | `C n^{3/2} √⌈log₂ 2n⌉ = O(n^{3/2} √log n)` queries | [DCS] Thm. 2 |
 | Deterministic all-pairs minimum cuts of a simple graph, by expander pruning | `DeterministicAPMCExpansion.Pruning.deterministic_allPairs` | `O(n^{5/3} L(n)⁵)`, hence `o(n²)`, queries | [\[P2\]][P2] Thm. 2 |
 | Deterministic approximation of weighted Max-Cut for fixed `1/2 < c ≤ 1` and `0 < ρ < 1`. Even on regular graphs with degree `n − 1`, rational pair weights in `(0,2)` and a cut carrying at least `ρ` of the total weight | `MaxCutLowerBound.deterministic_maxCut_quadratic`, `deterministicComplexity_maxCut_quadratic`, `maxCut_51_99_quadratic` | `Ω_{c,ρ}(n²)` cut queries on some promised graph | [Quadratic Max-Cut and rigidity](docs/QUADRATIC_MAXCUT.md) |
@@ -210,6 +214,9 @@ sparsifier. The checks files restate many more intermediate endpoints.
 - \[DCS\] T. Lee. Deterministic sparsifiers and exact minimum cuts from cut queries
   (earlier title: Deterministic cut sparsification across the full distortion range).
   Manuscript, not yet public; results are cited by the numbering of its current draft.
+- \[RAP\] Randomized all-pairs minimum cut: an exact Gomory–Hu tree in O(n^{3/2}) cut queries.
+  Research note, not yet public; Theorem 1.
+- \[LS\] A logarithmic saving for exact all-pairs minimum cut. Research note, not yet public.
 - \[GK00\] V. Grebinski and G. Kucherov. Optimal reconstruction of graphs under
   the additive model. *Algorithmica* 28 (2000), 104–124;
   [doi:10.1007/s004530010033](https://doi.org/10.1007/s004530010033).

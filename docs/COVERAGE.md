@@ -36,8 +36,7 @@ cells, which the quantum model of this library cannot state; see
   below.
 
 A theorem for a larger class covers the smaller one: the weighted theorems
-prove the corresponding unweighted cells, and the all-pairs algorithm proves
-the randomized s–t cell. The table bound is the one the cell records; the
+prove the corresponding unweighted cells. The table bound is the one the cell records; the
 proved bound is the literal statement, which in two cells is stronger.
 
 ## Undirected, unweighted
@@ -50,11 +49,11 @@ proved bound is the literal statement, which in two cells is stronger.
 | Global | Quantum | `O(√n log⁵ n)` | `StarContraction2022.Quantum.Global.public_natural_log_five_endpoint` | `C √n ln⁵(2n)` | [AEG+22] Thm. 1.3 |
 | s–t | Deterministic | `O(n^{3/2} log n)` | `UnitSTMinCut.deterministic_st_three_halves` (target value from the Gomory–Hu tree; without it: `UnitSTMinCut.deterministic_st_three_halves_direct`; earlier route `CanonicalST.exists_terminal_sqrt_program`, `⌈2²³ n√n ⌈log₂ 2n⌉³⌉`, after [P2] Thm. 1) | `2²⁵ n^{3/2} ⌈log₂ 2n⌉` (direct program), also returns a maximum flow | [DCS] Thm. 2(c), Rem. 35 |
 | s–t | Certificate | `O(n)` | `Certificate.TreePattern.exists_terminal_tree_certificate` (weighted) | `4n`, any competitor | [P1] Lemma 2 |
-| s–t | Randomized | `O(n^{3/2} log² n)` | `AllPairs.allPairsProgram_spec` (all pairs) | `600000 (σ+8) n√n (⌈log₂ n⌉+4)²`, failure `≤ (6n+2)^{-σ}` | [KK26] Thm. 1.2 |
+| s–t | Randomized | `O(n^{3/2}/log n)` | `AllPairsSaving.singlePair_saving` (one prescribed pair; the deterministic part from any `H` with `(1 ± 1/(log² 2n + 4))` cut bounds: `AllPairsSaving.pairTree_spec`; earlier routes through all pairs: `RandomizedAllPairs.randomized_allPairs_three_halves`, `2¹⁰⁰ (σ+1) n^{3/2}` [RAP] Thm. 1, and `AllPairs.allPairsProgram_spec`, `600000 (σ+8) n√n (⌈log₂ n⌉+4)²` [KK26] Thm. 1.2) | `2⁶⁰ (σ+1) n^{3/2} / log 2n`, failure `≤ n^{-σ}`; the output is a minimum shore `S`, and its value is one more query `c_G(S)` | [LS] Thm. 1 (one pair) |
 | s–t | Quantum | `O(n)` | `Quantum.LinearReconstruction.exists_unit_terminal` | `6n`, probability one | [LSZ21] Thm. 28 |
 | All-pairs | Deterministic | `O(n^{3/2} √log n)` | `UnitAllPairsMinCut.deterministic_gomoryHu_three_halves` (a Gomory–Hu tree; answer table: `UnitAllPairsMinCut.deterministic_allPairs_three_halves`; earlier route `DeterministicAPMCExpansion.Pruning.deterministic_allPairs`, `C n^{5/3} (⌈log₂(2n+2)⌉+1)⁵`, after [P2] Thm. 2) | `C n^{3/2} √⌈log₂ 2n⌉` | [DCS] Thm. 2 |
 | All-pairs | Certificate | `O(n²/log n)` | `Certificate.UnitAllPairs.exists_unit_allPairs_certificate` | **`3n`**, unit competitor | three queries per vertex |
-| All-pairs | Randomized | `O(n^{3/2} log² n)` | `AllPairs.allPairsProgram_spec` | as for s–t | [KK26] Thm. 1.2 |
+| All-pairs | Randomized | `O(n^{3/2}/log^{1/5} n)` | `AllPairsSaving.gomoryHu_saving` (a Gomory–Hu tree; the deterministic part from any `H` with `(1 ± 1/(log² 2n + 4))` cut bounds: `AllPairsSaving.allPairsTree_correct`, `2³⁵ n^{3/2} / log^{1/5} 2n` queries; earlier routes: `RandomizedAllPairs.randomized_gomoryHu_three_halves`, answer table `RandomizedAllPairs.randomized_allPairs_three_halves`, `2¹⁰⁰ (σ+1) n^{3/2}` [RAP] Thm. 1, and `AllPairs.allPairsProgram_spec`, after [KK26] Thm. 1.2) | `2⁶⁰ (σ+1) n^{3/2} / log^{1/5} 2n`, failure `≤ n^{-σ}` | [LS] Thm. 1 |
 | All-pairs | Quantum | `O(n)` | `Quantum.LinearReconstruction.exists_unit_allPairs` | `6n`, probability one | [LSZ21] Thm. 28 |
 
 `L(n) = max(1, ⌈log₂ 2n⌉)` is `DetMinCut.logL`. The deterministic global
@@ -249,6 +248,20 @@ algorithm with a finite worst-case budget, however large.
 - [DCS] T. Lee. Deterministic sparsifiers and exact minimum cuts from cut queries
   (earlier title: Deterministic cut sparsification across the full distortion range).
   Manuscript, not yet public; Theorem 2 of its current draft.
+- [RAP] Randomized all-pairs minimum cut: an exact Gomory–Hu tree in O(n^{3/2}) cut queries.
+  Research note, not yet public; Theorem 1. The plan is
+  [`RANDOMIZED_GOMORY_HU_PLAN.md`](RANDOMIZED_GOMORY_HU_PLAN.md).
+- [LS] A logarithmic saving for exact all-pairs minimum cut. Research note, not yet public.
+  Lemma 2 (decoding an interblock graph) is `InterblockDecode.interblock_decode`, with an
+  elementary bilinear anticoncentration bound in place of the quadratic Littlewood–Offord
+  theorem and explicit colorings. Lemma 3 (counting the candidate graphs) is
+  `InterblockDecode.encode_count`, and `InterblockDecode.graphFamily_spec` packages its
+  restricted union as a candidate family for Lemma 2. Theorem 1 for one prescribed pair is
+  `AllPairsSaving.singlePair_saving`, with the deterministic part `AllPairsSaving.pairTree_spec`.
+  Theorem 1 for all pairs, a Gomory–Hu tree, is `AllPairsSaving.gomoryHu_saving`, with the
+  deterministic part `AllPairsSaving.allPairsTree_correct`; Lemma 5 (the group calls) is
+  `AllPairsSaving.groupSolve_correct`. The construction and its departures from the note are in
+  [`RANDOMIZED_GOMORY_HU_PLAN.md`](RANDOMIZED_GOMORY_HU_PLAN.md) (M5).
 - [GK00] V. Grebinski and G. Kucherov. Optimal reconstruction of graphs under
   the additive model. *Algorithmica* 28 (2000), 104–124;
   [doi:10.1007/s004530010033](https://doi.org/10.1007/s004530010033).

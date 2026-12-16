@@ -404,6 +404,27 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexity.UnitAllPairsMinCut.Core,
   CutQueryComplexity.UnitAllPairsMinCut.Budget,
   CutQueryComplexity.UnitAllPairsMinCut.Endpoint,
+  CutQueryComplexity.RandomizedAllPairs.Core,
+  CutQueryComplexity.RandomizedAllPairs.Budget,
+  CutQueryComplexity.RandomizedAllPairs.Endpoint,
+  CutQueryComplexity.InterblockDecode.Bilinear,
+  CutQueryComplexity.InterblockDecode.Coloring,
+  CutQueryComplexity.InterblockDecode.Separating,
+  CutQueryComplexity.InterblockDecode.Decode,
+  CutQueryComplexity.InterblockDecode.Encode,
+  CutQueryComplexity.AllPairsSaving.Walk,
+  CutQueryComplexity.AllPairsSaving.NearMin,
+  CutQueryComplexity.AllPairsSaving.PathCount,
+  CutQueryComplexity.AllPairsSaving.Shave,
+  CutQueryComplexity.AllPairsSaving.SinglePair,
+  CutQueryComplexity.AllPairsSaving.SinglePairEndpoint,
+  CutQueryComplexity.AllPairsSaving.Assembly,
+  CutQueryComplexity.AllPairsSaving.GroupCalls,
+  CutQueryComplexity.AllPairsSaving.StarStage,
+  CutQueryComplexity.AllPairsSaving.UpperTable,
+  CutQueryComplexity.AllPairsSaving.Groups,
+  CutQueryComplexity.AllPairsSaving.Program,
+  CutQueryComplexity.AllPairsSaving.AllPairsEndpoint,
   CutQueryComplexityChecks.CoverageProducers,
   CutQueryComplexityChecks.CoverageQuantumReconstruction,
   CutQueryComplexityChecks.CoverageClassical,
@@ -1104,6 +1125,113 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexity.UnitAllPairsMinCut.budget_le_real,
   CutQueryComplexity.UnitAllPairsMinCut.deterministic_gomoryHu_three_halves,
   CutQueryComplexity.UnitAllPairsMinCut.deterministic_allPairs_three_halves,
+  CutQueryComplexity.RandomizedAllPairs.doubled_quality,
+  CutQueryComplexity.RandomizedAllPairs.coreComp_spec,
+  CutQueryComplexity.RandomizedAllPairs.coreTree_spec,
+  CutQueryComplexity.RandomizedAllPairs.coreCap_eq,
+  CutQueryComplexity.RandomizedAllPairs.starBudget_eq,
+  CutQueryComplexity.RandomizedAllPairs.starProgram_failure,
+  CutQueryComplexity.RandomizedAllPairs.starProgram_cost,
+  CutQueryComplexity.RandomizedAllPairs.starBudget_padded_le,
+  CutQueryComplexity.RandomizedAllPairs.treeOfStar_good,
+  CutQueryComplexity.RandomizedAllPairs.program_failure,
+  CutQueryComplexity.RandomizedAllPairs.budget_eq,
+  CutQueryComplexity.RandomizedAllPairs.program_eval,
+  CutQueryComplexity.RandomizedAllPairs.program_cost,
+  CutQueryComplexity.RandomizedAllPairs.budget_le,
+  CutQueryComplexity.RandomizedAllPairs.randomized_gomoryHu_three_halves,
+  CutQueryComplexity.RandomizedAllPairs.randomizedGomoryHuTarget,
+  CutQueryComplexity.RandomizedAllPairs.randomized_allPairs_three_halves,
+  CutQueryComplexity.InterblockDecode.level_card_le_three_quarters,
+  CutQueryComplexity.InterblockDecode.level_card_le_rpow,
+  CutQueryComplexity.InterblockDecode.level_card_le,
+  CutQueryComplexity.InterblockDecode.two_mul_card_split,
+  CutQueryComplexity.InterblockDecode.three_mul_card_good,
+  CutQueryComplexity.InterblockDecode.matching_or_cover,
+  CutQueryComplexity.InterblockDecode.collide_card_le,
+  CutQueryComplexity.InterblockDecode.bad_card_le,
+  CutQueryComplexity.InterblockDecode.card_smallDiffs_le,
+  CutQueryComplexity.InterblockDecode.per_test_le_exp,
+  CutQueryComplexity.InterblockDecode.exists_separating,
+  CutQueryComplexity.InterblockDecode.testList_separates,
+  CutQueryComplexity.InterblockDecode.cross_residual,
+  CutQueryComplexity.InterblockDecode.certify_sound,
+  CutQueryComplexity.InterblockDecode.certify_complete,
+  CutQueryComplexity.InterblockDecode.decoder_spec,
+  CutQueryComplexity.InterblockDecode.decoder_budget_le,
+  CutQueryComplexity.InterblockDecode.interblock_decode,
+  CutQueryComplexity.InterblockDecode.card_filter_sum_le,
+  CutQueryComplexity.InterblockDecode.card_filter_card_le,
+  CutQueryComplexity.InterblockDecode.log_card_small_le,
+  CutQueryComplexity.InterblockDecode.sum_exp_len_le,
+  CutQueryComplexity.InterblockDecode.card_orderFamily_le,
+  CutQueryComplexity.InterblockDecode.log_card_orderFamily_le,
+  CutQueryComplexity.InterblockDecode.card_blockFamily_le,
+  CutQueryComplexity.InterblockDecode.log_card_blockFamily_le,
+  CutQueryComplexity.InterblockDecode.log_card_smallFamily_le,
+  CutQueryComplexity.InterblockDecode.log_card_unionFamily_le,
+  CutQueryComplexity.InterblockDecode.encode_count,
+  CutQueryComplexity.InterblockDecode.edgesOf_residual,
+  CutQueryComplexity.InterblockDecode.graphFamily_spec,
+  CutQueryComplexity.AllPairsSaving.visits_excess_le,
+  CutQueryComplexity.AllPairsSaving.mem_nearMin_of_min,
+  CutQueryComplexity.AllPairsSaving.cut_le_of_mem_nearMin,
+  CutQueryComplexity.AllPairsSaving.exists_refinement,
+  CutQueryComplexity.AllPairsSaving.refineSel_spec,
+  CutQueryComplexity.AllPairsSaving.exists_unitFlow,
+  CutQueryComplexity.AllPairsSaving.UnitFlow.cut_shore,
+  CutQueryComplexity.AllPairsSaving.UnitFlow.exists_path,
+  CutQueryComplexity.AllPairsSaving.UnitFlow.visit_excess,
+  CutQueryComplexity.AllPairsSaving.UnitFlow.block_excess,
+  CutQueryComplexity.AllPairsSaving.UnitFlow.flowEdges_mem_orderFamily,
+  CutQueryComplexity.AllPairsSaving.UnitFlow.card_idle_cross_le,
+  CutQueryComplexity.AllPairsSaving.stats_eval,
+  CutQueryComplexity.AllPairsSaving.thin,
+  CutQueryComplexity.AllPairsSaving.card_exposed_le,
+  CutQueryComplexity.AllPairsSaving.residual_mem_graphFamily,
+  CutQueryComplexity.AllPairsSaving.star_cut_thinLift,
+  CutQueryComplexity.AllPairsSaving.star_min_of_thin,
+  CutQueryComplexity.AllPairsSaving.pairTree_eval,
+  CutQueryComplexity.AllPairsSaving.pairTree_correct,
+  CutQueryComplexity.AllPairsSaving.pairTree_correct_of_sparsifier,
+  CutQueryComplexity.AllPairsSaving.pairTree_eval_read,
+  CutQueryComplexity.AllPairsSaving.guardStats_valid,
+  CutQueryComplexity.AllPairsSaving.guardStats_honest,
+  CutQueryComplexity.AllPairsSaving.checkedStats_eval,
+  CutQueryComplexity.AllPairsSaving.pairBudget_le,
+  CutQueryComplexity.AllPairsSaving.pairTree_spec,
+  CutQueryComplexity.AllPairsSaving.capQ_scale_le,
+  CutQueryComplexity.AllPairsSaving.pairSparsifier_failure,
+  CutQueryComplexity.AllPairsSaving.pairSparsifierBudget_le,
+  CutQueryComplexity.AllPairsSaving.singlePairProgram_failure,
+  CutQueryComplexity.AllPairsSaving.singleBudget_le,
+  CutQueryComplexity.AllPairsSaving.singlePair_saving,
+  CutQueryComplexity.AllPairsSaving.singlePairSavingTarget,
+  CutQueryComplexity.AllPairsSaving.exists_tableTree,
+  CutQueryComplexity.AllPairsSaving.tableTree_spec,
+  CutQueryComplexity.AllPairsSaving.groupSolve_cost,
+  CutQueryComplexity.AllPairsSaving.groupSolve_correct,
+  CutQueryComplexity.AllPairsSaving.wPass_spec,
+  CutQueryComplexity.AllPairsSaving.starStage_spec,
+  CutQueryComplexity.AllPairsSaving.starStage_cost,
+  CutQueryComplexity.AllPairsSaving.upperTable_ok,
+  CutQueryComplexity.AllPairsSaving.upperTable_exact_of_le,
+  CutQueryComplexity.AllPairsSaving.fixed_cut,
+  CutQueryComplexity.AllPairsSaving.upperTable_exact_of_own,
+  CutQueryComplexity.AllPairsSaving.card_groupsOf_le,
+  CutQueryComplexity.AllPairsSaving.groupInv_groupsOf,
+  CutQueryComplexity.AllPairsSaving.allPairsComp_correct,
+  CutQueryComplexity.AllPairsSaving.allPairsComp_cost,
+  CutQueryComplexity.AllPairsSaving.checkedComp_cost,
+  CutQueryComplexity.AllPairsSaving.checkedComp_eval_honest,
+  CutQueryComplexity.AllPairsSaving.checkedComp_eval_of_reject,
+  CutQueryComplexity.AllPairsSaving.allPairsTree_eval,
+  CutQueryComplexity.AllPairsSaving.allPairsTree_correct,
+  CutQueryComplexity.AllPairsSaving.allCap_le,
+  CutQueryComplexity.AllPairsSaving.allPairsProgram_failure,
+  CutQueryComplexity.AllPairsSaving.allBudget_le,
+  CutQueryComplexity.AllPairsSaving.gomoryHu_saving,
+  CutQueryComplexity.AllPairsSaving.allPairsSavingTarget,
   CutQueryComplexity.AllPairsAudit.cut_erase,
   CutQueryComplexity.AllPairsAudit.crossing_erase_inside,
   CutQueryComplexity.AllPairsAudit.crossing_erase_outside,
@@ -14016,6 +14144,735 @@ end UnitAllPairsMinCutEndpoint
 #audit_cut_decl CutQueryComplexity.UnitAllPairsMinCut.program_correct
 #audit_cut_decl CutQueryComplexity.UnitAllPairsMinCut.deterministic_gomoryHu_three_halves
 #audit_cut_decl CutQueryComplexity.UnitAllPairsMinCut.deterministic_allPairs_three_halves
+
+section RandomizedAllPairsEndpoint
+open RandomizedAllPairs
+
+-- [RAP] Theorem 1 with `Unweighted` and `IsGomoryHuTree` unfolded: one public randomized tree per
+-- `n` and `σ`, at most `C (σ + 1) n^{3/2}` queries on every run and every oracle, and on every
+-- simple graph, except with probability at most `(6n + 2)^{-σ}`, a tree on the original vertices
+-- whose every child–parent fundamental shore is a minimum shore between the two endpoints, with
+-- its exact value.
+example : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n → ∀ σ : ℝ, 0 ≤ σ →
+    ∃ q : ℕ, (q : ℝ) ≤ C * (σ + 1) * (n : ℝ) ^ (3 / 2 : ℝ) ∧
+      ∃ R : RTree (Finset (Fin n)) ℝ (Option (GHReduction.CutTree (Fin n))) q,
+        (∀ (oracle : Finset (Fin n) → ℝ) (out : Option (GHReduction.CutTree (Fin n)) × ℕ),
+          out ∈ (RTree.run oracle R).support → out.2 ≤ q) ∧
+        ∀ G : WeightedGraph (Fin n), (∀ u v, G.w u v = 0 ∨ G.w u v = 1) →
+          Probability.mass (R.eval G.cut)
+              (fun o => ¬∃ T, o = some T ∧ ∀ v, v ≠ T.topology.root →
+                IsSTMinCut G v (T.topology.parent v) (T.topology.D v) ∧
+                  T.weight v = G.cut (T.topology.D v)) ≤
+            ENNReal.ofReal ((6 * (n : ℝ) + 2) ^ (-σ)) :=
+  randomized_gomoryHu_three_halves
+
+-- The plan's target proposition.
+example : RandomizedGomoryHuTarget := randomizedGomoryHuTarget
+
+-- The public program: the randomized star program on the padded graph, the offline terminal tree,
+-- padded queries substituted.
+example (n : ℕ) (σ : ℝ) : program n σ =
+    (((starProgram (V := AllPairs.Padded (Fin n)) σ).map
+      (fun o => o.bind (UnitAllPairsMinCut.treeOfStar n))).substitute AllPairs.paddedQuery).cast
+      ((Nat.mul_one _).trans (RandomizedAllPairs.budget_eq n σ).symm) := rfl
+example (n : ℕ) (σ : ℝ) :
+    RandomizedAllPairs.budget n σ = starBudget (AllPairs.Padded (Fin n)) σ :=
+  RandomizedAllPairs.budget_eq n σ
+
+-- The only randomness is the accuracy-`1/2` sparsifier; the rest is the deterministic core,
+-- compiled at the public cap `4N + finalCap N`.
+example {V : Type} [Fintype V] [DecidableEq V] (σ : ℝ) :
+    starProgram (V := V) σ = ((AllPairs.initialSparsifier V σ).bind fun answer => match answer with
+      | none => RTree.pure (PMF.pure none)
+      | some K => RTree.ofDeterministic (coreTree K)).cast (starBudget_eq V σ).symm := rfl
+example {V : Type} [Fintype V] (σ : ℝ) :
+    starBudget V σ = AllPairs.sparsifierBudget V σ + coreCap (Fintype.card V) := starBudget_eq V σ
+example {V : Type} [Fintype V] [DecidableEq V] (K : WeightedGraph V) :
+    coreTree K = (coreComp K).toDTree (coreCap (Fintype.card V)) := rfl
+example (N : ℕ) : coreCap N = 4 * N + UnitAllPairsMinCut.finalCap N := coreCap_eq N
+
+-- The core: the friendly pass of quality `3` on the doubled sparsifier, sparse recovery of the
+-- external rows, and the explicit block star.
+example {V : Type} [Fintype V] [DecidableEq V] (K : WeightedGraph V) :
+    coreComp K = (UnitAllPairsMinCut.friendlyPass id (doubled K) 3).bind fun p =>
+      (UnitAllPairsMinCut.recoverProg p (UnitAllPairsMinCut.sqB (Fintype.card V))).map
+        fun Rd => AllPairs.publicStar p Rd.1 Rd.2 := rfl
+example {V : Type} [Fintype V] [DecidableEq V] (G K : WeightedGraph V)
+    (hK : IsCutSparsifier (1 / 2) G K) (T : Finset V) :
+    G.cut T ≤ (doubled K).cut T ∧ (doubled K).cut T ≤ 3 * G.cut T := by
+  have h := doubled_quality hK T
+  simpa [GHReduction.pull_id_shore] using h
+
+-- The budget: `2^100 (σ + 1) n^{3/2}`, independent of the graph.
+example {n : ℕ} (hn : 1 ≤ n) {σ : ℝ} (hσ : 0 ≤ σ) :
+    (RandomizedAllPairs.budget n σ : ℝ) ≤ 2 ^ 100 * (σ + 1) * (n : ℝ) ^ (3 / 2 : ℝ) :=
+  budget_le hn hσ
+
+-- Nonvacuity: the empty graph is simple, and the failure bound applies to it.
+example (n : ℕ) (hn : 2 ≤ n) :
+    Probability.mass ((program n 1).eval (0 : WeightedGraph (Fin n)).cut)
+        (fun o => ¬∃ T, o = some T ∧ GHReduction.IsGomoryHuTree (0 : WeightedGraph (Fin n)) T) ≤
+      ENNReal.ofReal ((6 * (n : ℝ) + 2) ^ (-(1 : ℝ))) :=
+  program_failure hn (by norm_num) 0 (fun _ _ => Or.inl rfl)
+
+-- Concrete instances elaborate: the budgets are irreducible, so the index is not evaluated.
+noncomputable example (read : Finset (Fin 2) → ℝ) : PMF (Option (GHReduction.CutTree (Fin 2))) :=
+  (program 2 1).eval read
+noncomputable example (K : WeightedGraph (Fin 6)) (read : Finset (Fin 6) → ℝ) :
+    Option (WeightedGraph (Fin 6 ⊕ Fin 6)) :=
+  (coreTree K).eval read
+noncomputable example (read : Finset (Fin 6) → ℝ) : PMF (Option (WeightedGraph (Fin 6 ⊕ Fin 6))) :=
+  (starProgram (V := Fin 6) 1).eval read
+
+-- The answer-table corollary.
+example : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n → ∀ σ : ℝ, 0 ≤ σ →
+    ∃ q : ℕ, (q : ℝ) ≤ C * (σ + 1) * (n : ℝ) ^ (3 / 2 : ℝ) ∧
+      ∃ R : RTree (Finset (Fin n)) ℝ (AllPairs.Answers (Fin n)) q,
+        (∀ (oracle : Finset (Fin n) → ℝ) (out : AllPairs.Answers (Fin n) × ℕ),
+          out ∈ (RTree.run oracle R).support → out.2 ≤ q) ∧
+        ∀ G : WeightedGraph (Fin n), (∀ u v, G.w u v = 0 ∨ G.w u v = 1) →
+          Probability.mass (R.eval G.cut) (fun o => ¬AllPairs.allPairsGood G o) ≤
+            ENNReal.ofReal ((6 * (n : ℝ) + 2) ^ (-σ)) :=
+  randomized_allPairs_three_halves
+
+end RandomizedAllPairsEndpoint
+
+#audit_cut_decl CutQueryComplexity.RandomizedAllPairs.program_failure
+#audit_cut_decl CutQueryComplexity.RandomizedAllPairs.randomized_gomoryHu_three_halves
+#audit_cut_decl CutQueryComplexity.RandomizedAllPairs.randomizedGomoryHuTarget
+#audit_cut_decl CutQueryComplexity.RandomizedAllPairs.randomized_allPairs_three_halves
+
+section InterblockDecodeEndpoint
+open InterblockDecode
+
+-- [LS] Lemma 2 with `Unweighted` unfolded: one constant `K`; for every vertex type with `n ≥ 2`,
+-- every block map `p` and every finite family `ℱ` of 0/1 graphs with no edge inside a block and
+-- `log |ℱ| ≤ β`, one deterministic tree of at most `K (n^{5/4} + β / log 2n)` cut queries that
+-- returns, on every simple graph `G`, either `none` or its interblock graph `G.residual p`, and the
+-- latter whenever `G.residual p ∈ ℱ`. Edges inside blocks are arbitrary.
+example : ∃ K : ℝ, 0 < K ∧ ∀ (V B : Type) [Fintype V] [DecidableEq V] [DecidableEq B]
+    (p : V → B) (ℱ : Finset (WeightedGraph V)) (β : ℝ), 2 ≤ Fintype.card V →
+    (∀ F ∈ ℱ, (∀ u v, F.w u v = 0 ∨ F.w u v = 1) ∧ ∀ u v, p u = p v → F.w u v = 0) →
+    Real.log ℱ.card ≤ β →
+    ∃ q : ℕ, (q : ℝ) ≤ K * ((Fintype.card V : ℝ) ^ (5 / 4 : ℝ) +
+        β / Real.log (2 * Fintype.card V)) ∧
+      ∃ T : DTree (Finset V) ℝ (Option (WeightedGraph V)) q,
+        ∀ G : WeightedGraph V, (∀ u v, G.w u v = 0 ∨ G.w u v = 1) →
+          (T.eval G.cut = none ∨ T.eval G.cut = some (G.residual p)) ∧
+          (G.residual p ∈ ℱ → T.eval G.cut = some (G.residual p)) :=
+  interblock_decode
+
+-- The interblock graph deletes exactly the edges inside blocks.
+example {V B : Type} [Fintype V] [DecidableEq V] [DecidableEq B] (G : WeightedGraph V)
+    (p : V → B) (u v : V) : (G.residual p).w u v = if p u = p v then 0 else G.w u v := rfl
+
+-- The decoder: ask the public separating list, take the first consistent candidate, certify it.
+example {V B : Type} [Fintype V] [DecidableEq V] [DecidableEq B] (p : V → B)
+    (ℱ : Finset (WeightedGraph V)) (b : ℝ) :
+    decoder p ℱ b = (rectTree (testList p ℱ b)).bind fun ans =>
+      (candidate ℱ (testList p ℱ b) ans).elim (DTree.pure none) (certify p) := rfl
+
+-- Every test is a red set against a blue set of one coloring, so it never sees an in-block edge.
+example {V B : Type} [Fintype V] [DecidableEq V] [DecidableEq B] (p : V → B) (x : Coloring V)
+    {t : Finset V × Finset V} (ht : t ∈ tests p x) (G : WeightedGraph V) :
+    (G.residual p).cross t.1 t.2 = G.cross t.1 t.2 :=
+  cross_residual p ht G
+
+-- The bilinear anticoncentration bound (replacing the quadratic Littlewood–Offord theorem).
+example {I R B : Type} [Fintype I] [DecidableEq I] [Fintype R] [DecidableEq R] [Fintype B]
+    [DecidableEq B] (A : R → B → ℤ) (row : I → R) (col : I → B) (hrow : Function.Injective row)
+    (hcol : Function.Injective col) (hdiag : ∀ i, A (row i) (col i) ≠ 0)
+    (hm : 1 ≤ Fintype.card I) (a : ℤ) :
+    (((Finset.univ : Finset (Finset R × Finset B)).filter fun t =>
+        ∑ u ∈ t.1, ∑ z ∈ t.2, A u z = a).card : ℝ) ≤
+      min (3 / 4) (32 * (Fintype.card I : ℝ) ^ (-(1 / 4 : ℝ))) *
+        2 ^ (Fintype.card R + Fintype.card B) :=
+  level_card_le A row col hrow hcol hdiag hm a
+
+-- The explicit colorings: a pair in different blocks is split by exactly half of them.
+example {V B : Type} [Fintype V] [DecidableEq V] [DecidableEq B] (p : V → B) {e : V × V}
+    (he : p e.1 ≠ p e.2) :
+    2 * (Finset.univ.filter fun x : Coloring V => Splits p x e).card =
+      2 ^ bitCount (Fintype.card V) :=
+  two_mul_card_split p he
+
+-- Nonvacuity: blocks are single vertices and the only candidate is the empty graph.
+example : (decoder (id : Fin 2 → Fin 2) {0} 0).eval (0 : WeightedGraph (Fin 2)).cut =
+    some ((0 : WeightedGraph (Fin 2)).residual id) := by
+  have hres : (0 : WeightedGraph (Fin 2)).residual id = 0 := by
+    ext u v
+    change (if u = v then (0 : ℝ) else 0) = 0
+    simp
+  refine (decoder_spec id {0} 0 (by simp) ?_ (by simp) 0 (fun _ _ => Or.inl rfl)).2 ?_
+  · intro F hF
+    rw [Finset.mem_singleton.mp hF]
+    exact ⟨fun _ _ => Or.inl rfl, fun _ _ _ => rfl⟩
+  · rw [hres]; exact Finset.mem_singleton_self _
+
+end InterblockDecodeEndpoint
+
+#audit_cut_decl CutQueryComplexity.InterblockDecode.level_card_le
+#audit_cut_decl CutQueryComplexity.InterblockDecode.decoder_spec
+#audit_cut_decl CutQueryComplexity.InterblockDecode.interblock_decode
+
+section InterblockEncodeEndpoint
+open InterblockDecode
+
+-- [LS] Lemma 3: one constant `C`; for every vertex type with `n ≥ 1`, every finite block map `p`
+-- and every `M`, the graphs with an order of total edge length at most `n²`, the graphs inside the
+-- blocks with at most `8n` edges per block, and the unions of one of each with at most `M` further
+-- edges number at most `e^{C n^{3/2}}`, `e^{C n^{3/2}}` and `e^{C (n^{3/2} + M log 2n)}`.
+example : ∃ C : ℝ, 0 < C ∧ ∀ (V B : Type) [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B]
+    (p : V → B) (M : ℕ), 1 ≤ Fintype.card V →
+    Real.log (orderFamily V (Fintype.card V ^ 2)).card ≤
+        C * (Fintype.card V : ℝ) ^ (3 / 2 : ℝ) ∧
+      Real.log (blockFamily p (8 * Fintype.card V)).card ≤
+        C * (Fintype.card V : ℝ) ^ (3 / 2 : ℝ) ∧
+      Real.log (unionFamily p M).card ≤
+        C * ((Fintype.card V : ℝ) ^ (3 / 2 : ℝ) + M * Real.log (2 * Fintype.card V)) :=
+  encode_count
+
+-- The families, literally. A graph is a set of non-diagonal pairs.
+example {V : Type} [Fintype V] [DecidableEq V] :
+    pairs V = Finset.univ.filter fun e : Sym2 V => ¬e.IsDiag := rfl
+example {V : Type} [Fintype V] [DecidableEq V] (π : V ≃ Fin (Fintype.card V)) (u v : V) :
+    len π s(u, v) = ((π u : ℕ) - π v) + ((π v : ℕ) - π u) := rfl
+example {V : Type} [Fintype V] [DecidableEq V] (Λ : ℕ) :
+    orderFamily V Λ = (pairs V).powerset.filter fun E =>
+      ∃ π : V ≃ Fin (Fintype.card V), ∑ e ∈ E, len π e ≤ Λ :=
+  orderFamily_eq Λ
+example {V B : Type} [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B] (p : V → B)
+    (M : ℕ) :
+    blockFamily p M = ((pairs V).filter fun e => (e.map p).IsDiag).powerset.filter fun E =>
+      ∀ β, (E.filter fun e => e.map p = s(β, β)).card ≤ M :=
+  blockFamily_eq p M
+example {V B : Type} [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B] (p : V → B)
+    (u v : V) (β : B) : s(u, v).map p = s(β, β) ↔ p u = β ∧ p v = β :=
+  mk_map_eq_iff
+example {V : Type} [Fintype V] [DecidableEq V] (M : ℕ) :
+    smallFamily V M = (pairs V).powerset.filter fun E => E.card ≤ M :=
+  smallFamily_eq M
+example {V B : Type} [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B] (p : V → B)
+    (M : ℕ) : unionFamily p M =
+      ((orderFamily V (Fintype.card V ^ 2) ×ˢ blockFamily p (8 * Fintype.card V)) ×ˢ
+        smallFamily V M).image fun x => x.1.1 ∪ x.1.2 ∪ x.2 :=
+  unionFamily_eq p M
+
+-- As 0/1 graphs: the graph of an edge set, the edge set of a graph, the interblock pairs.
+example {V : Type} [Fintype V] [DecidableEq V] (E : Finset (Sym2 V)) (u v : V) :
+    (ofEdges E).w u v = if s(u, v) ∈ E ∧ u ≠ v then 1 else 0 := rfl
+example {V : Type} [Fintype V] [DecidableEq V] (G : WeightedGraph V) (u v : V) :
+    s(u, v) ∈ edgesOf G ↔ u ≠ v ∧ G.w u v = 1 :=
+  mk_mem_edgesOf
+example {V Q : Type} [Fintype V] [DecidableEq V] [DecidableEq Q] (q : V → Q) (u v : V) :
+    s(u, v) ∈ crossPairs q ↔ u ≠ v ∧ q u ≠ q v :=
+  mk_mem_crossPairs
+
+-- [LS] Lemma 3 as used with Lemma 2, with `Unweighted` unfolded: the restricted unions are 0/1
+-- graphs without edges inside `q`-blocks, have log count at most `14 (n^{3/2} + M log 2n)`, and
+-- contain `G.residual q` whenever the edges of `G` between `q`-blocks are covered by such a union
+-- of edges of `G`.
+example {V B Q : Type} [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B] [DecidableEq Q]
+    (p : V → B) (q : V → Q) (M : ℕ) (hn : 1 ≤ Fintype.card V) :
+    (∀ F ∈ graphFamily p q M, (∀ u v, F.w u v = 0 ∨ F.w u v = 1) ∧
+      ∀ u v, q u = q v → F.w u v = 0) ∧
+    Real.log (graphFamily p q M).card ≤
+      14 * ((Fintype.card V : ℝ) ^ (3 / 2 : ℝ) + M * Real.log (2 * Fintype.card V)) ∧
+    ∀ G : WeightedGraph V, (∀ u v, G.w u v = 0 ∨ G.w u v = 1) →
+      ∀ A ∈ orderFamily V (Fintype.card V ^ 2), ∀ D ∈ blockFamily p (8 * Fintype.card V),
+        ∀ R ∈ smallFamily V M, A ∪ D ∪ R ⊆ edgesOf G → edgesOf G ∩ crossPairs q ⊆ A ∪ D ∪ R →
+          G.residual q ∈ graphFamily p q M :=
+  graphFamily_spec p q M hn
+
+-- M3 feeds M2: one decoder for the restricted unions, with `β = 14 (n^{3/2} + M log 2n)`.
+example : ∃ K : ℝ, 0 < K ∧ ∀ (V B Q : Type) [Fintype V] [DecidableEq V] [Fintype B]
+    [DecidableEq B] [DecidableEq Q] (p : V → B) (q : V → Q) (M : ℕ), 2 ≤ Fintype.card V →
+    ∃ k : ℕ, (k : ℝ) ≤ K * ((Fintype.card V : ℝ) ^ (5 / 4 : ℝ) +
+        14 * ((Fintype.card V : ℝ) ^ (3 / 2 : ℝ) + M * Real.log (2 * Fintype.card V)) /
+          Real.log (2 * Fintype.card V)) ∧
+      ∃ T : DTree (Finset V) ℝ (Option (WeightedGraph V)) k,
+        ∀ G : WeightedGraph V, AllPairsAudit.Unweighted G →
+          (T.eval G.cut = none ∨ T.eval G.cut = some (G.residual q)) ∧
+          ∀ A ∈ orderFamily V (Fintype.card V ^ 2), ∀ D ∈ blockFamily p (8 * Fintype.card V),
+            ∀ R ∈ smallFamily V M, A ∪ D ∪ R ⊆ edgesOf G →
+              edgesOf G ∩ crossPairs q ⊆ A ∪ D ∪ R → T.eval G.cut = some (G.residual q) := by
+  obtain ⟨K, hK, h⟩ := interblock_decode
+  refine ⟨K, hK, fun V B Q _ _ _ _ _ p q M hn => ?_⟩
+  obtain ⟨hfam, hlog, hmem⟩ := graphFamily_spec p q M (by omega)
+  obtain ⟨k, hk, T, hT⟩ := h V Q q (graphFamily p q M) _ hn hfam hlog
+  exact ⟨k, hk, T, fun G hG => ⟨(hT G hG).1, fun A hA D hD R hR h1 h2 =>
+    (hT G hG).2 (hmem G hG A hA D hD R hR h1 h2)⟩⟩
+
+-- Nonvacuity: a path on three vertices has total length `2 ≤ 3²` in the identity order, and its
+-- interblock graph for singleton blocks is a candidate.
+example : ({s(0, 1), s(1, 2)} : Finset (Sym2 (Fin 3))) ∈ orderFamily (Fin 3) (3 ^ 2) :=
+  mem_orderFamily.mpr ⟨by decide, finCongr (Fintype.card_fin 3).symm, by decide⟩
+example : (ofEdges ({s(0, 1), s(1, 2)} : Finset (Sym2 (Fin 3)))).residual (id : Fin 3 → Fin 3) ∈
+    graphFamily (fun _ : Fin 3 => ()) (id : Fin 3 → Fin 3) 0 := by
+  have hE : ({s(0, 1), s(1, 2)} : Finset (Sym2 (Fin 3))) ⊆ pairs (Fin 3) := by decide
+  obtain ⟨-, -, hs⟩ := graphFamily_spec (fun _ : Fin 3 => ()) (id : Fin 3 → Fin 3) 0 (by simp)
+  refine hs _ (ofEdges_unweighted _) {s(0, 1), s(1, 2)} ?_ ∅ (empty_mem_blockFamily _ _) ∅
+    (empty_mem_smallFamily _) ?_ ?_
+  · exact mem_orderFamily.mpr ⟨hE, finCongr (Fintype.card_fin 3).symm, by decide⟩
+  · rw [edgesOf_ofEdges hE]; simp
+  · rw [edgesOf_ofEdges hE]; simp
+
+end InterblockEncodeEndpoint
+
+#audit_cut_decl CutQueryComplexity.InterblockDecode.encode_count
+#audit_cut_decl CutQueryComplexity.InterblockDecode.graphFamily_spec
+
+section SinglePairSavingEndpoint
+open AllPairsSaving WeightedGraph
+
+-- [LS] Theorem 1, one prescribed pair, with `Unweighted` and `IsSTMinCut` unfolded: one constant
+-- `C`; for every `n ≥ 2`, `σ ≥ 0` and pair `s ≠ t` of `Fin n`, one public randomized tree of at most
+-- `C (σ + 1) n^{3/2} / log 2n` queries on every run and every oracle, which on every simple graph
+-- returns a minimum `s`–`t` shore, except with probability at most `n^{-σ}`.
+example : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n → ∀ σ : ℝ, 0 ≤ σ → ∀ s t : Fin n, s ≠ t →
+    ∃ q : ℕ, (q : ℝ) ≤ C * (σ + 1) * (n : ℝ) ^ (3 / 2 : ℝ) / Real.log (2 * n) ∧
+      ∃ R : RTree (Finset (Fin n)) ℝ (Option (Finset (Fin n))) q,
+        (∀ (oracle : Finset (Fin n) → ℝ) (out : Option (Finset (Fin n)) × ℕ),
+          out ∈ (RTree.run oracle R).support → out.2 ≤ q) ∧
+        ∀ G : WeightedGraph (Fin n), (∀ u v, G.w u v = 0 ∨ G.w u v = 1) →
+          Probability.mass (R.eval G.cut)
+              (fun o => ¬∃ S, o = some S ∧ s ∈ S ∧ t ∉ S ∧
+                ∀ T : Finset (Fin n), s ∈ T → t ∉ T → G.cut S ≤ G.cut T) ≤
+            ENNReal.ofReal ((n : ℝ) ^ (-σ)) :=
+  singlePair_saving
+
+-- The plan's target proposition.
+example : SinglePairSavingTarget := singlePairSavingTarget
+
+-- The deterministic program, for M5: one public tree per explicit graph `H` and pair, of at most
+-- `C n^{3/2} / log 2n` queries, returning a minimum `s`–`t` shore of every simple graph `G` with
+-- `(1 − ε) c_G ≤ c_H ≤ (1 + ε) c_G`, `ε = 1/(log² 2n + 4)`; no support condition.
+example : ∃ C : ℝ, 0 < C ∧ ∀ (V : Type) [Fintype V] [DecidableEq V], 2 ≤ Fintype.card V →
+    (pairBudget V : ℝ) ≤
+        C * (Fintype.card V : ℝ) ^ (3 / 2 : ℝ) / Real.log (2 * Fintype.card V) ∧
+      ∀ (H : WeightedGraph V) (s t : V), s ≠ t → ∀ G : WeightedGraph V,
+        (∀ u v, G.w u v = 0 ∨ G.w u v = 1) →
+        (∀ S, (1 - 1 / (Real.log (2 * Fintype.card V) ^ 2 + 4)) * G.cut S ≤
+          H.cut S ∧ H.cut S ≤ (1 + 1 / (Real.log (2 * Fintype.card V) ^ 2 + 4)) * G.cut S) →
+          ∃ S, (pairTree H s t).eval G.cut = some S ∧ IsSTMinCut G s t S :=
+  pairTree_spec
+
+-- The parameters, literally.
+example (n : ℕ) : pairEps n = 1 / (Real.log (2 * n) ^ 2 + 4) := rfl
+example (n : ℕ) : pairT n = ⌈Real.sqrt n / Real.log (2 * n)⌉₊ := rfl
+example (n : ℕ) : pairM n = ⌈72 * pairEps n * (n : ℝ) ^ 2 / pairT n + 4 * pairT n * n⌉₊ := rfl
+example (n : ℕ) :
+    pairBeta n = 14 * ((n : ℝ) ^ (3 / 2 : ℝ) + pairM n * Real.log (2 * n)) := rfl
+
+-- The program: the old blocks of the selected near-minimum shores of `H`, the measured and validated
+-- statistics, the decoder of M2 against the family of M3, and the offline star answer. On every
+-- oracle the validated statistics drive the rest; on a simple graph they are the true ones.
+example {V : Type} [Fintype V] [DecidableEq V] (H : WeightedGraph V) (s t : V) :
+    pairSel H s t =
+      refineSel (nearMin H s t (pairEps (Fintype.card V))) (pairT (Fintype.card V)) := rfl
+example {V : Type} [Fintype V] [DecidableEq V] (H : WeightedGraph V) (s t : V)
+    (read : Finset V → ℝ) :
+    (pairTree H s t).eval read =
+      ((InterblockDecode.decoder (refineMap (key (pairSel H s t))
+          (guardStats (key (pairSel H s t)) ((stats (key (pairSel H s t))).eval read)).1
+          (guardStats (key (pairSel H s t)) ((stats (key (pairSel H s t))).eval read)).2
+          (pairT (Fintype.card V)))
+        (InterblockDecode.graphFamily (key (pairSel H s t)) (refineMap (key (pairSel H s t))
+          (guardStats (key (pairSel H s t)) ((stats (key (pairSel H s t))).eval read)).1
+          (guardStats (key (pairSel H s t)) ((stats (key (pairSel H s t))).eval read)).2
+          (pairT (Fintype.card V))) (pairM (Fintype.card V)))
+        (pairBeta (Fintype.card V))).eval read).map
+        (pairAnswer (key (pairSel H s t))
+          (guardStats (key (pairSel H s t)) ((stats (key (pairSel H s t))).eval read)) s t) :=
+  pairTree_eval_read H s t read
+open scoped Classical in
+example {V B : Type} [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B] (p : V → B)
+    (de : (V → ℝ) × (V → ℝ)) :
+    guardStats p de = if ValidStats p de then de else ((fun _ => 0), (fun _ => 0)) := rfl
+example {V B : Type} [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B] (p : V → B)
+    (de : (V → ℝ) × (V → ℝ)) :
+    ValidStats p de ↔ ∀ v, ∃ d e : ℕ, de.1 v = (d : ℝ) ∧ de.2 v = (e : ℝ) ∧
+      d ≤ Fintype.card V - 1 ∧ e ≤ d ∧ e ≤ (fiber p (p v))ᶜ.card ∧
+      d - e ≤ ((fiber p (p v)).erase v).card := Iff.rfl
+example {V B : Type} [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B] (p : V → B)
+    (de : (V → ℝ) × (V → ℝ)) :
+    ValidStats p (guardStats p de) ∧
+      (¬ValidStats p de → guardStats p de = ((fun _ => 0), (fun _ => 0))) :=
+  guardStats_valid p de
+example {V : Type} [Fintype V] [DecidableEq V] {G : WeightedGraph V}
+    (hG : AllPairsAudit.Unweighted G) (H : WeightedGraph V) (s t : V) :
+    (pairTree H s t).eval G.cut =
+      ((InterblockDecode.decoder (shaveMap G (key (pairSel H s t)) (pairT (Fintype.card V)))
+        (InterblockDecode.graphFamily (key (pairSel H s t))
+          (shaveMap G (key (pairSel H s t)) (pairT (Fintype.card V))) (pairM (Fintype.card V)))
+        (pairBeta (Fintype.card V))).eval G.cut).map
+        (pairAnswer (key (pairSel H s t))
+          (G.degree, fun v => incident G v (fiber (key (pairSel H s t))
+            (key (pairSel H s t) v))ᶜ) s t) :=
+  pairTree_eval hG H s t
+example {V : Type} [Fintype V] [DecidableEq V] (p : V → Finset (Finset V))
+    (de : (V → ℝ) × (V → ℝ)) (s t : V) (R : WeightedGraph V) :
+    pairAnswer p de s t R = AllPairsAudit.originalShore (CanonicalST.Augmentation.terminalShore
+      (AllPairs.publicStar (refineMap p de.1 de.2 (pairT (Fintype.card V))) R de.1)
+      (Sum.inl s) (Sum.inl t)) := rfl
+example {V B : Type} [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B] (p : V → B)
+    (G : WeightedGraph V) :
+    (stats p).eval G.cut = (G.degree, fun v => incident G v (fiber p (p v))ᶜ) :=
+  stats_eval G p
+example {V B : Type} [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B] (p : V → B) :
+    checkedStats p = (stats p).map (guardStats p) := rfl
+example {V B : Type} [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B] (p : V → B)
+    {G : WeightedGraph V} (hG : AllPairsAudit.Unweighted G) :
+    (checkedStats p).eval G.cut = (G.degree, fun v => incident G v (fiber p (p v))ᶜ) :=
+  checkedStats_eval p hG
+open scoped Classical in
+example {V B : Type} [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B] (p : V → B)
+    (d e : V → ℝ) (t₀ : ℕ) (v : V) :
+    refineMap p d e t₀ v = if Keep t₀ d e v then keptRep p d e t₀ (p v) v else v := rfl
+example {V : Type} (t₀ : ℕ) (d e : V → ℝ) (v : V) :
+    Keep t₀ d e v ↔ 4 * (t₀ : ℝ) < d v ∧ 4 * e v ≤ d v := Iff.rfl
+example (V : Type) [Fintype V] :
+    pairBudget V = 3 * Fintype.card V + decBudget V (pairBeta (Fintype.card V)) :=
+  pairBudget_eq V
+
+-- The randomized program: one sparsifier at accuracy `1/(log² 2n + 4)`, then `pairTree`.
+example {V : Type} [Fintype V] [DecidableEq V] (σ : ℝ) (s t : V) :
+    singlePairProgram σ s t = ((pairSparsifier V σ).bind fun answer => match answer with
+      | none => RTree.pure (PMF.pure none)
+      | some H => RTree.ofDeterministic (pairTree H s t)).cast (singleBudget_eq V σ).symm := rfl
+example (V : Type) [Fintype V] (σ : ℝ) :
+    pairSparsifier V σ = sparsify (paramρ V σ) (paramc V σ (pairEps (Fintype.card V)))
+      (paramR V σ) ⌈2 * paramc V σ (pairEps (Fintype.card V)) * (Fintype.card V : ℝ) ^ 2⌉₊
+      (pairSparsifierBudget V σ) := rfl
+example (V : Type) [Fintype V] (σ : ℝ) :
+    singleBudget V σ = pairSparsifierBudget V σ + pairBudget V := singleBudget_eq V σ
+
+-- The main steps: the near-minimum family contains the minimum shores and costs at most
+-- `(1 + 8ε) λ` (from the two cut bounds alone); the refinement selects at most `n/t₀` of them and is
+-- fine for all.
+example {V : Type} [Fintype V] [DecidableEq V] {G H : WeightedGraph V} {ε : ℝ} (hε : 0 ≤ ε)
+    (hε1 : ε ≤ 1 / 4)
+    (hH : ∀ S : Finset V, (1 - ε) * G.cut S ≤ H.cut S ∧ H.cut S ≤ (1 + ε) * G.cut S)
+    {s t : V} {S S' : Finset V}
+    (hS : S ∈ nearMin H s t ε) (hS' : IsSTMinCut G s t S') : G.cut S ≤ (1 + 8 * ε) * G.cut S' :=
+  cut_le_of_mem_nearMin hε hε1 hH hS hS'
+example {V : Type} [Fintype V] [DecidableEq V] (𝒞 : Finset (Finset V)) {t₀ : ℕ} (ht : 1 ≤ t₀) :
+    ∃ sel ⊆ 𝒞, sel.card * t₀ ≤ Fintype.card V ∧ ∀ C ∈ 𝒞, ∀ k : Finset (Finset V),
+      (blockOf sel k ∩ C).card ≤ t₀ ∨ (blockOf sel k \ C).card ≤ t₀ :=
+  exists_refinement 𝒞 ht
+
+-- The flow-path lemma: for an acyclic unit flow of value `k` and source shores `sel`,
+-- `∑_W max(c_G(W) − 2k, 0) ≤ 2 ∑_{S ∈ sel} (c_G(S) − k)` over the blocks.
+example {V : Type} [Fintype V] [DecidableEq V] {G : WeightedGraph V} {s t : V} {k : ℕ}
+    {f : V → V → ℝ} (hf : UnitFlow G s t k f) (hst : s ≠ t) (sel : Finset (Finset V))
+    (hsel : ∀ S ∈ sel, s ∈ S ∧ t ∉ S) :
+    ∑ c : Finset (Finset V), max (G.cut (blockOf sel c) - 2 * k) 0 ≤
+      2 * ∑ S ∈ sel, (G.cut S - k) :=
+  hf.block_excess hst sel hsel
+
+-- Shaving and decoding: the refined interblock graph is a candidate of the M3 family.
+example {V : Type} [Fintype V] [DecidableEq V] {G : WeightedGraph V}
+    (hG : AllPairsAudit.Unweighted G) {s t : V} {k : ℕ} {f : V → V → ℝ}
+    (hf : UnitFlow G s t k f) (hst : s ≠ t) (hk : k ≤ Fintype.card V) (sel : Finset (Finset V))
+    (hsel : ∀ S ∈ sel, s ∈ S ∧ t ∉ S) (t₀ M : ℕ)
+    (hM : 9 * ∑ S ∈ sel, (G.cut S - k) + 4 * t₀ * Fintype.card V ≤ M) :
+    G.residual (shaveMap G (key sel) t₀) ∈
+      InterblockDecode.graphFamily (key sel) (shaveMap G (key sel) t₀) M :=
+  residual_mem_graphFamily hG hf hst hk sel hsel t₀ M hM
+
+-- The star: a minimum shore with at most one vertex on one side of every refined block lifts at
+-- equal cost, so the star's minimum restricts to a minimum cut.
+example {V B : Type} [Fintype V] [DecidableEq V] [Fintype B] [DecidableEq B]
+    {G : WeightedGraph V} {s t : V} (hst : s ≠ t) (q : V → B) {S : Finset V}
+    (hS : IsSTMinCut G s t S)
+    (hthin : ∀ b, (fiber q b ∩ S).card ≤ 1 ∨ (fiber q b \ S).card ≤ 1) :
+    IsSTMinCut G s t (AllPairsAudit.originalShore (CanonicalST.Augmentation.terminalShore
+      (AllPairsAudit.star G q) (Sum.inl s) (Sum.inl t))) :=
+  star_min_of_thin hst q hS hthin
+
+-- Nonvacuity: the empty graph is its own sparsifier, and the program returns a minimum cut.
+example : ∃ S, (pairTree (0 : WeightedGraph (Fin 2)) 0 1).eval (0 : WeightedGraph (Fin 2)).cut =
+    some S ∧ IsSTMinCut (0 : WeightedGraph (Fin 2)) 0 1 S := by
+  refine pairTree_correct (by simp) 0 (by decide) (fun _ _ => Or.inl rfl) (fun S => ?_)
+  have h : (0 : WeightedGraph (Fin 2)).cut S = 0 :=
+    Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ => rfl
+  simp [h]
+example (n : ℕ) (hn : 2 ≤ n) :
+    Probability.mass ((singlePairProgram (V := Fin n) 1 ⟨0, by omega⟩ ⟨1, by omega⟩).eval
+        (0 : WeightedGraph (Fin n)).cut)
+        (fun o => ¬∃ S, o = some S ∧ IsSTMinCut (0 : WeightedGraph (Fin n)) ⟨0, by omega⟩
+          ⟨1, by omega⟩ S) ≤
+      ENNReal.ofReal (baseB (Fin n) ^ (-(1 : ℝ))) := by
+  have hst : (⟨0, by omega⟩ : Fin n) ≠ ⟨1, by omega⟩ := by simp
+  exact singlePairProgram_failure (V := Fin n) (by simpa using hn) (by norm_num) hst 0
+    (fun _ _ => Or.inl rfl)
+
+-- Concrete instances elaborate: the budgets are irreducible, so the index is not evaluated.
+noncomputable example (H : WeightedGraph (Fin 3)) (read : Finset (Fin 3) → ℝ) :
+    Option (Finset (Fin 3)) :=
+  (pairTree H 0 1).eval read
+noncomputable example (read : Finset (Fin 3) → ℝ) : PMF (Option (Finset (Fin 3))) :=
+  (singlePairProgram (V := Fin 3) 1 0 1).eval read
+
+end SinglePairSavingEndpoint
+
+#audit_cut_decl CutQueryComplexity.AllPairsSaving.pairTree_spec
+#audit_cut_decl CutQueryComplexity.AllPairsSaving.singlePair_saving
+#audit_cut_decl CutQueryComplexity.AllPairsSaving.singlePairSavingTarget
+
+section AllPairsSavingEndpoint
+open AllPairsSaving WeightedGraph
+
+-- [LS] Theorem 1 with `Unweighted` and `IsGomoryHuTree` unfolded: one constant `C`; for every
+-- `n ≥ 2` and `σ ≥ 0`, one public randomized tree of at most `C (σ + 1) n^{3/2} / log^{1/5} 2n`
+-- queries on every run and every oracle, which on every simple graph returns, except with
+-- probability at most `n^{-σ}`, a tree on the original vertices whose every child–parent
+-- fundamental shore is a minimum shore between the two endpoints, with its exact value.
+example : ∃ C : ℝ, 0 < C ∧ ∀ n : ℕ, 2 ≤ n → ∀ σ : ℝ, 0 ≤ σ →
+    ∃ q : ℕ, (q : ℝ) ≤ C * (σ + 1) * (n : ℝ) ^ (3 / 2 : ℝ) / Real.log (2 * n) ^ (1 / 5 : ℝ) ∧
+      ∃ R : RTree (Finset (Fin n)) ℝ (Option (GHReduction.CutTree (Fin n))) q,
+        (∀ (oracle : Finset (Fin n) → ℝ) (out : Option (GHReduction.CutTree (Fin n)) × ℕ),
+          out ∈ (RTree.run oracle R).support → out.2 ≤ q) ∧
+        ∀ G : WeightedGraph (Fin n), (∀ u v, G.w u v = 0 ∨ G.w u v = 1) →
+          Probability.mass (R.eval G.cut)
+              (fun o => ¬∃ T, o = some T ∧ ∀ v, v ≠ T.topology.root →
+                IsSTMinCut G v (T.topology.parent v) (T.topology.D v) ∧
+                  T.weight v = G.cut (T.topology.D v)) ≤
+            ENNReal.ofReal ((n : ℝ) ^ (-σ)) :=
+  gomoryHu_saving
+
+-- The plan's target proposition.
+example : AllPairsSavingTarget := allPairsSavingTarget
+
+-- The parameters, literally.
+example (n : ℕ) : apK n = max 2 ⌈(n : ℝ) / Real.log (2 * n) ^ (2 / 5 : ℝ)⌉₊ := rfl
+example (n : ℕ) : apZ n = max 1 (apK n / 4) := rfl
+example (n : ℕ) : apW n = 6 * ((apK n : ℝ) + 3) := rfl
+example (n : ℕ) : apTheta n = 18 * (apK n + 3) := rfl
+example (n : ℕ) : apT n = 1 + Nat.sqrt (apTheta n) := rfl
+example (V : Type) [Fintype V] :
+    apM V = 218 * Fintype.card (AllPairs.Padded V) * apT (Fintype.card V) := rfl
+example (V : Type) [Fintype V] :
+    apBeta V = 14 * ((Fintype.card (AllPairs.Padded V) : ℝ) ^ (3 / 2 : ℝ) +
+      apM V * Real.log (2 * Fintype.card (AllPairs.Padded V))) := rfl
+example (n z : ℕ) : groupCap n z = 6 * n ^ 2 / (z + 1) ^ 2 + n / (z + 1) + 1 := rfl
+
+-- The randomized program: the sparsifier of M4 (accuracy `1/(log² 2n + 4)`), then the
+-- deterministic tree compiled at the public cap.
+example {V : Type} [Fintype V] [DecidableEq V] (σ : ℝ) :
+    allPairsProgram (V := V) σ = ((pairSparsifier V σ).bind fun answer => match answer with
+      | none => RTree.pure (PMF.pure none)
+      | some H => RTree.ofDeterministic (allPairsTree H)).cast (allBudget_eq V σ).symm := rfl
+example (V : Type) [Fintype V] (σ : ℝ) :
+    allBudget V σ = pairSparsifierBudget V σ + allCap V := allBudget_eq V σ
+example {V : Type} [Fintype V] [DecidableEq V] (H : WeightedGraph V) :
+    allPairsTree H =
+      (Prog.toDTree (Search.Comp.toProg (checkedComp H)) (allCap V)).map Option.join := rfl
+example {V : Type} [Fintype V] [DecidableEq V] (H : WeightedGraph V) :
+    checkedComp H = UnitSTMinCut.Guard.guard none (allPairsComp H) := rfl
+
+-- Malformed replies: every raw reply is checked; a reply that is not an integer in
+-- `[0, |X|·|Xᶜ|]` (for instance a negative one) in the actual run gives the public default `none`;
+-- on a simple graph the guard changes nothing.
+example {V : Type} [Fintype V] [DecidableEq V] (X : Finset V) (a : ℝ) :
+    UnitSTMinCut.Guard.rawOk X a =
+      (StarContraction2022.validateCount (X.card * Xᶜ.card) a).isSome := rfl
+example {V : Type} [Fintype V] [DecidableEq V] (H : WeightedGraph V) (o : Finset V → ℝ)
+    (h : ∃ X a, (X, a) ∈ UnitSTMinCut.Guard.transcript o (allPairsComp H) ∧ a < 0) :
+    (allPairsTree H).eval o = none := by
+  obtain ⟨X, a, hm, ha⟩ := h
+  rw [allPairsTree_eval]
+  exact checkedComp_eval_of_reject H o ⟨X, a, hm, UnitSTMinCut.Guard.rawOk_of_neg ha⟩
+example {V : Type} [Fintype V] [DecidableEq V] (H : WeightedGraph V) {G : WeightedGraph V}
+    (hG : AllPairsAudit.Unweighted G) :
+    (allPairsTree H).eval G.cut = (allPairsComp H).eval G.cut := by
+  rw [allPairsTree_eval, checkedComp_eval_honest H hG]
+example (V : Type) [Fintype V] :
+    allCap V = 5 * Fintype.card (AllPairs.Padded V) + decBudget (AllPairs.Padded V) (apBeta V) +
+      4 * Fintype.card V +
+      (groupCap (Fintype.card V) (apZ (Fintype.card V)) - 1) * (pairBudget V + 1) :=
+  allCap_eq V
+
+-- The deterministic program: the star stage on the padded graph (padded queries answered by one
+-- query each), the statistics and groups, the group calls with the M4 program, the final table,
+-- and the offline tree.
+example {V : Type} [Fintype V] [DecidableEq V] (H : WeightedGraph V) :
+    allPairsComp H = (padSubst (starStage (AllPairs.paddedGraph (scaledSparsifier H))
+        (apT (Fintype.card V)) (apTheta (Fintype.card V)) (apM V) (apBeta V))).bind
+      fun oK => match oK with
+        | none => Search.Comp.pure none
+        | some K => apRest H K := rfl
+example {V : Type} [Fintype V] [DecidableEq V] (H : WeightedGraph V)
+    (K : WeightedGraph (AllPairs.Padded V ⊕ AllPairs.Padded V)) :
+    apRest H K = (groupStats (gLeaves (scaledSparsifier H) (apZ (Fintype.card V))
+        (3 * Fintype.card V))).bind fun st =>
+      if (groupsOf (gLeaves (scaledSparsifier H) (apZ (Fintype.card V)) (3 * Fintype.card V)) st
+          (apW (Fintype.card V)) (apZ (Fintype.card V))).card ≤
+          groupCap (Fintype.card V) (apZ (Fintype.card V)) then
+        (groupSolve (fun a b => ofTree (pairTree H a b)) (upperTable K)
+            ((groupsOf (gLeaves (scaledSparsifier H) (apZ (Fintype.card V))
+              (3 * Fintype.card V)) st (apW (Fintype.card V)) (apZ (Fintype.card V))).card + 1)
+            (groupsOf (gLeaves (scaledSparsifier H) (apZ (Fintype.card V)) (3 * Fintype.card V))
+              st (apW (Fintype.card V)) (apZ (Fintype.card V)))).map fun oans =>
+          oans.bind fun ans =>
+            tableTree (finalTable st (apW (Fintype.card V)) (upperTable K) ans)
+      else Search.Comp.pure none := rfl
+example {V : Type} [Fintype V] [DecidableEq V] (H : WeightedGraph V) :
+    scaledSparsifier H = H.scale (1 / (1 - pairEps (Fintype.card V)))
+      (by have := pairEps_le (Fintype.card V); exact div_nonneg zero_le_one (by linarith)) := rfl
+example {V : Type} [Fintype V] [DecidableEq V] (A : Finset (AllPairs.Padded V)) :
+    padComp A = Search.Comp.query (AllPairsAudit.originalShore A)
+      fun a => Search.Comp.pure (a + AllPairs.triangleGraph.cut A) := rfl
+example {V : Type} [Fintype V] [DecidableEq V] (st : V → ℕ × ℕ) (w : ℝ) (up ans : AllPairs.Answers V)
+    (x y : V) :
+    finalTable st w up ans x y =
+      if w < (st x).1 + 2 ∧ w < (st y).1 + 2 then ans x y else up x y := rfl
+
+-- The star stage: the pass at the threshold, the M2 decoder against the M3 family with every
+-- interblock edge in the small part, the degrees, the public star.
+example {W : Type} [Fintype W] [DecidableEq W] (H : WeightedGraph W) (t : ℕ) (θ : ℝ) (M : ℕ)
+    (β : ℝ) :
+    starStage H t θ M β = (wPass H t θ).bind fun q =>
+      (ofTree (InterblockDecode.decoder q (InterblockDecode.graphFamily q q M) β)).bind fun oR =>
+        (Search.Comp.tabulate (fun v => UnitAllPairsMinCut.degreeQ v) Finset.univ.toList).map
+          fun tab => oR.map fun R =>
+            AllPairs.publicStar q R (fun v => (((tab v).getD 0 : ℕ) : ℝ)) := rfl
+example {W : Type} [Fintype W] [DecidableEq W] (H : WeightedGraph W) (t : ℕ) (θ : ℝ) :
+    wPass H t θ = (Search.Comp.tabulate (fun v => (UnitAllPairsMinCut.degreeQ v).bind fun d =>
+        (UnitAllPairsMinCut.rectQ {v}
+          (fiber (UnitGlobalMinCut.leafMap id H t θ) (UnitGlobalMinCut.leafMap id H t θ v))ᶜ).map
+          fun bd => (d, bd)) Finset.univ.toList).map fun tab =>
+      AllPairs.shaveMap (UnitGlobalMinCut.leafMap id H t θ)
+        (fun v => (((tab v).getD (0, 0)).1 : ℝ)) (fun v => (((tab v).getD (0, 0)).2 : ℝ)) t := rfl
+example {W : Type} [Fintype W] [DecidableEq W] {G H : WeightedGraph W}
+    (hG : AllPairsAudit.Unweighted G) (hN : 2 ≤ Fintype.card W) {a w θ : ℝ} {t M : ℕ} {β : ℝ}
+    (ha : 0 ≤ a) (ht : 1 ≤ t) (hq : UnitGlobalMinCut.Quality G id H a) (haw : a * w ≤ θ)
+    (hθ0 : 0 ≤ θ) (hθt : θ ≤ (t : ℝ) * t) (hM : 218 * Fintype.card W * t ≤ M)
+    (hβ : 14 * ((Fintype.card W : ℝ) ^ (3 / 2 : ℝ) + M * Real.log (2 * Fintype.card W)) ≤ β) :
+    ∃ q : W → W, AllPairsAudit.PreservesFriendlyUpTo G q w ∧
+      (starStage H t θ M β).eval G.cut = some (AllPairsAudit.star G q) :=
+  starStage_spec hG hN ha ht hq haw hθ0 hθt hM hβ
+
+-- The fixed-cut property: each particular minimum shore `S` on which `x` has at most `k`
+-- neighbours inside, or `y` at most `k` outside, lifts to the star of the padded graph at equal
+-- cost when `6 (k + 2) ≤ w`, with original part the triangle lift of `S` (so trace `S` on `V`).
+example {V : Type} [Fintype V] [DecidableEq V] {G : WeightedGraph V}
+    (hG : AllPairsAudit.Unweighted G) {q : AllPairs.Padded V → AllPairs.Padded V} {w k : ℝ}
+    (hp : AllPairsAudit.PreservesFriendlyUpTo (AllPairs.paddedGraph G) q w)
+    (hk : 6 * (k + 2) ≤ w) {x y : V} {S : Finset V} (hS : IsSTMinCut G x y S)
+    (hown : AllPairsAudit.incident G x S ≤ k ∨ AllPairsAudit.incident G y Sᶜ ≤ k) :
+    ∃ A : Finset (AllPairs.Padded V ⊕ AllPairs.Padded V),
+      AllPairsAudit.originalShore A = AllPairs.triangleLift S ∧
+      AllPairsAudit.originalShore (AllPairsAudit.originalShore A) = S ∧
+      (AllPairsAudit.star (AllPairs.paddedGraph G) q).cut A = G.cut S :=
+  fixed_cut hG hp hk hS hown
+
+-- The upper table: such a shore makes the entry exact.
+example {V : Type} [Fintype V] [DecidableEq V] (K : WeightedGraph (AllPairs.Padded V ⊕ AllPairs.Padded V))
+    (x y : V) :
+    upperTable K x y = ⟨AllPairsAudit.originalShore (AllPairsAudit.originalShore
+        (AllPairs.offlineST K (Sum.inl (Sum.inl x)) (Sum.inl (Sum.inl y)))),
+      K.cut (AllPairs.offlineST K (Sum.inl (Sum.inl x)) (Sum.inl (Sum.inl y)))⟩ := rfl
+example {V : Type} [Fintype V] [DecidableEq V] {G : WeightedGraph V}
+    (hG : AllPairsAudit.Unweighted G) {q : AllPairs.Padded V → AllPairs.Padded V} {w k : ℝ}
+    (hp : AllPairsAudit.PreservesFriendlyUpTo (AllPairs.paddedGraph G) q w)
+    (hk : 6 * (k + 2) ≤ w) {x y : V} (hxy : x ≠ y) {S₀ : Finset V} (hS₀ : IsSTMinCut G x y S₀)
+    (hown : AllPairsAudit.incident G x S₀ ≤ k ∨ AllPairsAudit.incident G y S₀ᶜ ≤ k) :
+    IsSTMinCut G x y (upperTable (AllPairsAudit.star (AllPairs.paddedGraph G) q) x y).shore ∧
+      (upperTable (AllPairsAudit.star (AllPairs.paddedGraph G) q) x y).value =
+        G.cut (upperTable (AllPairsAudit.star (AllPairs.paddedGraph G) q) x y).shore :=
+  upperTable_exact_of_own hG hp hk hxy hS₀ hown
+
+-- The groups and the group property.
+open scoped Classical in
+example {V : Type} [Fintype V] [DecidableEq V] (ℓ : V → V) (st : V → ℕ × ℕ) (w : ℝ) (z : ℕ)
+    (v : V) :
+    groupOf ℓ st w z v = if z < (st v).2 then {v}
+      else Finset.univ.filter fun u => w < (st u).1 + 2 ∧ (st u).2 ≤ z ∧ ℓ u = ℓ v := rfl
+example {V : Type} [Fintype V] [DecidableEq V] (ℓ : V → V) (st : V → ℕ × ℕ) (w : ℝ) (z : ℕ) :
+    groupsOf ℓ st w z =
+      (Finset.univ.filter fun u => w < (st u).1 + 2).image (groupOf ℓ st w z) := rfl
+example {V : Type} [Fintype V] [DecidableEq V] {G H' : WeightedGraph V}
+    (hG : AllPairsAudit.Unweighted G) (hH' : UnitGlobalMinCut.Quality G id H' 3) {z : ℕ}
+    {θ₂ : ℝ} (hθ₂ : 3 * Fintype.card V ≤ θ₂) {q : AllPairs.Padded V → AllPairs.Padded V} {w : ℝ}
+    (hp : AllPairsAudit.PreservesFriendlyUpTo (AllPairs.paddedGraph G) q w) {k : ℕ}
+    (hk : 6 * ((k : ℝ) + 2) ≤ w) (hkz : 2 * z ≤ k) :
+    GroupInv G (upperTable (AllPairsAudit.star (AllPairs.paddedGraph G) q))
+      (groupsOf (gLeaves H' z θ₂) ((groupStats (gLeaves H' z θ₂)).eval G.cut) w z) :=
+  groupInv_groupsOf hG hH' hθ₂ hp hk hkz
+
+-- [LS] Lemma 5: at most `(h − 1)(Q + 1)` queries on every oracle, and exact answers on all
+-- terminal pairs.
+example {V : Type} [Fintype V] [DecidableEq V]
+    (solve : V → V → Search.Comp (Finset V) ℝ (Option (Finset V))) {Q : ℕ}
+    (hQ : ∀ a b o, (solve a b).cost o ≤ Q) (up : AllPairs.Answers V) (o : Finset V → ℝ)
+    (fuel : ℕ) (groups : Finset (Finset V)) :
+    (groupSolve solve up fuel groups).cost o ≤ (groups.card - 1) * (Q + 1) :=
+  groupSolve_cost solve hQ up o fuel groups
+example {V : Type} [Fintype V] [DecidableEq V] {G : WeightedGraph V} {up : AllPairs.Answers V}
+    (solve : V → V → Search.Comp (Finset V) ℝ (Option (Finset V)))
+    (hsolve : ∀ a b, a ≠ b → ∃ S, (solve a b).eval G.cut = some S ∧ IsSTMinCut G a b S)
+    (hup : UpperOK G up) (fuel : ℕ) (groups : Finset (Finset V)) (hfuel : groups.card < fuel)
+    (hinv : GroupInv G up groups) :
+    ∃ ans, (groupSolve solve up fuel groups).eval G.cut = some ans ∧
+      ∀ x ∈ terminals groups, ∀ y ∈ terminals groups, x ≠ y →
+        IsSTMinCut G x y (ans x y).shore ∧ (ans x y).value = G.cut (ans x y).shore :=
+  groupSolve_correct solve hsolve hup fuel groups hfuel hinv
+
+-- The tree from an exact table: one tree serves every graph for which the table is exact.
+example {V : Type} [Fintype V] [DecidableEq V] [Nonempty V] (G : WeightedGraph V)
+    (tab : AllPairs.Answers V) (hgood : AllPairs.allPairsGood G tab) :
+    ∃ T, tableTree tab = some T ∧ GHReduction.IsGomoryHuTree G T :=
+  tableTree_spec G tab hgood
+
+-- The deterministic statements and the budget.
+example {V : Type} [Fintype V] [DecidableEq V] (hn : 2 ≤ Fintype.card V) (H : WeightedGraph V)
+    {G : WeightedGraph V} (hG : AllPairsAudit.Unweighted G)
+    (hH : ∀ S : Finset V, (1 - pairEps (Fintype.card V)) * G.cut S ≤ H.cut S ∧
+      H.cut S ≤ (1 + pairEps (Fintype.card V)) * G.cut S) :
+    ∃ T, (allPairsTree H).eval G.cut = some T ∧ GHReduction.IsGomoryHuTree G T :=
+  allPairsTree_correct hn H hG hH
+example {V : Type} [Fintype V] [DecidableEq V] (H : WeightedGraph V) (o : Finset V → ℝ) :
+    (checkedComp H).cost o ≤ allCap V := checkedComp_cost H o
+example {V : Type} [Fintype V] [DecidableEq V] (H : WeightedGraph V) (o : Finset V → ℝ) :
+    (allPairsComp H).cost o ≤ allCap V := allPairsComp_cost H o
+example (V : Type) [Fintype V] (hn : 2 ≤ Fintype.card V) :
+    (allCap V : ℝ) ≤ 2 ^ 35 * (Fintype.card V : ℝ) ^ (3 / 2 : ℝ) /
+      Real.log (2 * Fintype.card V) ^ (1 / 5 : ℝ) := allCap_le V hn
+example (V : Type) [Fintype V] (hn : 2 ≤ Fintype.card V) {σ : ℝ} (hσ : 0 ≤ σ) :
+    (allBudget V σ : ℝ) ≤ 2 ^ 60 * (σ + 1) * (Fintype.card V : ℝ) ^ (3 / 2 : ℝ) /
+      Real.log (2 * Fintype.card V) ^ (1 / 5 : ℝ) := allBudget_le V hn hσ
+
+-- Nonvacuity: the empty graph is its own sparsifier, and the program returns a Gomory–Hu tree;
+-- the failure bound applies to it.
+example : ∃ T, (allPairsComp (0 : WeightedGraph (Fin 2))).eval (0 : WeightedGraph (Fin 2)).cut =
+    some T ∧ GHReduction.IsGomoryHuTree (0 : WeightedGraph (Fin 2)) T := by
+  refine allPairsComp_correct (by simp) 0 (fun _ _ => Or.inl rfl) (fun S => ?_)
+  have h : (0 : WeightedGraph (Fin 2)).cut S = 0 :=
+    Finset.sum_eq_zero fun _ _ => Finset.sum_eq_zero fun _ _ => rfl
+  simp [h]
+example (n : ℕ) (hn : 2 ≤ n) :
+    Probability.mass ((allPairsProgram (V := Fin n) 1).eval (0 : WeightedGraph (Fin n)).cut)
+        (fun o => ¬∃ T, o = some T ∧ GHReduction.IsGomoryHuTree (0 : WeightedGraph (Fin n)) T) ≤
+      ENNReal.ofReal (baseB (Fin n) ^ (-(1 : ℝ))) :=
+  allPairsProgram_failure (V := Fin n) (by simpa using hn) (by norm_num) 0
+    (fun _ _ => Or.inl rfl)
+
+-- Concrete instances elaborate: the budgets are irreducible, so the index is not evaluated.
+noncomputable example (H : WeightedGraph (Fin 3)) (read : Finset (Fin 3) → ℝ) :
+    Option (GHReduction.CutTree (Fin 3)) :=
+  (allPairsTree H).eval read
+noncomputable example (read : Finset (Fin 3) → ℝ) : PMF (Option (GHReduction.CutTree (Fin 3))) :=
+  (allPairsProgram (V := Fin 3) 1).eval read
+
+end AllPairsSavingEndpoint
+
+#audit_cut_decl CutQueryComplexity.AllPairsSaving.allPairsComp_correct
+#audit_cut_decl CutQueryComplexity.AllPairsSaving.allPairsComp_cost
+#audit_cut_decl CutQueryComplexity.AllPairsSaving.allPairsTree_correct
+#audit_cut_decl CutQueryComplexity.AllPairsSaving.fixed_cut
+#audit_cut_decl CutQueryComplexity.AllPairsSaving.gomoryHu_saving
+#audit_cut_decl CutQueryComplexity.AllPairsSaving.allPairsSavingTarget
 
 section CertificateComplexity
 open CutQueryComplexity.Certificate

@@ -19,6 +19,22 @@
   spelling, or write `CutQueryComplexity.Prog` and `QuantumQueryComplexity.Prog`. No other short name
   of an existing declaration becomes ambiguous. In the new namespace `...Lower.ZeroError`, the names
   `cnt` and `blockFam` also occur in `QuantumQueryComplexity`.
+- Adds randomized Gomory–Hu trees of simple graphs ([RAP], plan
+  `docs/RANDOMIZED_GOMORY_HU_PLAN.md`, M1): `RandomizedAllPairs.randomized_gomoryHu_three_halves`,
+  `2¹⁰⁰ (σ+1) n^{3/2}` cut queries, failure at most `(6n+2)^{-σ}`, with the answer-table form
+  `randomized_allPairs_three_halves`.
+- Adds deterministic recovery of an interblock graph from `e^β` candidates
+  (`InterblockDecode/`, [LS] Lemma 2, M2): `InterblockDecode.interblock_decode`,
+  `2¹⁴ (n^{5/4} + β / log 2n)` cut queries, with an elementary bilinear anticoncentration bound in
+  place of the quadratic Littlewood–Offord theorem; and the count of the candidate graphs
+  ([LS] Lemma 3, M3): `InterblockDecode.encode_count`, packaged as a candidate family by
+  `InterblockDecode.graphFamily_spec`.
+- Adds the logarithmic saving of [LS] Theorem 1 (`AllPairsSaving/`): a minimum s–t shore for one
+  prescribed pair, `AllPairsSaving.singlePair_saving`, `2⁶⁰ (σ+1) n^{3/2} / log 2n` cut queries
+  (M4); and a Gomory–Hu tree, `AllPairsSaving.gomoryHu_saving`,
+  `2⁶⁰ (σ+1) n^{3/2} / log^{1/5} 2n` cut queries (M5); both fail with probability at most
+  `n^{-σ}`. The deterministic parts, from any `H` with `(1 ± 1/(log² 2n + 4))` cut bounds, are
+  `AllPairsSaving.pairTree_spec` and `AllPairsSaving.allPairsTree_correct`.
 
 ## 0.4.0
 
