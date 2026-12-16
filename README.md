@@ -163,7 +163,7 @@ the theorem or section; — marks an argument given in the library itself.
 | All-pairs minimum-cut certificates of a simple graph against simple competitors | `Certificate.UnitAllPairs.exists_unit_allPairs_certificate` | `3n` cut values | — |
 | Deterministic minimum 2-respecting cut of a given spanning tree | `TwoRespecting.twoRespecting_queryBound` | `72 n (⌈log₂ n⌉ + 1)` queries | [\[P1\]][P1] Thm. 19 |
 | Randomized all-pairs minimum cuts of a simple graph, failure `≤ (6n+2)^{-σ}` | `AllPairs.allPairsProgram_spec` | `600000 (σ+8) n^{3/2} (⌈log₂ n⌉+4)²` queries | [\[KK26\]][KK26] Thm. 1.2 |
-| Randomized Gomory–Hu tree of a simple graph on its original vertices, failure `≤ (6n+2)^{-σ}`; every pair's minimum shore and value from any least-weight edge of its tree path | `RandomizedAllPairs.randomized_gomoryHu_three_halves` (answer table: `randomized_allPairs_three_halves`) | `2¹⁰⁰ (σ+1) n^{3/2}` queries | [RAP] Thm. 1 |
+| Randomized Gomory–Hu tree of a simple graph on its original vertices, failure `≤ (6n+2)^{-σ}`; every pair's minimum shore and value from any least-weight edge of its tree path | `RandomizedAllPairs.randomized_gomoryHu_three_halves` (answer table: `randomized_allPairs_three_halves`) | `2¹⁰⁰ (σ+1) n^{3/2}` queries | [RAP] Thm. 1; plan [`docs/RANDOMIZED_GOMORY_HU_PLAN.md`](docs/RANDOMIZED_GOMORY_HU_PLAN.md) |
 | Deterministic recovery of the interblock graph of a simple graph, given a block map and a family of `e^β` candidate 0/1 graphs without in-block edges: the output is `none` or the true interblock graph, and the latter whenever it is a candidate; edges inside blocks are arbitrary | `InterblockDecode.interblock_decode` | `2¹⁴ (n^{5/4} + β / log 2n)` queries | [LS] Lemma 2 (see [COVERAGE](docs/COVERAGE.md)) |
 | Randomized minimum s-t cut of a simple graph for one prescribed pair, failure `≤ n^{-σ}`: a minimum shore (its value is one more query); the deterministic part returns a minimum s-t shore from any `H` with `(1 ± 1/(log² 2n + 4))` cut bounds | `AllPairsSaving.singlePair_saving` (deterministic part: `AllPairsSaving.pairTree_spec`, `2²⁵ n^{3/2} / log 2n` queries) | `2⁶⁰ (σ+1) n^{3/2} / log 2n` queries | [LS] Thm. 1 (see [COVERAGE](docs/COVERAGE.md)) |
 | Randomized Gomory–Hu tree of a simple graph on its original vertices, failure `≤ n^{-σ}`; every pair's minimum shore and value from any least-weight edge of its tree path; the deterministic part builds it from any `H` with `(1 ± 1/(log² 2n + 4))` cut bounds | `AllPairsSaving.gomoryHu_saving` (deterministic part: `AllPairsSaving.allPairsTree_correct`, `2³⁵ n^{3/2} / log^{1/5} 2n` queries) | `2⁶⁰ (σ+1) n^{3/2} / log^{1/5} 2n` queries | [LS] Thm. 1 (see [COVERAGE](docs/COVERAGE.md)) |
@@ -216,7 +216,9 @@ sparsifier. The checks files restate many more intermediate endpoints.
   Manuscript, not yet public; results are cited by the numbering of its current draft.
 - \[RAP\] Randomized all-pairs minimum cut: an exact Gomory–Hu tree in O(n^{3/2}) cut queries.
   Research note, not yet public; Theorem 1.
-- \[LS\] A logarithmic saving for exact all-pairs minimum cut. Research note, not yet public.
+- \[LS\] A logarithmic saving for exact all-pairs minimum cut. Research note, not yet public;
+  Lemmas 2 and 3 and Theorem 1. The plan for [RAP] and [LS] is
+  [`docs/RANDOMIZED_GOMORY_HU_PLAN.md`](docs/RANDOMIZED_GOMORY_HU_PLAN.md).
 - \[GK00\] V. Grebinski and G. Kucherov. Optimal reconstruction of graphs under
   the additive model. *Algorithmica* 28 (2000), 104–124;
   [doi:10.1007/s004530010033](https://doi.org/10.1007/s004530010033).
@@ -322,7 +324,7 @@ python3 scripts/check-axiom-audit.py
 ```
 
 The checks files audit disjoint module lists. The first two check every
-declaration of 924 modules transitively and fix the statements of 6,804 named
+declaration of 945 modules transitively and fix the statements of 6,911 named
 declarations; `CutQueryComplexityChecks/MatVecLowerBound.lean` checks the nine
 modules of the matrix-vector lower bound. All allow only `propext`,
 `Classical.choice`, and `Quot.sound`.
