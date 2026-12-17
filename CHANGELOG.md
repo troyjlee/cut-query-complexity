@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.5.0
 
 - Adds the zero-error quantum lower bound for simple global minimum cut
   (`Quantum/SimpleGlobalMinCut/Lower/ZeroError/`): the regular hard family at every order `N ≥ 272`,
@@ -35,6 +35,13 @@
   `2⁶⁰ (σ+1) n^{3/2} / log^{1/5} 2n` cut queries (M5); both fail with probability at most
   `n^{-σ}`. The deterministic parts, from any `H` with `(1 ± 1/(log² 2n + 4))` cut bounds, are
   `AllPairsSaving.pairTree_spec` and `AllPairsSaving.allPairsTree_correct`.
+- `docs/COVERAGE.md` records the randomized bounds for simple graphs as `O(n^{3/2}/log n)` for s–t
+  and `O(n^{3/2}/log^{1/5} n)` for all pairs ([LS]); the plan is
+  `docs/RANDOMIZED_GOMORY_HU_PLAN.md`.
+- The axiom audit `CutQueryComplexityChecks/Endpoints.lean` covers the new modules: the first two
+  audit files check 945 modules and fix the statements of 6,911 named declarations.
+- Same Lean, Mathlib and `CommunicationComplexity` as `0.4.0`; `QuantumQueryComplexity` is pinned at
+  the commit above.
 
 ## 0.4.0
 

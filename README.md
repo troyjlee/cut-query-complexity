@@ -279,25 +279,22 @@ are verified in Lean 4 and whose prose proofs their author has not yet reviewed;
 
 ## Use in another Lean project
 
-Version `0.4.0` uses Lean **4.35.0-rc2**, Mathlib commit
-`065356127b1dc0016f66b7283ce0ce2c4055aa55`, QuantumQueryComplexity `v0.1.0`, and
-CommunicationComplexity `v0.1.0` (new in `0.3.0`).
+Version `0.5.0` uses Lean **4.35.0-rc2**, Mathlib commit
+`065356127b1dc0016f66b7283ce0ce2c4055aa55`, QuantumQueryComplexity at commit
+`1289c2e2c0241a244ea8cde6fcdc488efed90fbd` (after `v0.2.0`; the zero-error lower bound needs it;
+`0.4.0` used `v0.1.0`), and CommunicationComplexity `v0.1.0` (new in `0.3.0`).
 Add this dependency to your `lakefile.toml`:
 
 ```toml
 [[require]]
 name = "CutQueryComplexity"
 git = "https://github.com/troyjlee/cut-query-complexity"
-rev = "v0.4.0"
+rev = "v0.5.0"
 ```
 
 Then run `lake update` and `lake exe cache get`. `import CutQueryComplexity`
 imports the whole library; `import CutQueryComplexity.Classical` avoids every
 quantum import, which the downstream check enforces.
-
-The development version on `main` pins QuantumQueryComplexity at commit
-`1289c2e2c0241a244ea8cde6fcdc488efed90fbd` instead (see `lakefile.toml`); the
-zero-error lower bound needs it.
 
 ## Models and conventions
 
