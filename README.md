@@ -38,7 +38,7 @@ and the theorem number in the source. All bounds are `O(·)`.
 | --- | --- | --- | --- | --- |
 | **Undirected, unweighted** | | | | |
 | Global | n⁴ᐟ³ log² n ✓ [DCS] | n log² n ✓ [\[P1\]][P1] | n ✓ [\[AEG+22\]][AEG+22] | √n log⁵ n ✓ [\[AEG+22\]][AEG+22] |
-| s–t | n³ᐟ² log n ✓ [DCS] | n ✓ [\[P1\]][P1] | n³ᐟ²/log n ✓ [LS] | n ✓ [\[LSZ21\]][LSZ21] |
+| s–t | n³ᐟ² √log n ✓ [DCS] | n ✓ [\[P1\]][P1] | n³ᐟ²/log n ✓ [LS] | n ✓ [\[LSZ21\]][LSZ21] |
 | All-pairs | n³ᐟ² √log n ✓ [DCS] | n ✓ | n³ᐟ²/log¹ᐟ⁵ n ✓ [LS] | n ✓ [\[LSZ21\]][LSZ21] |
 | **Undirected, weighted** | | | | |
 | Global | n³ᐟ² log³ n (log log n)² ✓ [\[P1\]][P1] | n log² n ✓ [\[P1\]][P1] | n log² n ✓ [\[MN20\]][MN20], [\[PRW24\]][PRW24] | n log² n [\[MN20\]][MN20], [\[PRW24\]][PRW24]; integral weights ≤ W: √n log⁵(nW) ✓ [\[QGMC\]][QGMC] |
@@ -62,7 +62,12 @@ randomized global cut combines the method of [\[MN20\]][MN20] with the sparsifie
 [\[PRW24\]][PRW24].
 
 Every output is an exact value with a minimizing shore, and all-pairs covers
-every pair, ordered for digraphs. A certificate is a set of queries, chosen with
+every pair, ordered for digraphs. The s–t task does not require an explicit
+maximum flow. In particular, the deterministic unweighted s–t bound follows
+by selecting one answer of the all-pairs algorithm without further queries.
+The additional explicit integral maximum-flow result uses `O(n^{3/2} log n)`
+queries; see [DCS] Theorem 2(c) and Remark 35 below.
+A certificate is a set of queries, chosen with
 knowledge of the graph, whose answers force the same output on every competing
 graph that agrees with them. Which competitors count is part of the definition,
 and other choices are possible. In the Certificate column the competitors come
