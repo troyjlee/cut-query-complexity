@@ -12,7 +12,8 @@ probability, and output guarantee are proved for every input.
 The [main results](#main-results) track the best known cut-query bounds for
 global, s–t, and all-pairs minimum cut, for undirected or directed and
 unweighted or weighted graphs, in the deterministic, certificate, randomized,
-and quantum models. 42 of these 48 bounds are proved in Lean.
+and quantum models. 42 of these 48 unrestricted-class upper bounds are proved
+in Lean; the six weighted quantum cells also have finite-integer-capacity versions.
 
 The library builds on [QuantumQueryComplexity](https://github.com/troyjlee/quantum-query-complexity)
 for the quantum query model, on
@@ -29,29 +30,31 @@ real weights unless a row says otherwise. Names are relative to the
 ### Minimum cuts in four models
 
 The table gives the best known cut-query bounds for global, s–t, and all-pairs
-minimum cut. ✓ marks the 42 of the 48 cells that are proved in Lean, and the
-key after a bound names the source of the argument.
+minimum cut. ✓ marks proved upper bounds (42 of 48 for the unrestricted classes),
+and the key after a bound names the source of the argument. Qualified integer-capacity
+bounds (W ≥ 1) are separately checked; LB denotes a proved lower bound.
 [docs/COVERAGE.md](docs/COVERAGE.md) gives each cell's theorem, its exact bound,
-and the theorem number in the source. All bounds are `O(·)`.
+and the theorem number in the source. Upper bounds are `O(·)`; LB is `Ω(·)`.
+The [1-batch] links denote separate tight bounds for a fixed batch of classical queries.
 
 | | Deterministic | Certificate | Randomized | Quantum |
 | --- | --- | --- | --- | --- |
 | **Undirected, unweighted** | | | | |
-| Global | n⁴ᐟ³ log² n ✓ [DCS] | n log² n ✓ [\[P1\]][P1] | n ✓ [\[AEG+22\]][AEG+22] | √n log⁵ n ✓ [\[AEG+22\]][AEG+22] |
-| s–t | n³ᐟ² √log n ✓ [DCS] | n ✓ [\[P1\]][P1] | n³ᐟ²/log n ✓ [LS] | n ✓ [\[LSZ21\]][LSZ21] |
-| All-pairs | n³ᐟ² √log n ✓ [DCS] | n ✓ | n³ᐟ²/log¹ᐟ⁵ n ✓ [LS] | n ✓ [\[LSZ21\]][LSZ21] |
+| Global | n⁴ᐟ³ log² n ✓ [DCS]; [Θ(n²/log n) 1-batch][1-batch] | n log² n ✓ [\[P1\]][P1] | n ✓ [\[AEG+22\]][AEG+22]; [Θ(n²/log n) 1-batch][1-batch] | √n log⁵ n ✓ [\[AEG+22\]][AEG+22] |
+| s–t | n³ᐟ² √log n ✓ [DCS]; [Θ(n²/log n) 1-batch][1-batch] | n ✓ [\[P1\]][P1] | n³ᐟ²/log n ✓ [LS]; [Θ(n²/log n) 1-batch][1-batch] | n ✓ [\[LSZ21\]][LSZ21] |
+| All-pairs | n³ᐟ² √log n ✓ [DCS]; [Θ(n²/log n) 1-batch][1-batch] | n ✓ | n³ᐟ²/log¹ᐟ⁵ n ✓ [LS]; [Θ(n²/log n) 1-batch][1-batch] | n ✓ [\[LSZ21\]][LSZ21] |
 | **Undirected, weighted** | | | | |
-| Global | n³ᐟ² log³ n (log log n)² ✓ [\[P1\]][P1] | n log² n ✓ [\[P1\]][P1] | n log² n ✓ [\[MN20\]][MN20], [\[PRW24\]][PRW24] | n log² n [\[MN20\]][MN20], [\[PRW24\]][PRW24]; integral weights ≤ W: √n log⁵(nW) ✓ [\[QGMC\]][QGMC] |
-| s–t | n² ✓ | n ✓ [\[P1\]][P1] | n² ✓ | n² |
-| All-pairs | n² ✓ | n² ✓ | n² ✓ | n² |
+| Global | n³ᐟ² log³ n (log log n)² ✓ [\[P1\]][P1]; [Θ(n²) 1-batch][1-batch] | n log² n ✓ [\[P1\]][P1] | n log² n ✓ [\[MN20\]][MN20], [\[PRW24\]][PRW24]; [Θ(n²) 1-batch][1-batch] | n log² n [\[MN20\]][MN20], [\[PRW24\]][PRW24]; integral weights ≤ W: √n log⁵(nW) ✓ [\[QGMC\]][QGMC] |
+| s–t | n² ✓; [Θ(n²) 1-batch][1-batch] | n ✓ [\[P1\]][P1] | n² ✓; [Θ(n²) 1-batch][1-batch] | n² |
+| All-pairs | n² ✓; [Θ(n²) 1-batch][1-batch] | n² ✓ | n² ✓; [Θ(n²) 1-batch][1-batch] | n² |
 | **Directed, unweighted** | | | | |
 | Global | n²/log n ✓ [\[GK00\]][GK00] | n³ᐟ² ✓ [\[P3\]][P3] | n⁷ᐟ⁴ log²² n ✓ [\[P4\]][P4] | n ✓ [\[LSZ21\]][LSZ21] |
 | s–t | n⁵ᐟ³ log² n ✓ [\[P4\]][P4] | n ✓ [\[P3\]][P3] | n³ᐟ² log²¹ n ✓ [\[P4\]][P4] | n ✓ [\[LSZ21\]][LSZ21] |
-| All-pairs | n²/log n ✓ [\[GK00\]][GK00] | n²/log n ✓ [\[GK00\]][GK00] | n²/log n ✓ [\[GK00\]][GK00] | n ✓ [\[LSZ21\]][LSZ21] |
+| All-pairs | n²/log n ✓ [\[GK00\]][GK00]; LB n³ᐟ²/log n ✓ [C48] | n²/log n ✓ [\[GK00\]][GK00]; LB n³ᐟ²/log n ✓ [C48] | n²/log n ✓ [\[GK00\]][GK00] | n ✓ [\[LSZ21\]][LSZ21] |
 | **Directed, weighted** | | | | |
-| Global | n² ✓ | n⁵ᐟ³ ✓ [\[P3\]][P3] | n² ✓ | n² |
-| s–t | n² ✓ | n ✓ [\[P3\]][P3] | n² ✓ | n² |
-| All-pairs | n² ✓ | n² ✓ | n² ✓ | n² |
+| Global | n² ✓ | n³ᐟ² log n ✓ [C48] | n² ✓ | n²; integral ≤ W: min(n log(W+1), n²) ✓ [C48] |
+| s–t | n² ✓ | n ✓ [\[P3\]][P3] | n² ✓ | n²; integral ≤ W: min(n log(W+1), n²) ✓ [C48] |
+| All-pairs | n² ✓ (tight [C48]) | n² ✓ (tight [C48]) | n² ✓ (tight [C48]) | n²; integral ≤ W: min(n log(W+1), n²) ✓ [C48] |
 
 Cells without a key use arguments given in the library itself. The `n²` cells
 learn the graph from the cut values of all singletons and pairs, and the
@@ -78,14 +81,63 @@ cells meet the stronger requirement anyway, because their Lean certificates rule
 out competitors with arbitrary nonnegative weights. The two unweighted all-pairs
 certificates rule out only unweighted competitors.
 [docs/COVERAGE.md](docs/COVERAGE.md) gives the competitor class of each cell.
-The weighted quantum cells come from running a classical
+The unrestricted arbitrary-real weighted quantum cells come from running a classical
 algorithm. The library's quantum model has finitely many answers per query, so
-they are not stated in Lean. For integral weights at most `W` they are proved,
-with `O(n log W)` queries. For global minimum cut with integral weights at most `W`,
+these unrestricted cells are not stated in Lean. For integral weights at most `W`,
+all six are proved with `O(n log(W+1))` queries. [C48] caps the three directed
+budgets at `O(n²)` and proves the matching bounded-error all-pairs lower bound
+on `2k` vertices: `Θ(min(k log(W+1), k²))` for `W ≥ 1`. The same capped
+upper applies to global and s–t by free readout; no matching lower for these
+two tasks is claimed. For global minimum cut with integral weights at most `W`,
 [\[QGMC\]][QGMC] gives `O(√n log⁵(n(W+1)))` queries, tight up to logarithmic factors for `W`
 between about `(n log n)^{1/4}` and `poly(n)` (see [Undirected graphs](#undirected-graphs)).
 
+### One-batch classical bounds and new lower bounds
+
+The main table counts unrestricted queries. In the one-batch model the entire
+query list is chosen before any answer (possibly by public coins). The new
+checked [C48] bounds are for exact value-only or minimizing-shore-only output;
+they also apply when both are requested.
+
+| Undirected problem | Deterministic and bounded-error randomized one-batch |
+| --- | --- |
+| Simple global and s–t | Θ(n²/log n), for every n ≥ 28; lower even on connected graphs with fixed public labeled degrees |
+| Weighted global and s–t | Θ(n²); lower on a 16k+12 vertex family with polynomial integer capacities, public support and labeled degrees; upper for arbitrary nonnegative reals |
+
+The simple upper returns all-pairs answers and the weighted upper reconstructs
+the whole graph, so it also suffices for all pairs. The lower bounds transfer to
+all-pairs by selecting a fixed pair. They do not lower-bound adaptive algorithms.
+See [C48] for all eight padded simple endpoints, the weighted endpoints and
+their exact constants and promises.
+
+For directed simple graphs the new [C48] fixed-source threshold predicate,
+exact fixed-source values, and exact all-pairs values require
+`Ω(n^{3/2}/log n)` deterministic queries even with public in- and out-degrees;
+the same lower holds for fixed-source threshold and all-pairs value
+certificates. These bounds hold for every n ≥ 16 and do not imply a
+single-pair lower bound. For directed weighted all-pairs, the [C48] counting
+lower bounds on a public one-way bipartite support are quadratic for polynomially
+growing integer capacities, and the real-weight certificate lower is quadratic
+even within the open box (1,2) on that support.
+
+### Quantum graph learning
+
+The simple-graph reconstruction bounds, formalized in
+[`Quantum.GraphLearning`](CutQueryComplexity/Quantum/GraphLearning/README.md),
+are tight: exact Θ(d log(en/d)) queries for maximum degree at most d, and
+bounded-error Θ(√m) for at most m edges (m ≥ 1), in the native finite-answer
+cut-query model. Each public parity mask costs six native queries. These are
+graph learning results, not new minimum-cut bounds; the literal one-layer
+XOR/cyclic-oracle formulation and weighted sparse-learning variants are not
+formalized here.
+
 ### Reductions
+
+[C48] also gives a deterministic directed-to-undirected exact s–t **shore**
+reduction on the same vertex set: an undirected weighted solver with q cut
+queries gives a directed weighted solver with at most 2n+2q original outgoing
+cut queries (`Cut48.TerminalSymmetrization.compile_solves`). This is a
+single-pair reduction, not an all-pairs-to-single-pair reduction.
 
 These theorems assume an s–t minimum-cut algorithm and build a stronger one from
 it. The s–t algorithm is a *family*: one public program for each vertex count
@@ -261,6 +313,8 @@ sparsifier. The checks files restate many more intermediate endpoints.
 [MN20]: https://arxiv.org/abs/1911.01651
 [PRW24]: https://arxiv.org/abs/2211.04506
 [QGMC]: #references
+[C48]: docs/CUT48_FORMALIZATION.md
+[1-batch]: #one-batch-classical-bounds-and-new-lower-bounds
 
 ## Papers
 
@@ -321,14 +375,15 @@ LEAN_NUM_THREADS=1 lake build
 lake env lean --trust=0 CutQueryComplexityChecks.lean
 lake env lean --trust=0 CutQueryComplexityChecks/Endpoints.lean
 lake env lean --trust=0 CutQueryComplexityChecks/MatVecLowerBound.lean
+lake env lean --trust=0 CutQueryComplexityChecks/Cut48.lean
+lake env lean --trust=0 CutQueryComplexityChecks/CoverageGraphLearning.lean
 python3 scripts/check-downstream.py
 python3 scripts/check-axiom-audit.py
 ```
 
-The checks files audit disjoint module lists. The first two check every
-declaration of 945 modules transitively and fix the statements of 6,911 named
-declarations; `CutQueryComplexityChecks/MatVecLowerBound.lean` checks the nine
-modules of the matrix-vector lower bound. All allow only `propext`,
+The checks files audit the core and endpoint module lists, the nine modules
+of the matrix-vector lower bound, and the Cut48 and graph-learning results
+(including the newly added precision projections). All allow only `propext`,
 `Classical.choice`, and `Quot.sound`.
 The downstream check builds a separate Lake project against the library. The
 audit probes confirm that the audit rejects `sorry`, new axioms, and invalid

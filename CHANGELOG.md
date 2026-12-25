@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- Formalizes tight native quantum simple-graph learning with a maximum-degree or
+  edge-count cap, including matching lower bounds.
+- Adds the checked Cut48 endpoints: improved directed weighted global certificates,
+  precision-capped directed quantum minimum cuts, single-source and all-pairs
+  lower bounds, tight classical one-batch bounds, and directed-to-undirected
+  terminal symmetrization. Conditional algorithm components remain explicitly partial.
+
 ## 0.5.0
 
 - Adds the zero-error quantum lower bound for simple global minimum cut

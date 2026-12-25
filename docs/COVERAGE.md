@@ -6,8 +6,9 @@ three problems (global, s–t, and all-pairs minimum cut), four graph classes
 (deterministic, certificate, randomized, quantum). This page gives, for each
 cell, the Lean theorem that proves its bound and the source of the argument.
 
-**42 of the 48 cells are proved.** The other six are the weighted quantum
-cells, which the quantum model of this library cannot state; see
+**42 of the 48 unrestricted-class upper bounds are proved.** The other six
+are the arbitrary-real weighted quantum cells, which the finite-answer quantum
+model cannot state. All six have checked integral-capacity versions; see
 [the end of this page](#the-six-weighted-quantum-cells).
 
 ## Conventions
@@ -37,7 +38,8 @@ cells, which the quantum model of this library cannot state; see
 
 A theorem for a larger class covers the smaller one: the weighted theorems
 prove the corresponding unweighted cells. The table bound is the one the cell records; the
-proved bound is the literal statement, which in two cells is stronger.
+proved bound is the literal statement. The [new lower bounds and one-batch
+refinements](#cut48-refinements) are distinct from the unrestricted upper bounds.
 
 ## Undirected, unweighted
 
@@ -172,8 +174,8 @@ randomized global cell, whose `O(n log² n)` bound is already lower.
 | s–t | Certificate | `O(n)` | `DirectedCertificate.Completion.exists_exact_terminal_certificate` (weighted) | `18n + 1`, any competitor | [P3] Thm. 3 |
 | s–t | Randomized | `O(n^{3/2} log²¹ n)` | `ImplicitLP.PathFollowing.directed_terminal_query_theorem` | `2³¹⁰ n^{3/2} log₂²¹(2n/ζ)`, failure `≤ ζ` | [P4] Thm. 1.2 |
 | s–t | Quantum | `O(n)` | `Quantum.DirectedReconstruction.physical_terminal_endpoint` | `50n`, probability one | [LSZ21] Thm. 28 |
-| All-pairs | Deterministic | `O(n²/log n)` | `Reconstruction.CompressedDirected.allPairs_deterministic` | `(4 + 32768 ln 3) n²/ln(2n)` | [GK00] §4.1 |
-| All-pairs | Certificate | `O(n²/log n)` | `Reconstruction.CompressedDirected.allPairs_certificate` | `(4 + 32768 ln 3) n²/ln(2n)`, unit competitor | [GK00] §4.1 |
+| All-pairs | Deterministic | `O(n²/log n)` | `Reconstruction.CompressedDirected.allPairs_deterministic` | `(4 + 32768 ln 3) n²/ln(2n)` | [GK00] §4.1; LB [C48] |
+| All-pairs | Certificate | `O(n²/log n)` | `Reconstruction.CompressedDirected.allPairs_certificate` | `(4 + 32768 ln 3) n²/ln(2n)`, unit competitor | [GK00] §4.1; LB [C48] |
 | All-pairs | Randomized | `O(n²/log n)` | `Reconstruction.CompressedDirected.allPairs_randomized` | `(4 + 32768 ln 3) n²/ln(2n)`, zero error | [GK00] §4.1 |
 | All-pairs | Quantum | `O(n)` | `Quantum.DirectedReconstruction.physical_allPairs_endpoint` | `50n`, probability one | [LSZ21] Thm. 28 |
 
@@ -188,22 +190,25 @@ from Sperner's theorem. The quantum rows use the same
 symmetrization with the linear-query reconstruction of [LSZ21]. They recover
 the outgoing-cut function, not the individual arcs.
 
+The new [C48] lower bounds for all-pairs deterministic and certificate complexity
+are `Ω(n^{3/2}/log n)`, including public labeled degrees. See [below](#cut48-refinements).
+
 ## Directed, weighted
 
 | Problem | Model | Table bound | Lean theorem | Proved bound | Source |
 | --- | --- | --- | --- | --- | --- |
 | Global | Deterministic | `O(n²)` | `Reconstruction.WeightedDirected.deterministic_global` | `n² + 2n` | reconstruction |
-| Global | Certificate | `O(n^{5/3})` | `DirectedCertificate.Completion.exists_weighted_global_witnessCertificate` | `C n^{5/3}`, any competitor | [P3] Thm. 2 |
+| Global | Certificate | `O(n^{3/2} log n)` | `Cut48.WeightedCertificate.exists_weighted_directed_global_certificate` (earlier: `DirectedCertificate.Completion.exists_weighted_global_witnessCertificate`) | `1500 n √n ⌈log₂(2n)⌉`, any competitor | [C48] |
 | Global | Randomized | `O(n²)` | `Reconstruction.WeightedDirected.randomized_global` | `n² + 2n`, zero error | reconstruction |
-| Global | Quantum | `O(n²)` | not formalized; for integral capacities see [below](#the-six-weighted-quantum-cells) | | |
+| Global | Quantum | `O(n²)` (arbitrary reals); integral ≤ W: `O(min(n log(W+1), n²))` | `Cut48.Precision.capacity_global_precision_upper` (integral only) | `min(n(24⌈log₂(2W+1)⌉+2), n²+2n)`, probability one | [C48] |
 | s–t | Deterministic | `O(n²)` | `Reconstruction.WeightedDirected.deterministic_terminal` | `n² + 2n` | reconstruction |
 | s–t | Certificate | `O(n)` | `DirectedCertificate.Completion.exists_exact_terminal_certificate` | `18n + 1`, any competitor | [P3] Thm. 3 |
 | s–t | Randomized | `O(n²)` | `Reconstruction.WeightedDirected.randomized_terminal` | `n² + 2n`, zero error | reconstruction |
-| s–t | Quantum | `O(n²)` | not formalized; for integral capacities see [below](#the-six-weighted-quantum-cells) | | |
-| All-pairs | Deterministic | `O(n²)` | `Reconstruction.WeightedDirected.deterministic_allPairs` | `n² + 2n` | reconstruction |
-| All-pairs | Certificate | `O(n²)` | `Reconstruction.WeightedDirected.allPairs_certificate` | `n² + 2n`, any competitor | reconstruction |
-| All-pairs | Randomized | `O(n²)` | `Reconstruction.WeightedDirected.randomized_allPairs` | `n² + 2n`, zero error | reconstruction |
-| All-pairs | Quantum | `O(n²)` | not formalized; for integral capacities see [below](#the-six-weighted-quantum-cells) | | |
+| s–t | Quantum | `O(n²)` (arbitrary reals); integral ≤ W: `O(min(n log(W+1), n²))` | `Cut48.Precision.capacity_terminal_precision_upper` (integral only) | `min(n(24⌈log₂(2W+1)⌉+2), n²+2n)`, probability one | [C48] |
+| All-pairs | Deterministic | `O(n²)` | `Reconstruction.WeightedDirected.deterministic_allPairs` | `n² + 2n` | reconstruction; tight [C48] |
+| All-pairs | Certificate | `O(n²)` | `Reconstruction.WeightedDirected.allPairs_certificate` | `n² + 2n`, any competitor | reconstruction; tight [C48] |
+| All-pairs | Randomized | `O(n²)` | `Reconstruction.WeightedDirected.randomized_allPairs` | `n² + 2n`, zero error | reconstruction; tight [C48] |
+| All-pairs | Quantum | `O(n²)` (arbitrary reals); integral ≤ W: `O(min(n log(W+1), n²))` | `Cut48.Precision.capacity_allPairs_precision_upper` (integral only) | `min(n(24⌈log₂(2W+1)⌉+2), n²+2n)`, probability one | [C48] |
 
 Here reconstruction queries singletons, their complements, and pairs. This
 recovers the symmetrized capacities and the imbalances.
@@ -224,6 +229,14 @@ linear-query reconstruction [LSZ21], with probability one:
 | --- | --- | --- |
 | Undirected, capacities in `{0,…,W}` | `Quantum.LinearReconstruction.exists_capacity_global`, `exists_capacity_terminal`, `exists_capacity_allPairs` | `6n ⌈log₂(W+1)⌉` native queries |
 | Directed, arc capacities in `{0,…,W}` | `Quantum.DirectedReconstruction.exists_capacity_global`, `exists_capacity_terminal`, `exists_capacity_allPairs` | `n (24 ⌈log₂(2W+1)⌉ + 2)` native queries |
+
+The [C48] precision-capped directed endpoints also take the minimum of this
+bound and the quadratic `n²+2n` reconstruction budget, with exact global,
+s–t or all-pairs readout. For all-pairs the matching bounded-error lower on
+`2k` vertices is `min(k log₂(W+1), k²) ≤ 24 q` for `k,W ≥ 1`
+(`Cut48.Precision.capacity_allPairs_balanced_precision_lower`);
+the matching exact upper is at most 148 times this minimum. These lower
+bounds do not transfer to a single pair or global minimum cut.
 
 The directed construction simulates each symmetrized call with four native calls,
 with capacities at most `2W`, and adds `2n` calls for the imbalances. At `W = 1`
@@ -246,8 +259,33 @@ suffices (`MatVecLowerBound.exists_exact_solver`). The bound also holds for the 
 queries (`MatVecLowerBound.matVec_lower_bound_expected`, which implies the worst-case form), for every
 algorithm with a finite worst-case budget, however large.
 
+## Cut48 refinements
+
+These are lower bounds or restricted-round refinements, rather than replacements
+for the unrestricted upper bounds in the table. All names below are relative
+to `CutQueryComplexity.Cut48`; see [C48] for the conditional building blocks
+and precise caveats.
+
+| Problem | Formalized bound and scope | Lean theorem(s) |
+| --- | --- | --- |
+| Directed simple fixed-source threshold, deterministic and certificate | Ω(n³ᐟ²/log n) for every n ≥ 16; even with public in/out degrees | `SingleSource.Serial.fixed_source_public_degree_decision_all_sizes`, `fixed_source_public_degree_certificate_all_sizes` |
+| Directed simple fixed-source and all-pairs exact values, deterministic; all-pairs certificate | Ω(n³ᐟ²/log n) for every n ≥ 16, public labeled degrees | `SingleSource.Serial.single_source_public_degree_values_all_sizes`, `all_pairs_public_degree_values_all_sizes`, `all_pairs_public_degree_decision_all_sizes`, `all_pairs_public_degree_certificate_all_sizes` |
+| Directed weighted all-pairs, deterministic and randomized | Information lower for entries in [0,W], one-way bipartite support with a+b vertices: deterministic q ≥ ab log(W+1)/log(abW+1); randomized numerator also includes log(1−ε). Quadratic for polynomially growing W | `Precision.deterministic_allPairs_log`, `Precision.randomized_allPairs_log` |
+| Directed weighted all-pairs certificate | ≥ ab cut queries for public complete one-way bipartite support, weights in (1,2); finite-capacity count also proved | `Precision.openBox_center_certificate_count`, `bounded_center_certificate_log` |
+| Undirected simple global/s–t, deterministic and bounded-error randomized one-batch | Ω(n²/log n) exactly computing either value or shore; every n ≥ 28, connected family with fixed public labeled degrees. Randomized exact constant: n² ≤ 27735 q ⌈log₂(n²+1)⌉ | `OneBatch.deterministic_padded_global_value_bound`, `deterministic_padded_st_value_bound`, `deterministic_padded_global_shore_bound`, `deterministic_padded_st_shore_bound`, and their `randomized_padded_*` analogues, `padded_randomized_bound_in_n` |
+| Undirected simple one-batch upper | O(n²/log n), deterministic, all global and ordered pair values and shores | `OneBatch.exists_simple_one_batch_minimum_cut` |
+| Undirected weighted global/s–t one-batch | Ω(n²) for n=16k+12, k≥1, error ≤1/3 and finite public-coin seed distribution (also deterministic), for value-only or shore-only, even with known support and degrees, integer weights ≤130n² | `OneBatch.Weighted.weighted_global_value_quadratic`, `weighted_st_value_quadratic`, `weighted_global_shore_quadratic`, `weighted_st_shore_quadratic`, `quadratic_in_vertex_count`, `alphabet_graph_weight_bound` |
+| Undirected weighted one-batch upper | n+n² queries reconstruct any nonnegative real-weighted graph | `OneBatch.exists_weighted_one_batch_reconstruction` |
+| Directed-to-undirected weighted s–t shore reduction | 2n+2q original queries if the undirected solver uses q, same vertex set | `TerminalSymmetrization.compile_solves` |
+
+The single-source lower is not a single-pair lower. The directed unweighted
+global Õ(n^(28/15)) and undirected simple terminal/all-pairs quantum Õ(n^(2/3))
+algorithm candidates remain partial. The one-batch lower bounds do not apply
+to adaptive queries.
+
 ## Sources
 
+- [C48] Cut-query improvements: December 21 formalization, [proof map](CUT48_FORMALIZATION.md), including the precision and one-batch bounds.
 - [AEG+22] S. Apers, Y. Efron, P. Gawrychowski, T. Lee, S. Mukhopadhyay, and
   D. Nanongkai. Cut query algorithms with star contraction. FOCS 2022;
   [arXiv:2201.05674](https://arxiv.org/abs/2201.05674).

@@ -4,5 +4,14 @@ import CutQueryComplexity.Reconstruction.WeightedDirected.Endpoint
 import CutQueryComplexity.Reconstruction.WeightedUndirected
 import CutQueryComplexity.MinCut.WeightedEndpoint
 
-/-! Public classical endpoints assembled for the eighteen coverage entries.
+import CutQueryComplexity.Cut48.WeightedCertificate.Main
+import CutQueryComplexity.Cut48.OneBatch.Upper
+import CutQueryComplexity.Cut48.OneBatch.Padding
+import CutQueryComplexity.Cut48.OneBatch.WeightedEndpoint
+import CutQueryComplexity.Cut48.OneBatch.WeightedUpper
+import CutQueryComplexity.Cut48.Precision.Bipartite
+import CutQueryComplexity.Cut48.SingleSourcePublicDecision
+import CutQueryComplexity.Cut48.TerminalSymmetrization
+
+/-! Public classical coverage endpoints and the Cut48 refinements.
 Unit certificates explicitly restrict competitors to unit capacities. -/
