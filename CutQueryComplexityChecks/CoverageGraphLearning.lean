@@ -1,0 +1,31 @@
+import CutQueryComplexity.Quantum.GraphLearning
+import CutQueryComplexityChecks.AxiomAudit
+
+#audit_cut_axioms [CutQueryComplexity.Quantum.GraphLearning.ParitySketch,
+  CutQueryComplexity.Quantum.GraphLearning.Bank,
+  CutQueryComplexity.Quantum.GraphLearning.MaskBank,
+  CutQueryComplexity.Quantum.GraphLearning.Degree,
+  CutQueryComplexity.Quantum.GraphLearning.DegreeCost,
+  CutQueryComplexity.Quantum.GraphLearning.Peeling,
+  CutQueryComplexity.Quantum.GraphLearning.RandomBank,
+  CutQueryComplexity.Quantum.GraphLearning.SparseCost,
+  CutQueryComplexity.Quantum.GraphLearning.CountingLower,
+  CutQueryComplexity.Quantum.GraphLearning.HardFamilies,
+  CutQueryComplexity.Quantum.GraphLearning] pins [
+  CutQueryComplexity.Quantum.GraphLearning.recoverParity_run_coherent,
+  CutQueryComplexity.Quantum.GraphLearning.recoverBank_run,
+  CutQueryComplexity.Quantum.GraphLearning.exists_cover_list,
+  CutQueryComplexity.Quantum.GraphLearning.exact_degree_learning,
+  CutQueryComplexity.Quantum.GraphLearning.degreeBudget_le,
+  CutQueryComplexity.Quantum.GraphLearning.degreeBudget_le_order,
+  CutQueryComplexity.Quantum.GraphLearning.sparse_bank_unique,
+  CutQueryComplexity.Quantum.GraphLearning.sparse_learning_of_schedule,
+  CutQueryComplexity.Quantum.GraphLearning.sparse_edge_learning,
+  CutQueryComplexity.Quantum.GraphLearning.simple_degree_learning,
+  CutQueryComplexity.Quantum.GraphLearning.simple_degree_learning_order,
+  CutQueryComplexity.Quantum.GraphLearning.simple_sparse_edge_learning,
+  CutQueryComplexity.Quantum.GraphLearning.reconstruction_counting_lower,
+  CutQueryComplexity.Quantum.GraphLearning.sparse_lower_all,
+  CutQueryComplexity.Quantum.GraphLearning.degree_lower_all,
+  CutQueryComplexity.Quantum.GraphLearning.simple_sparse_edge_lower,
+  CutQueryComplexity.Quantum.GraphLearning.simple_degree_lower]

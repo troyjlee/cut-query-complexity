@@ -16,6 +16,7 @@ import CutQueryComplexity.Quantum.Model
 import CutQueryComplexity.Quantum.ClassicalCompiler
 import CutQueryComplexity.Quantum.Encoding
 import CutQueryComplexity.Quantum.Learn
+import CutQueryComplexity.Quantum.GraphLearning
 import CutQueryComplexity.Quantum.Reduction
 import CutQueryComplexity.Quantum.WeightedGlobalMinCut.ExactFromApprox
 import CutQueryComplexity.Quantum.WeightedGlobalMinCut.Layers
