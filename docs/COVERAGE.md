@@ -167,11 +167,11 @@ randomized global cell, whose `O(n log² n)` bound is already lower.
 | Problem | Model | Table bound | Lean theorem | Proved bound | Source |
 | --- | --- | --- | --- | --- | --- |
 | Global | Deterministic | `O(n²/log n)` | `Reconstruction.CompressedDirected.global_deterministic` | `(4 + 32768 ln 3) n²/ln(2n)` | [GK00] §4.1 |
-| Global | Certificate | `O(n^{3/2})` | `DirectedCertificate.Completion.exists_unit_global_certificate` | `600 n^{3/2}`, any competitor | [P3] Cor. 5 |
+| Global | Certificate | `O(n^{3/2})` | `DirectedCertificate.Completion.exists_unit_global_certificate` | `600 n^{3/2}`, any competitor | [P3] Thm. 3 |
 | Global | Randomized | `O(n^{7/4} log²² n)` | `ImplicitLP.PathFollowing.directed_global_query_theorem` | `2³⁴⁰ n^{7/4} log₂²²(2n/ζ)`, failure `≤ ζ` | [P4] Thm. 1.2 |
 | Global | Quantum | `O(n)` | `Quantum.DirectedReconstruction.physical_global_endpoint` | `50n`, probability one | [LSZ21] Thm. 28 |
 | s–t | Deterministic | `O(n^{5/3} log² n)` | `DirectedUnitST.Endpoint.exists_unitST_query_program` | `2049 n^{5/3} (⌈log₂ n⌉+4)²` | [P4] Thm. 1.1 |
-| s–t | Certificate | `O(n)` | `DirectedCertificate.Completion.exists_exact_terminal_certificate` (weighted) | `18n + 1`, any competitor | [P3] Thm. 3 |
+| s–t | Certificate | `O(n)` | `DirectedCertificate.Completion.exists_exact_terminal_certificate` (weighted) | `18n + 1`, any competitor | [P3] Thm. 4 |
 | s–t | Randomized | `O(n^{3/2} log²¹ n)` | `ImplicitLP.PathFollowing.directed_terminal_query_theorem` | `2³¹⁰ n^{3/2} log₂²¹(2n/ζ)`, failure `≤ ζ` | [P4] Thm. 1.2 |
 | s–t | Quantum | `O(n)` | `Quantum.DirectedReconstruction.physical_terminal_endpoint` | `50n`, probability one | [LSZ21] Thm. 28 |
 | All-pairs | Deterministic | `O(n²/log n)` | `Reconstruction.CompressedDirected.allPairs_deterministic` | `(4 + 32768 ln 3) n²/ln(2n)` | [GK00] §4.1; LB [C48] |
@@ -198,11 +198,11 @@ are `Ω(n^{3/2}/log n)`, including public labeled degrees. See [below](#cut48-re
 | Problem | Model | Table bound | Lean theorem | Proved bound | Source |
 | --- | --- | --- | --- | --- | --- |
 | Global | Deterministic | `O(n²)` | `Reconstruction.WeightedDirected.deterministic_global` | `n² + 2n` | reconstruction |
-| Global | Certificate | `O(n^{3/2} log n)` | `Cut48.WeightedCertificate.exists_weighted_directed_global_certificate` (earlier: `DirectedCertificate.Completion.exists_weighted_global_witnessCertificate`) | `1500 n √n ⌈log₂(2n)⌉`, any competitor | [C48] |
+| Global | Certificate | `O(n^{3/2} log n)` | `Cut48.WeightedCertificate.exists_weighted_directed_global_certificate` (earlier: `DirectedCertificate.Completion.exists_weighted_global_witnessCertificate`) | `1500 n √n ⌈log₂(2n)⌉`, any competitor | [P3] Thm. 2 |
 | Global | Randomized | `O(n²)` | `Reconstruction.WeightedDirected.randomized_global` | `n² + 2n`, zero error | reconstruction |
 | Global | Quantum | `O(n²)` (arbitrary reals); integral ≤ W: `O(min(n log(W+1), n²))` | `Cut48.Precision.capacity_global_precision_upper` (integral only) | `min(n(24⌈log₂(2W+1)⌉+2), n²+2n)`, probability one | [C48] |
 | s–t | Deterministic | `O(n²)` | `Reconstruction.WeightedDirected.deterministic_terminal` | `n² + 2n` | reconstruction |
-| s–t | Certificate | `O(n)` | `DirectedCertificate.Completion.exists_exact_terminal_certificate` | `18n + 1`, any competitor | [P3] Thm. 3 |
+| s–t | Certificate | `O(n)` | `DirectedCertificate.Completion.exists_exact_terminal_certificate` | `18n + 1`, any competitor | [P3] Thm. 4 |
 | s–t | Randomized | `O(n²)` | `Reconstruction.WeightedDirected.randomized_terminal` | `n² + 2n`, zero error | reconstruction |
 | s–t | Quantum | `O(n²)` (arbitrary reals); integral ≤ W: `O(min(n log(W+1), n²))` | `Cut48.Precision.capacity_terminal_precision_upper` (integral only) | `min(n(24⌈log₂(2W+1)⌉+2), n²+2n)`, probability one | [C48] |
 | All-pairs | Deterministic | `O(n²)` | `Reconstruction.WeightedDirected.deterministic_allPairs` | `n² + 2n` | reconstruction; tight [C48] |

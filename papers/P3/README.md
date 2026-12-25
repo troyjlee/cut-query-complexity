@@ -2,18 +2,17 @@
 
 **Paper:** [*Directed Cut Certificates through Fractional Forests and Shared Flows*](directed-cut-certificates.pdf) (PDF in this folder).
 
-This page shows the Lean statements of the paper's headline results, Theorems 2, 3 and 4 and
-Corollary 5, and explains how to read them. You do not need to read any Lean proofs. Lean's
+This page shows the Lean statements of the paper's headline results, Theorems 2, 3 and 4,
+and explains how to read them. You do not need to read any Lean proofs. Lean's
 kernel checks those, so what matters is whether the *statements* say what the paper says. With
 the reading guide below, you can compare each statement with the paper in a few minutes. At the
 end we explain how to confirm that the proofs are complete.
 
-| Paper | Lean theorem (namespace `CutQueryComplexity.DirectedCertificate`) |
+| Paper | Lean theorem (namespace `CutQueryComplexity`) |
 | --- | --- |
-| Theorem 2: arbitrary-weight global certificates | [`Completion.exists_uniform_certificate`, `Completion.exists_weighted_global_witnessCertificate`, `exists_zero_witnessCertificate`](#theorem-2-arbitrary-weight-global-certificates) |
-| Theorem 3: terminal certificates | [`Completion.exists_exact_terminal_certificate`, `Completion.exists_zero_terminal_certificate`](#theorem-3-terminal-certificates) |
-| Theorem 4: spread-sensitive refinement | [`Completion.exists_intrinsic_paper_certificate`, `Completion.exists_intrinsic_ratio_paper_certificate`](#theorem-4-spread-sensitive-refinement) |
-| Corollary 5: unit-capacity global certificates | [`Completion.exists_unit_paper_certificate`](#corollary-5-unit-capacity-global-certificates) |
+| Theorem 2: arbitrary capacities | [`Cut48.WeightedCertificate.exists_relative_uniform_certificate_simple`, `Cut48.WeightedCertificate.exists_weighted_directed_global_certificate`, `DirectedCertificate.exists_zero_witnessCertificate`](#theorem-2-arbitrary-capacities) |
+| Theorem 3: bounded spread and unit capacities | [`exists_intrinsic_inf_certificate`, `exists_intrinsic_ratio_certificate`, `exists_unit_global_certificate`](#theorem-3-bounded-spread-and-unit-capacities), in `DirectedCertificate.Completion` |
+| Theorem 4: terminal certificates | [`exists_exact_terminal_certificate`, `exists_zero_terminal_certificate`](#theorem-4-terminal-certificates), in `DirectedCertificate.Completion` |
 
 Source links on this page point into this repository, at the version you are browsing. Each
 Lean block is copied exactly from the linked file; proofs are omitted.
@@ -38,12 +37,12 @@ The theorems say that small certificates exist. They do not say how to find them
 | `u_{v,w} = a_vw + a_wv` | `G.sym.w v w` | the symmetrized pair weight |
 | `U`, `ν`, `κ = U/ν` | `symMaximum G`, `symMinimumPositive G`, `symSpread G` | the largest pair weight, the smallest positive one, and their ratio |
 | `q(t)` | `PruningData.q G t` | the number of pairs with `0 < u_e < t` |
-| `⌈log₂ 2n⌉`, `⌈n/k⌉` | `logL n`, `ceilDiv n k` | used in Theorem 2's budget |
-| `log` in Theorem 4 and Corollary 5 | `Real.log` | the natural logarithm |
+| `⌈log₂ 2n⌉`, `⌈n/k⌉` | `logL n`, `ceilDiv n k` | used in Theorem 2 |
 | number of queries in `Q` | `Q.card` | the number of shores in `Q` |
 
-Most names live in the namespace `CutQueryComplexity.DirectedCertificate`. The theorems, and the
-terminal and spread definitions, are in its sub-namespace `Completion`. `ProperShore` is in
+Most names live in the namespace `CutQueryComplexity.DirectedCertificate`. Theorems 3 and 4, and the
+terminal and spread definitions, are in its sub-namespace `Completion`; Theorem 2 is in
+`CutQueryComplexity.Cut48.WeightedCertificate`. `ProperShore` is in
 `CutQueryComplexity`.
 
 These are the definitions, from
@@ -171,7 +170,7 @@ With the certificate unfolded, the conclusion reads:
   ∀ G' : WeightedDiGraph V, (∀ A ∈ Q, G'.out A = G.out A) → IsGlobalMinCut G' S
 ```
 
-(Theorem 4 lists the two conjuncts in the other order.) Check these points when reading one:
+(The first two statements of Theorem 3 list the two conjuncts in the other order.) Check these points when reading one:
 
 1. **The graph comes first.** `G` is fixed before `∃ Q S`, so `Q` and `S` may depend on
    everything about `G`: its arcs, its weights and its minimum cuts. This is an existence
@@ -188,18 +187,18 @@ With the certificate unfolded, the conclusion reads:
 5. **Only the shores in `Q` are counted.** The bound is on `Q.card`. Whatever the proof knows
    about `G'` must follow from the answers on `Q`. Answers are exact real numbers and agreement
    is exact equality; there is no rounding.
-6. **Constants are explicit.** Where the paper writes `O(·)`, Lean gives a number: `512`, `18`,
-   `1000`, `600` or `weightedHeadlineConstant`. It does not depend on `G`, its weights, `n` or
+6. **Constants are explicit.** Where the paper writes `O(·)`, Lean gives a number: `800`, `120`,
+   `1500`, `1000`, `600` or `18`. It does not depend on `G`, its weights, `n` or
    `k`.
 
-## Theorem 2: arbitrary-weight global certificates
+## Theorem 2: arbitrary capacities
 
-**Paper.** For every graph `G` on `n ≥ 2` vertices and every integer `1 ≤ k < n`, there is a
-global cut certificate of size `O(nk² + nk log²(2n) + n²/k)`. In particular,
-`C_glob(G) = O(n^{5/3})`. If `λ(G) = 0`, one query suffices. The constants are uniform over all
-inputs and all weight values.
+**Paper.** Let `G` be a directed graph on `n ≥ 2` vertices with nonnegative real capacities. For
+every integer `1 ≤ k < n`, `C_glob(G) = O(nk log²(2n) + n²/k)`. In particular,
+`C_glob(G) = O(n^{3/2} log(2n))`. The implicit constants are universal. The text after the
+theorem adds that a single query suffices when `λ(G) = 0`.
 
-The budget uses these definitions
+Two definitions are used
 ([DirectedCertificate/Basic.lean](../../CutQueryComplexity/DirectedCertificate/Basic.lean#L164)):
 
 ```lean
@@ -210,56 +209,48 @@ def ceilDiv (n k : ℕ) : ℕ := (n + k - 1) / k
 def logL (n : ℕ) : ℕ := Nat.clog 2 (2 * n)
 ```
 
-```lean
-def budget (C n k : ℕ) : ℕ := C * (n * k ^ 2 + n * k * logL n ^ 2 + n * (ceilDiv n k + 1))
-```
-
 With natural-number division, `(n + k − 1) / k = ⌈n/k⌉`, and `Nat.clog 2 (2 * n)` is
-`⌈log₂ 2n⌉`. So `budget 512 n k = 512 (nk² + nk ⌈log₂ 2n⌉² + n (⌈n/k⌉ + 1))`.
+`⌈log₂ 2n⌉`.
 
-The theorem,
-[DirectedCertificate/Completion/Main.lean](../../CutQueryComplexity/DirectedCertificate/Completion/Main.lean#L276):
+**The bound for every `k`**
+([Cut48/WeightedCertificate/Main.lean](../../CutQueryComplexity/Cut48/WeightedCertificate/Main.lean#L72)):
 
 ```lean
-theorem exists_uniform_certificate (G : WeightedDiGraph V) (r : V)
+theorem exists_relative_uniform_certificate_simple (G : WeightedDiGraph V) (r : V)
     {k : ℕ} (hk : 1 ≤ k) (hkn : k < Fintype.card V) :
-    ∃ Q S, Q.card ≤ budget 512 (Fintype.card V) k ∧ IsMinCutWitnessCertificate G Q S
+    let n := Fintype.card V
+    ∃ Q S, (Q.card : ℝ) ≤ 800 * n * (k : ℝ) * (logL n : ℝ)^2 +
+        120 * n * ((ceilDiv n k : ℝ) + 1) ∧ IsMinCutWitnessCertificate G Q S
 ```
 
 **Reading it.**
-- For every graph `G` and every `k` with `1 ≤ k < n`, there is a family `Q` of at most
-  `512 (nk² + nk ⌈log₂ 2n⌉² + n (⌈n/k⌉ + 1))` shores and a shore `S` forming a witness
-  certificate.
-- The constant `512` is the same for every graph, every weight, every `n` and every `k`.
+- `let n := Fintype.card V` only abbreviates the number of vertices.
+- For every graph `G` and every `k` with `1 ≤ k < n` there is a witness certificate with at most
+  `800 nk ⌈log₂ 2n⌉² + 120 n (⌈n/k⌉ + 1)` queries.
 - When `1 ≤ k < n`, `n (⌈n/k⌉ + 1) ≤ 3n²/k`. This is `ceiling_term_matches_paper` in
-  [VerifyHeadlineTheorems.lean](VerifyHeadlineTheorems.lean). Also `⌈log₂ 2n⌉` is within a
-  constant factor of `log(2n)`. So the Lean budget is `O(nk² + nk log²(2n) + n²/k)`, the paper's
-  bound.
-- `r : V` is a vertex supplied by the caller, and nothing else in the statement mentions it. So
-  any vertex will do, and since `1 ≤ k < n` forces `n ≥ 2`, a vertex always exists.
-  `theorem2_expanded` in [VerifyHeadlineTheorems.lean](VerifyHeadlineTheorems.lean) states the
-  result without `r`, with the certificate written out.
+  [VerifyHeadlineTheorems.lean](VerifyHeadlineTheorems.lean). Also `⌈log₂ 2n⌉` is within a constant
+  factor of `log(2n)`. So this is the paper's `O(nk log²(2n) + n²/k)`.
+- `r : V` is a vertex supplied by the caller, and nothing else in the statement mentions it. So any
+  vertex will do, and since `1 ≤ k < n` forces `n ≥ 2`, a vertex always exists. `theorem2_expanded`
+  in [VerifyHeadlineTheorems.lean](VerifyHeadlineTheorems.lean) states the result without `r`, with
+  the certificate written out.
 
-**The `n^{5/3}` bound**
-([DirectedCertificate/Completion/Corollaries.lean](../../CutQueryComplexity/DirectedCertificate/Completion/Corollaries.lean#L119)):
-
-```lean
-noncomputable def weightedHeadlineConstant : ℝ :=
-  512 * (5 + (6 / Real.log 2 + 1) ^ 2 * (2 : ℝ) ^ ((1 : ℝ) / 3))
-```
+**The `n^{3/2} log(2n)` bound**
+([Cut48/WeightedCertificate/Main.lean](../../CutQueryComplexity/Cut48/WeightedCertificate/Main.lean#L117)):
 
 ```lean
-theorem exists_weighted_global_witnessCertificate (G : WeightedDiGraph V)
-    (hn : 2 ≤ Fintype.card V) :
-    ∃ Q S, (Q.card : ℝ) ≤ weightedHeadlineConstant *
-        (Fintype.card V : ℝ) ^ ((5 : ℝ) / 3) ∧ IsMinCutWitnessCertificate G Q S
+theorem exists_weighted_directed_global_certificate (G : WeightedDiGraph V)
+    (hn2 : 2 ≤ Fintype.card V) :
+    let n := Fintype.card V
+    ∃ Q S, (Q.card : ℝ) ≤ 1500 * n * Real.sqrt n * (logL n : ℝ) ∧
+      IsMinCutWitnessCertificate G Q S
 ```
 
-- `weightedHeadlineConstant` is a fixed real number, about `6.3 · 10⁴`.
-- `(Q.card : ℝ)` and `(Fintype.card V : ℝ)` are the two counts viewed as real numbers, and
-  `x ^ ((5 : ℝ) / 3)` is the real power `x^{5/3}`.
-- Lean derives this from `exists_uniform_certificate` by taking `k = ⌊n^{1/3}⌋`. (The paper takes
-  `k = min{n − 1, ⌈n^{1/3}⌉}`; either choice gives the `n^{5/3}` bound.)
+- The only assumption is `n ≥ 2`. Nothing is assumed about the size, the ratio or the precision of
+  the capacities, in `G` or in a competitor.
+- `Real.sqrt n` is `√n`, so the bound is `1500 n√n ⌈log₂ 2n⌉`.
+- `theorem2_headline_expanded` in [VerifyHeadlineTheorems.lean](VerifyHeadlineTheorems.lean) writes
+  the certificate out, so that the unrestricted competitor `G'` is visible.
 
 **The zero case**
 ([DirectedCertificate/Basic.lean](../../CutQueryComplexity/DirectedCertificate/Basic.lean#L147)):
@@ -275,15 +266,130 @@ theorem exists_zero_witnessCertificate (G : WeightedDiGraph V)
 - The reason is short: a competitor that agrees on `S` gives it value `0`, and no cut is
   negative.
 
-**Differences from the paper.** None in content. Lean writes the budget with `⌈log₂ 2n⌉` and
-`n (⌈n/k⌉ + 1)` in place of `log²(2n)` and `n²/k`, and takes the extra vertex argument `r`; both
-are explained above.
+**Differences from the paper.** None in content. Lean writes `⌈log₂ 2n⌉` and `n (⌈n/k⌉ + 1)` in
+place of `log(2n)` and `n²/k`, and takes the extra vertex argument `r` in the bound for every `k`.
 
-## Theorem 3: terminal certificates
+## Theorem 3: bounded spread and unit capacities
 
-**Paper.** For every graph `G` and distinct vertices `s` and `t`, `C_st(G) = O(n)`. If
-`λ_st(G) = 0`, one query suffices. The claim holds against the unrestricted competitor class
-even when the input has unit capacities.
+**Paper.** Let `u_{v,w} = a_vw + a_wv` be the capacity of the pair `{v, w}`, let `U` and `ν` be the
+largest and the smallest positive pair capacity, `κ = U/ν`, and let `q(t)` be the number of pairs
+with `0 < u_{v,w} < t`. If `n ≥ 2` and `λ(G) > 0`, then
+
+```text
+C_glob(G) = O( inf_{0 < t ≤ U} [ q(t) + n^{3/2} √(U/t) ] ),
+```
+
+and in particular `C_glob(G) = O(n^{3/2} √κ)`. If every capacity of `G` is `0` or `1`, then
+`C_glob(G) = O(n^{3/2})`, whether or not `λ(G)` is positive. The certificates are valid against all
+competitors with nonnegative real capacities.
+
+**The pair weights.** The symmetrization is an undirected weighted graph
+([DirectedCertificate/Basic.lean](../../CutQueryComplexity/DirectedCertificate/Basic.lean#L223)):
+
+```lean
+def sym : WeightedGraph V where
+  w v w := G.c v w + G.c w v
+  symm u v := add_comm _ _
+  nonneg u v := add_nonneg (G.nonneg u v) (G.nonneg v u)
+  diag v := by simp [G.diag]
+```
+
+So `G.sym.w v w = G.c v w + G.c w v`, the paper's `u_{v,w}`. The last three lines prove that this
+weight is symmetric, nonnegative and zero on the diagonal. `symMaximum G` and
+`symMinimumPositive G` are `U` and `ν`, computed from these weights of the input `G`; their
+definitions are in the [appendix](#appendix-pair-weights-and-their-extremes). The spread is their
+ratio
+([DirectedCertificate/Completion/Corollaries.lean](../../CutQueryComplexity/DirectedCertificate/Completion/Corollaries.lean#L180)):
+
+```lean
+noncomputable def symSpread (G : WeightedDiGraph V) : ℝ :=
+  symMaximum G / symMinimumPositive G
+```
+
+The threshold count
+([DirectedCertificate/Pruning.lean](../../CutQueryComplexity/DirectedCertificate/Pruning.lean#L463)):
+
+```lean
+def q (G : WeightedDiGraph V) (t : ℝ) : ℕ :=
+  ((univ.filter fun p : V × V => 0 < G.sym.w p.1 p.2 ∧ G.sym.w p.1 p.2 < t).image
+    fun p => s(p.1, p.2)).card
+```
+
+This takes the ordered pairs `p = (u, v)` with `0 < u_{u,v} < t`, maps each to the unordered pair
+`s(u, v)`, and counts the distinct results. The two orders of a pair give the same unordered
+pair, so each pair is counted once, and pairs `(v, v)` have weight `0` and are not counted. So
+`PruningData.q G t` is the paper's `q(t)`. It lives in the namespace `PruningData`, but it takes
+only `G` and `t`.
+
+**The threshold bound**
+([DirectedCertificate/Completion/Corollaries.lean](../../CutQueryComplexity/DirectedCertificate/Completion/Corollaries.lean#L164)):
+
+```lean
+theorem exists_intrinsic_inf_certificate (G : WeightedDiGraph V)
+    (hn : 2 ≤ Fintype.card V) (hlam : 0 < G.minValue) :
+    ∃ Q S, IsMinCutWitnessCertificate G Q S ∧
+      (Q.card : ℝ) ≤ min (weightedHeadlineConstant * (Fintype.card V : ℝ) ^ ((5 : ℝ) / 3))
+        (sInf {b : ℝ | ∃ t : ℝ, 0 < t ∧ t ≤ symMaximum G ∧
+          b = 1000 * ((PruningData.q G t : ℝ) + (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) *
+            Real.sqrt (symMaximum G / t))})
+```
+
+**Reading it.**
+- The assumptions are `n ≥ 2` and `λ(G) > 0`, as in the paper.
+- The bound is a minimum of two terms, so `Q.card` is at most each of them. The second is the
+  paper's: `sInf` of the set of numbers `1000 (q(t) + n^{3/2} √(U/t))` over thresholds `0 < t ≤ U`.
+  The first, a constant times `n^{5/3}`, is an extra guarantee from an earlier version of the paper.
+  You can ignore it: dropping it only weakens the Lean theorem. Its constant
+  `weightedHeadlineConstant`, about `6.3 · 10⁴`, is defined in
+  [the same file](../../CutQueryComplexity/DirectedCertificate/Completion/Corollaries.lean#L119).
+- One certificate attains the bound. `Q` is chosen before the infimum, so the same `Q` is good for
+  every threshold at once.
+- In Lean, `sInf` of an empty set, or of a set with no lower bound, is `0` by convention. Here
+  `λ(G) > 0` gives `U > 0`, so `t = U` is an allowed threshold and the set is nonempty; and every
+  element is at least `0`. So `sInf` is the ordinary infimum. This is
+  `intrinsic_bound_set_nonempty_bddBelow` in
+  [VerifyHeadlineTheorems.lean](VerifyHeadlineTheorems.lean).
+- `U`, `ν`, `κ` and `q(t)` are computed from `G` alone. Nothing bounds a competitor's spread,
+  capacities or support.
+
+**The ratio bound**
+([DirectedCertificate/Completion/Corollaries.lean](../../CutQueryComplexity/DirectedCertificate/Completion/Corollaries.lean#L185)):
+
+```lean
+theorem exists_intrinsic_ratio_certificate (G : WeightedDiGraph V)
+    (hn : 2 ≤ Fintype.card V) (hlam : 0 < G.minValue) :
+    ∃ Q S, IsMinCutWitnessCertificate G Q S ∧
+      (Q.card : ℝ) ≤ min (weightedHeadlineConstant * (Fintype.card V : ℝ) ^ ((5 : ℝ) / 3))
+        (1000 * (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) * Real.sqrt (symSpread G))
+```
+
+This is the "in particular" clause: `Q.card ≤ 1000 n^{3/2} √κ`, again with the extra `n^{5/3}` term.
+Lean sets `x / 0 = 0`, but that case does not arise: `λ(G) > 0` gives `ν > 0`.
+
+**Unit capacities**
+([DirectedCertificate/Completion/Main.lean](../../CutQueryComplexity/DirectedCertificate/Completion/Main.lean#L472)):
+
+```lean
+theorem exists_unit_global_certificate (G : WeightedDiGraph V)
+    (hn : 2 ≤ Fintype.card V) (hunit : ∀ u v, G.c u v = 0 ∨ G.c u v = 1) :
+    ∃ Q S, (Q.card : ℝ) ≤ 600 * (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) ∧
+      IsMinCutWitnessCertificate G Q S
+```
+
+- `hunit` says that each ordered capacity of the input is `0` or `1`. `G.c u v` and `G.c v u` are
+  independent, so antiparallel arcs are allowed.
+- `hunit` is about `G` only. The competitors are all nonnegative real-weighted graphs.
+  `theorem3_unit_expanded` in [VerifyHeadlineTheorems.lean](VerifyHeadlineTheorems.lean) writes the
+  certificate out, so that the unrestricted `G'` is visible.
+- There is no assumption on `λ(G)`. The bound is `600 n^{3/2}`.
+
+**Differences from the paper.** None in content. Lean's first two bounds carry the extra `n^{5/3}`
+term, and Lean proves the unit bound directly instead of through `κ`.
+
+## Theorem 4: terminal certificates
+
+**Paper.** Let `G` be a directed graph on `n ≥ 2` vertices with nonnegative real capacities, and let
+`s ≠ t` be vertices. Then `C_st(G) = O(n)`, with a universal constant.
 
 The terminal definitions minimize over exactly the shores that contain `s` and not `t`
 ([DirectedCertificate/Completion/Terminal.lean](../../CutQueryComplexity/DirectedCertificate/Completion/Terminal.lean#L21)):
@@ -329,7 +435,7 @@ theorem exists_exact_terminal_certificate (G : WeightedDiGraph V) {s t : V}
 **Reading it.**
 - The only assumption is `s ≠ t`. There is no assumption that `λ_st(G) > 0`, no bound on other
   cuts, and no condition on the capacities of `G` or `G'`. In particular the theorem covers
-  unit-capacity inputs against unrestricted competitors, as the paper's last sentence says.
+  unit-capacity inputs against unrestricted competitors.
 - `Q.card ≤ 18n + 1` is the explicit form of `O(n)`.
 - `lam` is the terminal value `λ_st(G)` of the input, and it is nonnegative.
 - `S ∈ Q`: the witness shore is queried.
@@ -337,7 +443,8 @@ theorem exists_exact_terminal_certificate (G : WeightedDiGraph V) {s t : V}
   `terminalValue G' s t = lam`, and every `s`–`t` shore `T` has value at least `lam` in `G'`.
   This is the paper's terminal condition `F_{G'}(S*) = λ_st(G') = λ_st(G)`, written out.
 
-**The zero case**
+**The zero case.** The library also proves that one query suffices when `λ_st(G) = 0`; the paper
+does not state this
 ([DirectedCertificate/Completion/Terminal.lean](../../CutQueryComplexity/DirectedCertificate/Completion/Terminal.lean#L120)):
 
 ```lean
@@ -358,179 +465,22 @@ theorem exists_zero_terminal_certificate (G : WeightedDiGraph V) {s t : V}
 
 **Differences from the paper.** None. The `O(n)` bound is `18n + 1`.
 
-## Theorem 4: spread-sensitive refinement
-
-**Paper.** Suppose `λ(G) > 0`. Let `u_{v,w} = a_vw + a_wv` be the symmetrized weight of the pair
-`{v, w}`, `ν = min_{u_e > 0} u_e`, `U = max_e u_e`, `κ = U/ν`, and `q(t) = |{e : 0 < u_e < t}|`.
-Then
-
-```text
-C_glob(G) = O( min{ n^{5/3}, inf_{0 < t ≤ U} [ q(t) + n^{3/2} √((U/t) log(2n)) ] } ).
-```
-
-In particular, `C_glob(G) = O(min{n^{5/3}, n^{3/2} √(κ log(2n))})`. No bound on `κ`, on a
-competitor's weights, or on its support is assumed in the competitor class.
-
-**The pair weights.** The symmetrization is an undirected weighted graph
-([DirectedCertificate/Basic.lean](../../CutQueryComplexity/DirectedCertificate/Basic.lean#L223)):
-
-```lean
-def sym : WeightedGraph V where
-  w v w := G.c v w + G.c w v
-  symm u v := add_comm _ _
-  nonneg u v := add_nonneg (G.nonneg u v) (G.nonneg v u)
-  diag v := by simp [G.diag]
-```
-
-So `G.sym.w v w = G.c v w + G.c w v`, the paper's `u_{v,w}`. The last three lines prove that this
-weight is symmetric, nonnegative and zero on the diagonal. `symMaximum G` and
-`symMinimumPositive G` are `U` and `ν`, computed from these weights of the input `G`; their
-definitions are in the [appendix](#appendix-pair-weights-and-their-extremes). The spread is their
-ratio
-([DirectedCertificate/Completion/Corollaries.lean](../../CutQueryComplexity/DirectedCertificate/Completion/Corollaries.lean#L180)):
-
-```lean
-noncomputable def symSpread (G : WeightedDiGraph V) : ℝ :=
-  symMaximum G / symMinimumPositive G
-```
-
-The threshold count
-([DirectedCertificate/Pruning.lean](../../CutQueryComplexity/DirectedCertificate/Pruning.lean#L463)):
-
-```lean
-def q (G : WeightedDiGraph V) (t : ℝ) : ℕ :=
-  ((univ.filter fun p : V × V => 0 < G.sym.w p.1 p.2 ∧ G.sym.w p.1 p.2 < t).image
-    fun p => s(p.1, p.2)).card
-```
-
-This takes the ordered pairs `p = (u, v)` with `0 < u_{u,v} < t`, maps each to the unordered pair
-`s(u, v)`, and counts the distinct results. The two orders of a pair give the same unordered
-pair, so each pair is counted once, and pairs `(v, v)` have weight `0` and are not counted. So
-`PruningData.q G t` is the paper's `q(t)`. It lives in the namespace `PruningData`, but it takes
-only `G` and `t`.
-
-The theorem,
-[DirectedCertificate/Completion/Corollaries.lean](../../CutQueryComplexity/DirectedCertificate/Completion/Corollaries.lean#L270):
-
-```lean
-theorem exists_intrinsic_paper_certificate (G : WeightedDiGraph V)
-    (hn : 2 ≤ Fintype.card V) (hlam : 0 < G.minValue) :
-    ∃ Q S, IsMinCutWitnessCertificate G Q S ∧
-      (Q.card : ℝ) ≤ min (weightedHeadlineConstant * (Fintype.card V : ℝ) ^ ((5 : ℝ) / 3))
-        (sInf {b : ℝ | ∃ t : ℝ, 0 < t ∧ t ≤ symMaximum G ∧
-          b = 1000 * ((PruningData.q G t : ℝ) + (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) *
-            Real.sqrt ((symMaximum G / t) * Real.log (2 * (Fintype.card V : ℝ))))})
-```
-
-**Reading it.**
-- The assumptions are `n ≥ 2` and `λ(G) > 0`, as in the paper.
-- The bound is a minimum of two terms. The first is Theorem 2's `n^{5/3}` bound, with the same
-  constant. The second is `sInf` of the set of numbers
-  `1000 (q(t) + n^{3/2} √((U/t) ln(2n)))` over thresholds `0 < t ≤ U`: the paper's infimum, times
-  `1000`. `Real.sqrt` is the nonnegative square root.
-- One certificate attains the bound. `Q` is chosen before the infimum, and `Q.card ≤ sInf A`
-  means `Q.card ≤ b` for every `b` in `A` (by the next point, `sInf A` is a true infimum). So
-  the same `Q` is good for every threshold at once.
-  (In the paper this is automatic, since `C_glob(G)` is a single number.)
-- In Lean, `sInf` of an empty set, or of a set with no lower bound, is `0` by convention. Here
-  `λ(G) > 0` gives `U > 0`, so `t = U` is an allowed threshold and the set is nonempty; and every
-  element is at least `0`. So `sInf` is the ordinary infimum. This is
-  `intrinsic_bound_set_nonempty_bddBelow` in
-  [VerifyHeadlineTheorems.lean](VerifyHeadlineTheorems.lean).
-- The two terms carry different constants. Since `min(aX, bY) ≤ max(a, b) · min(X, Y)`, this is
-  the paper's `O(min{…})` with a single constant.
-- `U`, `ν`, `κ` and `q(t)` are computed from `G` alone. The competitors are those of
-  `IsMinCutWitnessCertificate`, so nothing bounds a competitor's spread, weights or support.
-
-**The ratio bound**
-([DirectedCertificate/Completion/Corollaries.lean](../../CutQueryComplexity/DirectedCertificate/Completion/Corollaries.lean#L346)):
-
-```lean
-theorem exists_intrinsic_ratio_paper_certificate (G : WeightedDiGraph V)
-    (hn : 2 ≤ Fintype.card V) (hlam : 0 < G.minValue) :
-    ∃ Q S, IsMinCutWitnessCertificate G Q S ∧
-      (Q.card : ℝ) ≤ min (weightedHeadlineConstant * (Fintype.card V : ℝ) ^ ((5 : ℝ) / 3))
-        (1000 * (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) *
-          Real.sqrt (symSpread G * Real.log (2 * (Fintype.card V : ℝ))))
-```
-
-This is the "in particular" clause, `min(C n^{5/3}, 1000 n^{3/2} √(κ ln(2n)))`, with `κ` the
-input's spread `U/ν`. Lean sets `x / 0 = 0`, but that case does not arise: `λ(G) > 0` gives
-`ν > 0`.
-
-The library proves more: `exists_intrinsic_inf_certificate` and
-`exists_intrinsic_ratio_certificate`, in the same file, give the same bounds without the factor
-`log(2n)` under the square roots. Both are restated in
-[VerifyHeadlineTheorems.lean](VerifyHeadlineTheorems.lean).
-
-**Differences from the paper.** None in content. The logarithm is the natural logarithm, which
-changes only constants.
-
-## Corollary 5: unit-capacity global certificates
-
-**Paper.** Every loopless unit-capacity directed input, with antiparallel arcs allowed, has a
-global cut certificate of size `O(n^{3/2} √log(2n))`, sound against all consistent nonnegative
-real-weighted competitors.
-
-[DirectedCertificate/Completion/Corollaries.lean](../../CutQueryComplexity/DirectedCertificate/Completion/Corollaries.lean#L294):
-
-```lean
-theorem exists_unit_paper_certificate (G : WeightedDiGraph V)
-    (hn : 2 ≤ Fintype.card V) (hunit : ∀ u v, G.c u v = 0 ∨ G.c u v = 1) :
-    ∃ Q S, (Q.card : ℝ) ≤ 600 * (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) *
-        Real.sqrt (Real.log (2 * (Fintype.card V : ℝ))) ∧ IsMinCutWitnessCertificate G Q S
-```
-
-**Reading it.**
-- `hunit` says that each ordered capacity of the input is `0` or `1`. `G.c u v` and `G.c v u`
-  are independent, so antiparallel arcs are allowed. The diagonal is `0` by the definition of
-  `WeightedDiGraph`, so the input is loopless.
-- `hunit` is about `G` only. The competitors inside `IsMinCutWitnessCertificate` are all
-  nonnegative real-weighted graphs, as the paper requires. `corollary5_expanded` in
-  [VerifyHeadlineTheorems.lean](VerifyHeadlineTheorems.lean) writes the certificate out, so that
-  the unrestricted `G'` is visible.
-- The bound is `600 n^{3/2} √(ln 2n)`.
-
-The library proves more:
-[`exists_unit_global_certificate`](../../CutQueryComplexity/DirectedCertificate/Completion/Main.lean#L472)
-gives `600 n^{3/2}`, without the factor `√(ln 2n)`. The theorem above is derived from it, using
-`√(ln 2n) ≥ 1` for `n ≥ 2`. The paper derives the corollary from Theorem 4; Lean derives it
-from this stronger bound instead. The statement is the same.
-
-**Differences from the paper.** None in the statement.
-
 ## What is not formalized
 
-Theorems 2, 3 and 4 and Corollary 5 are formalized in full. Some intermediate statements are
-formalized in a weaker or different form, or not at all, as the paper's Lean appendix records:
+Theorems 2, 3 and 4 are formalized in full, and every numbered result of the paper has a Lean
+counterpart. The Lean appendix of the paper lists them and says where a Lean statement is more
+general or phrased differently. Two parts of the paper are outside the correspondence:
 
-- **Lemma 7** (sparse weighted domination) is not formalized in its general form, for an
-  arbitrary explicit `H ≤ G` with `s` positive arcs. The Lean proof uses a specialized
-  replacement: cut domination for the particular pruned graph built in the proof, and a global
-  witness certificate of size `30n + 3|ret| + 1`, where `ret` is the set of ordinary arcs that
-  graph retains.
-- **Lemma 9**: Lean bounds the number of free arcs in each packing by `2(n − 1)`, one more than
-  the paper's `2n − 3`. The combined support bound `2(n − 1)λ/μ + 4n − 6` is not a Lean theorem;
-  the two packing statements give it with `4(n − 1)` in place of `4n − 6`.
-- **Lemma 11**: Lean allows at most `n` exceptional pairs, rather than the paper's `n − 1`.
-- **Proposition 24**: the quantity `s_k(H)` has no Lean definition. The Lean theorem takes the
-  source set and its two flows as inputs instead.
-- **Lemma 25** (weighted centers) has no Lean counterpart. The Lean proof of the spread
-  refinement uses the common-source construction instead.
-- **Lemma 26** (covering cuts with a capacity cap) is formalized only through its components.
-  The assembly for an arbitrary cap `B` is not stated as one theorem.
-- **Proposition 28** (unit inputs with capped competitors): Lean proves only the `O(nλ)`
-  alternative, with `30n + 6nλ + 1` queries. The capped-competitor alternative
-  `O(n² log(2λ)/λ)`, and the minimum of the two, are not formalized.
-- **Section 9** (the terminal reduction through symmetrization) contains no numbered statement.
-  Lean proves Theorem 3 by the direct flow certificate instead.
+- **Appendix A** derives Theorem 4 from its undirected version. It contains no numbered result. The
+  Lean proof of Theorem 4 is the direct one, in Section 3 of the paper.
+- Some counts inside proofs, such as the number of subsets in the lemma on relative control of a
+  row, are not part of the Lean statements. The appendix points these out.
 
 ## Check it yourself
 
 You do not need to trust this page. [VerifyHeadlineTheorems.lean](VerifyHeadlineTheorems.lean)
 restates each headline theorem above word for word, as `check_…`, and proves it by citing the
-library. If the file compiles, the library proves exactly these statements. It also restates the
-stronger versions mentioned above, and proves the small facts this page cites. The file also
+library. If the file compiles, the library proves exactly these statements. It also proves the small facts this page cites, and
 runs two checks on each theorem:
 
 - `#print axioms` lists the axioms the proof depends on. It should show only `propext`,
@@ -548,7 +498,8 @@ toolchain manager [`elan`](https://github.com/leanprover/elan), then:
 git clone https://github.com/troyjlee/cut-query-complexity.git
 cd cut-query-complexity
 lake exe cache get        # download prebuilt Mathlib
-lake build CutQueryComplexity.DirectedCertificate.Completion.Corollaries \
+lake build CutQueryComplexity.Cut48.WeightedCertificate.Main \
+  CutQueryComplexity.DirectedCertificate.Completion.Corollaries \
   CutQueryComplexityChecks.AxiomAudit
 lake env lean --trust=0 papers/P3/VerifyHeadlineTheorems.lean
 ```
@@ -557,7 +508,7 @@ The last command should finish with no errors.
 
 ## Appendix: pair weights and their extremes
 
-This appendix gives the Lean definitions behind `U` and `ν` in Theorem 4. The symmetrization
+This appendix gives the Lean definitions behind `U` and `ν` in Theorem 3. The symmetrization
 `G.sym` has the undirected graph type of the library
 ([Graph/Weighted.lean](../../CutQueryComplexity/Graph/Weighted.lean#L18)):
 

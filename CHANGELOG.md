@@ -8,6 +8,9 @@
   precision-capped directed quantum minimum cuts, single-source and all-pairs
   lower bounds, tight classical one-batch bounds, and directed-to-undirected
   terminal symmetrization. Conditional algorithm components remain explicitly partial.
+- Replaces paper P3 by a restructured version whose main theorem is the `O(n^{3/2} log n)`
+  certificate for directed graphs with arbitrary capacities (`Cut48/WeightedCertificate/`), and
+  updates its Lean reader, its check file, and the P3 rows of the README and `docs/COVERAGE.md`.
 
 ## 0.5.0
 

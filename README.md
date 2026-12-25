@@ -52,7 +52,7 @@ The [1-batch] links denote separate tight bounds for a fixed batch of classical 
 | s–t | n⁵ᐟ³ log² n ✓ [\[P4\]][P4] | n ✓ [\[P3\]][P3] | n³ᐟ² log²¹ n ✓ [\[P4\]][P4] | n ✓ [\[LSZ21\]][LSZ21] |
 | All-pairs | n²/log n ✓ [\[GK00\]][GK00]; LB n³ᐟ²/log n ✓ [C48] | n²/log n ✓ [\[GK00\]][GK00]; LB n³ᐟ²/log n ✓ [C48] | n²/log n ✓ [\[GK00\]][GK00] | n ✓ [\[LSZ21\]][LSZ21] |
 | **Directed, weighted** | | | | |
-| Global | n² ✓ | n³ᐟ² log n ✓ [C48] | n² ✓ | n²; integral ≤ W: min(n log(W+1), n²) ✓ [C48] |
+| Global | n² ✓ | n³ᐟ² log n ✓ [\[P3\]][P3] | n² ✓ | n²; integral ≤ W: min(n log(W+1), n²) ✓ [C48] |
 | s–t | n² ✓ | n ✓ [\[P3\]][P3] | n² ✓ | n²; integral ≤ W: min(n log(W+1), n²) ✓ [C48] |
 | All-pairs | n² ✓ (tight [C48]) | n² ✓ (tight [C48]) | n² ✓ (tight [C48]) | n²; integral ≤ W: min(n log(W+1), n²) ✓ [C48] |
 
@@ -238,9 +238,9 @@ Directed cut queries return the weight of the arcs leaving `S`.
 | Deterministic minimum s-t cut of a simple digraph | `DirectedUnitST.Endpoint.exists_unitST_query_program` | `2049 n^{5/3} L(n)²` queries | [\[P4\]][P4] Thm. 1.1 |
 | Randomized minimum s-t cut of a simple digraph, success `≥ 1 − ζ` | `ImplicitLP.PathFollowing.directed_terminal_query_theorem` | `2³¹⁰ n^{3/2} log₂(2n/ζ)²¹` queries | [\[P4\]][P4] Thm. 1.2 |
 | Randomized global minimum cut of a simple digraph, success `≥ 1 − ζ` | `ImplicitLP.PathFollowing.directed_global_query_theorem` | `2³⁴⁰ n^{7/4} log₂(2n/ζ)²²` queries | [\[P4\]][P4] Thm. 1.2 |
-| Global minimum-cut certificates for weighted digraphs | `DirectedCertificate.Completion.exists_weighted_global_witnessCertificate` | `O(n^{5/3})` cut values | [\[P3\]][P3] Thm. 2 |
-| Global minimum-cut certificates for unit-capacity digraphs | `DirectedCertificate.Completion.exists_unit_global_certificate` | `600 n^{3/2}` cut values | [\[P3\]][P3] Cor. 5 |
-| Minimum s-t cut certificates for weighted digraphs | `DirectedCertificate.Completion.exists_exact_terminal_certificate` | `18n + 1` cut values | [\[P3\]][P3] Thm. 3 |
+| Global minimum-cut certificates for weighted digraphs | `Cut48.WeightedCertificate.exists_weighted_directed_global_certificate` | `1500 n√n ⌈log₂ 2n⌉ = O(n^{3/2} log n)` cut values | [\[P3\]][P3] Thm. 2 |
+| Global minimum-cut certificates for unit-capacity digraphs | `DirectedCertificate.Completion.exists_unit_global_certificate` | `600 n^{3/2}` cut values | [\[P3\]][P3] Thm. 3 |
+| Minimum s-t cut certificates for weighted digraphs | `DirectedCertificate.Completion.exists_exact_terminal_certificate` | `18n + 1` cut values | [\[P3\]][P3] Thm. 4 |
 
 ### Exact reconstruction
 
@@ -332,8 +332,10 @@ Lean can check them against the paper, together with a file that checks them.
 | P3 | [Directed Cut Certificates through Fractional Forests and Shared Flows](papers/P3/directed-cut-certificates.pdf) | [P3 in Lean](papers/P3) |
 | P4 | [Subquadratic Cut-Query Algorithms for Directed Minimum Cuts](papers/P4/subquadratic-directed-minimum-cuts.pdf) | [P4 in Lean](papers/P4) |
 
-P2–P4 are preliminary drafts written by Codex GPT-6 Astra, whose main theorems
-are verified in Lean 4 and whose prose proofs their author has not yet reviewed; see
+P2 and P4 are preliminary drafts written by Codex GPT-6 Astra, whose main theorems
+are verified in Lean 4 and whose prose proofs their author has not yet reviewed. The results of P3
+were derived by GPT-6.2 Astra, and the paper was written by Claude Opus 5.5 and 5.6; its main
+theorems are verified in Lean 4. See
 [Authorship and AI use](papers/README.md#authorship-and-ai-use).
 
 ## Use in another Lean project
@@ -406,7 +408,9 @@ clone takes about 35 minutes on a 30-core machine.
 
 The code is under the Apache License 2.0. The PDFs in `papers/` are not
 covered by it; see [papers/README.md](papers/README.md). Formalization by Troy
-Lee, with AI-assisted development using Claude and Codex.
+Lee, with AI-assisted development using Claude and Codex. The Lean proofs for P3 were
+written by Claude Opus 5.5 and 5.6 and audited by GPT-6.2 Astra; see
+[Authorship and AI use](papers/README.md#authorship-and-ai-use).
 [CITATION.cff](CITATION.cff) provides citation metadata. Each release is
 archived on Zenodo: version 0.5.0 is
 [doi:10.5281/zenodo.25312214](https://doi.org/10.5281/zenodo.25312214),

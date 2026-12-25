@@ -1,3 +1,4 @@
+import CutQueryComplexity.Cut48.WeightedCertificate.Main
 import CutQueryComplexity.DirectedCertificate.Completion.Corollaries
 import CutQueryComplexityChecks.AxiomAudit
 
@@ -25,24 +26,27 @@ open CutQueryComplexity.DirectedCertificate.Completion
 
 variable {V : Type} [Fintype V] [DecidableEq V]
 
-/-! ## Theorem 2: arbitrary-weight global certificates -/
+/-! ## Theorem 2: arbitrary capacities -/
 
-theorem check_exists_uniform_certificate (G : WeightedDiGraph V) (r : V)
+theorem check_exists_relative_uniform_certificate_simple (G : WeightedDiGraph V) (r : V)
     {k : ℕ} (hk : 1 ≤ k) (hkn : k < Fintype.card V) :
-    ∃ Q S, Q.card ≤ budget 512 (Fintype.card V) k ∧ IsMinCutWitnessCertificate G Q S :=
-  CutQueryComplexity.DirectedCertificate.Completion.exists_uniform_certificate G r hk hkn
+    let n := Fintype.card V
+    ∃ Q S, (Q.card : ℝ) ≤ 800 * n * (k : ℝ) * (logL n : ℝ)^2 +
+        120 * n * ((ceilDiv n k : ℝ) + 1) ∧ IsMinCutWitnessCertificate G Q S :=
+  CutQueryComplexity.Cut48.WeightedCertificate.exists_relative_uniform_certificate_simple G r hk hkn
 
-#audit_cut_decl Paper3HeadlineVerification.check_exists_uniform_certificate
-#print axioms CutQueryComplexity.DirectedCertificate.Completion.exists_uniform_certificate
+#audit_cut_decl Paper3HeadlineVerification.check_exists_relative_uniform_certificate_simple
+#print axioms CutQueryComplexity.Cut48.WeightedCertificate.exists_relative_uniform_certificate_simple
 
-theorem check_exists_weighted_global_witnessCertificate (G : WeightedDiGraph V)
-    (hn : 2 ≤ Fintype.card V) :
-    ∃ Q S, (Q.card : ℝ) ≤ weightedHeadlineConstant *
-        (Fintype.card V : ℝ) ^ ((5 : ℝ) / 3) ∧ IsMinCutWitnessCertificate G Q S :=
-  CutQueryComplexity.DirectedCertificate.Completion.exists_weighted_global_witnessCertificate G hn
+theorem check_exists_weighted_directed_global_certificate (G : WeightedDiGraph V)
+    (hn2 : 2 ≤ Fintype.card V) :
+    let n := Fintype.card V
+    ∃ Q S, (Q.card : ℝ) ≤ 1500 * n * Real.sqrt n * (logL n : ℝ) ∧
+      IsMinCutWitnessCertificate G Q S :=
+  CutQueryComplexity.Cut48.WeightedCertificate.exists_weighted_directed_global_certificate G hn2
 
-#audit_cut_decl Paper3HeadlineVerification.check_exists_weighted_global_witnessCertificate
-#print axioms CutQueryComplexity.DirectedCertificate.Completion.exists_weighted_global_witnessCertificate
+#audit_cut_decl Paper3HeadlineVerification.check_exists_weighted_directed_global_certificate
+#print axioms CutQueryComplexity.Cut48.WeightedCertificate.exists_weighted_directed_global_certificate
 
 theorem check_exists_zero_witnessCertificate (G : WeightedDiGraph V)
     (hn : 2 ≤ Fintype.card V) (h0 : G.minValue = 0) :
@@ -52,7 +56,40 @@ theorem check_exists_zero_witnessCertificate (G : WeightedDiGraph V)
 #audit_cut_decl Paper3HeadlineVerification.check_exists_zero_witnessCertificate
 #print axioms CutQueryComplexity.DirectedCertificate.exists_zero_witnessCertificate
 
-/-! ## Theorem 3: terminal certificates -/
+/-! ## Theorem 3: bounded spread and unit capacities -/
+
+theorem check_exists_intrinsic_inf_certificate (G : WeightedDiGraph V)
+    (hn : 2 ≤ Fintype.card V) (hlam : 0 < G.minValue) :
+    ∃ Q S, IsMinCutWitnessCertificate G Q S ∧
+      (Q.card : ℝ) ≤ min (weightedHeadlineConstant * (Fintype.card V : ℝ) ^ ((5 : ℝ) / 3))
+        (sInf {b : ℝ | ∃ t : ℝ, 0 < t ∧ t ≤ symMaximum G ∧
+          b = 1000 * ((PruningData.q G t : ℝ) + (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) *
+            Real.sqrt (symMaximum G / t))}) :=
+  CutQueryComplexity.DirectedCertificate.Completion.exists_intrinsic_inf_certificate G hn hlam
+
+#audit_cut_decl Paper3HeadlineVerification.check_exists_intrinsic_inf_certificate
+#print axioms CutQueryComplexity.DirectedCertificate.Completion.exists_intrinsic_inf_certificate
+
+theorem check_exists_intrinsic_ratio_certificate (G : WeightedDiGraph V)
+    (hn : 2 ≤ Fintype.card V) (hlam : 0 < G.minValue) :
+    ∃ Q S, IsMinCutWitnessCertificate G Q S ∧
+      (Q.card : ℝ) ≤ min (weightedHeadlineConstant * (Fintype.card V : ℝ) ^ ((5 : ℝ) / 3))
+        (1000 * (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) * Real.sqrt (symSpread G)) :=
+  CutQueryComplexity.DirectedCertificate.Completion.exists_intrinsic_ratio_certificate G hn hlam
+
+#audit_cut_decl Paper3HeadlineVerification.check_exists_intrinsic_ratio_certificate
+#print axioms CutQueryComplexity.DirectedCertificate.Completion.exists_intrinsic_ratio_certificate
+
+theorem check_exists_unit_global_certificate (G : WeightedDiGraph V)
+    (hn : 2 ≤ Fintype.card V) (hunit : ∀ u v, G.c u v = 0 ∨ G.c u v = 1) :
+    ∃ Q S, (Q.card : ℝ) ≤ 600 * (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) ∧
+      IsMinCutWitnessCertificate G Q S :=
+  CutQueryComplexity.DirectedCertificate.Completion.exists_unit_global_certificate G hn hunit
+
+#audit_cut_decl Paper3HeadlineVerification.check_exists_unit_global_certificate
+#print axioms CutQueryComplexity.DirectedCertificate.Completion.exists_unit_global_certificate
+
+/-! ## Theorem 4: terminal certificates -/
 
 theorem check_exists_exact_terminal_certificate (G : WeightedDiGraph V) {s t : V}
     (hst : s ≠ t) :
@@ -77,75 +114,6 @@ theorem check_exists_zero_terminal_certificate (G : WeightedDiGraph V) {s t : V}
 #audit_cut_decl Paper3HeadlineVerification.check_exists_zero_terminal_certificate
 #print axioms CutQueryComplexity.DirectedCertificate.Completion.exists_zero_terminal_certificate
 
-/-! ## Theorem 4: spread-sensitive refinement -/
-
-theorem check_exists_intrinsic_paper_certificate (G : WeightedDiGraph V)
-    (hn : 2 ≤ Fintype.card V) (hlam : 0 < G.minValue) :
-    ∃ Q S, IsMinCutWitnessCertificate G Q S ∧
-      (Q.card : ℝ) ≤ min (weightedHeadlineConstant * (Fintype.card V : ℝ) ^ ((5 : ℝ) / 3))
-        (sInf {b : ℝ | ∃ t : ℝ, 0 < t ∧ t ≤ symMaximum G ∧
-          b = 1000 * ((PruningData.q G t : ℝ) + (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) *
-            Real.sqrt ((symMaximum G / t) * Real.log (2 * (Fintype.card V : ℝ))))}) :=
-  CutQueryComplexity.DirectedCertificate.Completion.exists_intrinsic_paper_certificate G hn hlam
-
-#audit_cut_decl Paper3HeadlineVerification.check_exists_intrinsic_paper_certificate
-#print axioms CutQueryComplexity.DirectedCertificate.Completion.exists_intrinsic_paper_certificate
-
-theorem check_exists_intrinsic_ratio_paper_certificate (G : WeightedDiGraph V)
-    (hn : 2 ≤ Fintype.card V) (hlam : 0 < G.minValue) :
-    ∃ Q S, IsMinCutWitnessCertificate G Q S ∧
-      (Q.card : ℝ) ≤ min (weightedHeadlineConstant * (Fintype.card V : ℝ) ^ ((5 : ℝ) / 3))
-        (1000 * (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) *
-          Real.sqrt (symSpread G * Real.log (2 * (Fintype.card V : ℝ)))) :=
-  CutQueryComplexity.DirectedCertificate.Completion.exists_intrinsic_ratio_paper_certificate G hn hlam
-
-#audit_cut_decl Paper3HeadlineVerification.check_exists_intrinsic_ratio_paper_certificate
-#print axioms CutQueryComplexity.DirectedCertificate.Completion.exists_intrinsic_ratio_paper_certificate
-
--- The stronger versions without `log (2n)` under the square root.
-theorem check_exists_intrinsic_inf_certificate (G : WeightedDiGraph V)
-    (hn : 2 ≤ Fintype.card V) (hlam : 0 < G.minValue) :
-    ∃ Q S, IsMinCutWitnessCertificate G Q S ∧
-      (Q.card : ℝ) ≤ min (weightedHeadlineConstant * (Fintype.card V : ℝ) ^ ((5 : ℝ) / 3))
-        (sInf {b : ℝ | ∃ t : ℝ, 0 < t ∧ t ≤ symMaximum G ∧
-          b = 1000 * ((PruningData.q G t : ℝ) + (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) *
-            Real.sqrt (symMaximum G / t))}) :=
-  CutQueryComplexity.DirectedCertificate.Completion.exists_intrinsic_inf_certificate G hn hlam
-
-#audit_cut_decl Paper3HeadlineVerification.check_exists_intrinsic_inf_certificate
-#print axioms CutQueryComplexity.DirectedCertificate.Completion.exists_intrinsic_inf_certificate
-
-theorem check_exists_intrinsic_ratio_certificate (G : WeightedDiGraph V)
-    (hn : 2 ≤ Fintype.card V) (hlam : 0 < G.minValue) :
-    ∃ Q S, IsMinCutWitnessCertificate G Q S ∧
-      (Q.card : ℝ) ≤ min (weightedHeadlineConstant * (Fintype.card V : ℝ) ^ ((5 : ℝ) / 3))
-        (1000 * (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) * Real.sqrt (symSpread G)) :=
-  CutQueryComplexity.DirectedCertificate.Completion.exists_intrinsic_ratio_certificate G hn hlam
-
-#audit_cut_decl Paper3HeadlineVerification.check_exists_intrinsic_ratio_certificate
-#print axioms CutQueryComplexity.DirectedCertificate.Completion.exists_intrinsic_ratio_certificate
-
-/-! ## Corollary 5: unit-capacity global certificates -/
-
-theorem check_exists_unit_paper_certificate (G : WeightedDiGraph V)
-    (hn : 2 ≤ Fintype.card V) (hunit : ∀ u v, G.c u v = 0 ∨ G.c u v = 1) :
-    ∃ Q S, (Q.card : ℝ) ≤ 600 * (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) *
-        Real.sqrt (Real.log (2 * (Fintype.card V : ℝ))) ∧ IsMinCutWitnessCertificate G Q S :=
-  CutQueryComplexity.DirectedCertificate.Completion.exists_unit_paper_certificate G hn hunit
-
-#audit_cut_decl Paper3HeadlineVerification.check_exists_unit_paper_certificate
-#print axioms CutQueryComplexity.DirectedCertificate.Completion.exists_unit_paper_certificate
-
--- The stronger version without `√(log (2n))`.
-theorem check_exists_unit_global_certificate (G : WeightedDiGraph V)
-    (hn : 2 ≤ Fintype.card V) (hunit : ∀ u v, G.c u v = 0 ∨ G.c u v = 1) :
-    ∃ Q S, (Q.card : ℝ) ≤ 600 * (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) ∧
-      IsMinCutWitnessCertificate G Q S :=
-  CutQueryComplexity.DirectedCertificate.Completion.exists_unit_global_certificate G hn hunit
-
-#audit_cut_decl Paper3HeadlineVerification.check_exists_unit_global_certificate
-#print axioms CutQueryComplexity.DirectedCertificate.Completion.exists_unit_global_certificate
-
 -- Library lemmas quoted in the reading guide.
 #audit_cut_decl CutQueryComplexity.DirectedCertificate.IsMinCutWitnessCertificate.isGlobalMinCut
 #audit_cut_decl CutQueryComplexity.DirectedCertificate.IsMinCutWitnessCertificate.isValueCertificate
@@ -160,11 +128,11 @@ theorem check_exists_unit_global_certificate (G : WeightedDiGraph V)
 
 These short proofs back remarks in `README.md`. The first two show that the global and
 terminal witness predicates say exactly what Definition 1 of the paper says, with the
-definitions written out. The third bounds the ceiling term of Theorem 2's budget by
-`3 n² / k`. The next two restate Theorem 2 (without the vertex argument `r`) and
-Corollary 5 with the certificate written out, so that the unrestricted competitor `G'` is
-visible. The last shows that the set under the infimum in Theorem 4 is nonempty and
-bounded below, so `sInf` is the ordinary infimum. -/
+definitions written out. The third bounds the ceiling term of Theorem 2 by `3 n² / k`. The
+next three restate Theorem 2 (the bound for every `k`, without the vertex argument `r`, and the
+`n^{3/2} log (2n)` bound) and the unit bound of Theorem 3 with the certificate written out, so
+that the unrestricted competitor `G'` is visible. The last shows that the set under the
+infimum in Theorem 3 is nonempty and bounded below, so `sInf` is the ordinary infimum. -/
 
 theorem global_certificate_iff_paper_contract (G : WeightedDiGraph V)
     (Q : Finset (Finset V)) (S : Finset V) :
@@ -205,7 +173,7 @@ theorem terminal_certificate_iff_paper_contract (G : WeightedDiGraph V)
   · rintro ⟨hSQ, hs, ht, _, h⟩
     exact ⟨hSQ, fun G' hG' => ⟨hs, ht, (h G' hG').2.2⟩⟩
 
-/-- In the range `1 ≤ k < n`, the ceiling term `n (⌈n/k⌉ + 1)` of Theorem 2's budget is at
+/-- In the range `1 ≤ k < n`, the ceiling term `n (⌈n/k⌉ + 1)` of Theorem 2 is at
 most `3 n² / k`. -/
 theorem ceiling_term_matches_paper (n k : ℕ) (hk : 1 ≤ k) (hkn : k < n) :
     (n : ℝ) * ((ceilDiv n k : ℝ) + 1) ≤ 3 * (n : ℝ) ^ 2 / k := by
@@ -218,43 +186,58 @@ theorem ceiling_term_matches_paper (n k : ℕ) (hk : 1 ≤ k) (hkn : k < n) :
   nlinarith [mul_le_mul_of_nonneg_left hquot (Nat.cast_nonneg n),
     mul_le_mul_of_nonneg_left hknR (Nat.cast_nonneg n)]
 
-/-- Theorem 2 without the vertex argument `r` (the range `1 ≤ k < n` supplies a vertex),
-with the certificate written out. -/
+/-- Theorem 2 for every `k`, without the vertex argument `r` (the range `1 ≤ k < n` supplies a
+vertex), with the certificate written out. -/
 theorem theorem2_expanded (G : WeightedDiGraph V) {k : ℕ}
     (hk : 1 ≤ k) (hkn : k < Fintype.card V) :
     ∃ Q : Finset (Finset V), ∃ S : Finset V,
-      Q.card ≤ budget 512 (Fintype.card V) k ∧ S ∈ Q ∧
+      (Q.card : ℝ) ≤ 800 * Fintype.card V * (k : ℝ) * (logL (Fintype.card V) : ℝ) ^ 2 +
+        120 * Fintype.card V * ((ceilDiv (Fintype.card V) k : ℝ) + 1) ∧ S ∈ Q ∧
       S.Nonempty ∧ S ≠ univ ∧ G.out S = G.minValue ∧
       ∀ G' : WeightedDiGraph V,
         (∀ A ∈ Q, G'.out A = G.out A) →
         G'.out S = G'.minValue ∧ G'.minValue = G.minValue ∧
         ∀ T : Finset V, T.Nonempty → T ≠ univ → G'.out S ≤ G'.out T := by
   obtain ⟨r⟩ := Fintype.card_pos_iff.mp (by omega : 0 < Fintype.card V)
-  obtain ⟨Q, S, hQ, hcert⟩ := exists_uniform_certificate G r hk hkn
+  obtain ⟨Q, S, hQ, hcert⟩ :=
+    Cut48.WeightedCertificate.exists_relative_uniform_certificate_simple G r hk hkn
   exact ⟨Q, S, hQ, (global_certificate_iff_paper_contract G Q S).mp hcert⟩
 
-/-- Corollary 5 with the certificate written out: the input is binary, but the competitor
-`G'` is any nonnegative real-weighted graph. -/
-theorem corollary5_expanded (G : WeightedDiGraph V) (hn : 2 ≤ Fintype.card V)
-    (hunit : ∀ u v, G.c u v = 0 ∨ G.c u v = 1) :
+/-- The `n^{3/2} log (2n)` bound of Theorem 2 with the certificate written out. -/
+theorem theorem2_headline_expanded (G : WeightedDiGraph V) (hn : 2 ≤ Fintype.card V) :
     ∃ Q : Finset (Finset V), ∃ S : Finset V,
-      (Q.card : ℝ) ≤ 600 * (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) *
-        Real.sqrt (Real.log (2 * (Fintype.card V : ℝ))) ∧
-      S ∈ Q ∧ S.Nonempty ∧ S ≠ univ ∧ G.out S = G.minValue ∧
+      (Q.card : ℝ) ≤ 1500 * Fintype.card V * Real.sqrt (Fintype.card V) *
+        (logL (Fintype.card V) : ℝ) ∧ S ∈ Q ∧
+      S.Nonempty ∧ S ≠ univ ∧ G.out S = G.minValue ∧
       ∀ G' : WeightedDiGraph V,
         (∀ A ∈ Q, G'.out A = G.out A) →
         G'.out S = G'.minValue ∧ G'.minValue = G.minValue ∧
         ∀ T : Finset V, T.Nonempty → T ≠ univ → G'.out S ≤ G'.out T := by
-  obtain ⟨Q, S, hQ, hcert⟩ := exists_unit_paper_certificate G hn hunit
+  obtain ⟨Q, S, hQ, hcert⟩ :=
+    Cut48.WeightedCertificate.exists_weighted_directed_global_certificate G hn
   exact ⟨Q, S, hQ, (global_certificate_iff_paper_contract G Q S).mp hcert⟩
 
-/-- When `λ(G) > 0`, the set under the infimum in Theorem 4 is nonempty and bounded below,
+/-- The unit bound of Theorem 3 with the certificate written out: the input has capacities `0`
+and `1`, but the competitor `G'` is any nonnegative real-weighted graph. -/
+theorem theorem3_unit_expanded (G : WeightedDiGraph V) (hn : 2 ≤ Fintype.card V)
+    (hunit : ∀ u v, G.c u v = 0 ∨ G.c u v = 1) :
+    ∃ Q : Finset (Finset V), ∃ S : Finset V,
+      (Q.card : ℝ) ≤ 600 * (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) ∧ S ∈ Q ∧
+      S.Nonempty ∧ S ≠ univ ∧ G.out S = G.minValue ∧
+      ∀ G' : WeightedDiGraph V,
+        (∀ A ∈ Q, G'.out A = G.out A) →
+        G'.out S = G'.minValue ∧ G'.minValue = G.minValue ∧
+        ∀ T : Finset V, T.Nonempty → T ≠ univ → G'.out S ≤ G'.out T := by
+  obtain ⟨Q, S, hQ, hcert⟩ := exists_unit_global_certificate G hn hunit
+  exact ⟨Q, S, hQ, (global_certificate_iff_paper_contract G Q S).mp hcert⟩
+
+/-- When `λ(G) > 0`, the set under the infimum in Theorem 3 is nonempty and bounded below,
 so `sInf` is the ordinary infimum. -/
 theorem intrinsic_bound_set_nonempty_bddBelow (G : WeightedDiGraph V)
     (hn : 2 ≤ Fintype.card V) (hlam : 0 < G.minValue) :
     let A := {b : ℝ | ∃ t : ℝ, 0 < t ∧ t ≤ symMaximum G ∧
       b = 1000 * ((PruningData.q G t : ℝ) + (Fintype.card V : ℝ) ^ ((3 : ℝ) / 2) *
-        Real.sqrt ((symMaximum G / t) * Real.log (2 * (Fintype.card V : ℝ))))}
+        Real.sqrt (symMaximum G / t))}
     A.Nonempty ∧ BddBelow A := by
   dsimp only
   obtain ⟨hnu, hnuU, _, _⟩ := intrinsic_parameters G hn hlam
@@ -272,8 +255,10 @@ theorem intrinsic_bound_set_nonempty_bddBelow (G : WeightedDiGraph V)
 #print axioms Paper3HeadlineVerification.ceiling_term_matches_paper
 #audit_cut_decl Paper3HeadlineVerification.theorem2_expanded
 #print axioms Paper3HeadlineVerification.theorem2_expanded
-#audit_cut_decl Paper3HeadlineVerification.corollary5_expanded
-#print axioms Paper3HeadlineVerification.corollary5_expanded
+#audit_cut_decl Paper3HeadlineVerification.theorem2_headline_expanded
+#print axioms Paper3HeadlineVerification.theorem2_headline_expanded
+#audit_cut_decl Paper3HeadlineVerification.theorem3_unit_expanded
+#print axioms Paper3HeadlineVerification.theorem3_unit_expanded
 #audit_cut_decl Paper3HeadlineVerification.intrinsic_bound_set_nonempty_bddBelow
 #print axioms Paper3HeadlineVerification.intrinsic_bound_set_nonempty_bddBelow
 
