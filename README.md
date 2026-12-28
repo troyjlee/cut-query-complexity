@@ -411,7 +411,9 @@ Lee, with AI-assisted development using Claude and Codex. The Lean proofs for P3
 written by Claude Opus 5.5 and 5.6 and audited by GPT-6.2 Astra; see
 [Authorship and AI use](papers/README.md#authorship-and-ai-use).
 [CITATION.cff](CITATION.cff) provides citation metadata. Each release is
-archived on Zenodo: version 0.5.0 is
+archived on Zenodo: version 0.6.0 is
+[doi:10.5281/zenodo.25705197](https://doi.org/10.5281/zenodo.25705197),
+version 0.5.0 is
 [doi:10.5281/zenodo.25312214](https://doi.org/10.5281/zenodo.25312214),
 version 0.4.0 is
 [doi:10.5281/zenodo.25159152](https://doi.org/10.5281/zenodo.25159152),
