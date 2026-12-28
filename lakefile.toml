@@ -9,7 +9,7 @@ defaultTargets = ["CutQueryComplexity", "CutQueryComplexityChecks", "SLT", "Basi
 [[require]]
 name = "QuantumQueryComplexity"
 git = "https://github.com/troyjlee/quantum-query-complexity"
-rev = "1289c2e2c0241a244ea8cde6fcdc488efed90fbd"
+rev = "v0.3.0"
 
 [[require]]
 name = "CommunicationComplexity"

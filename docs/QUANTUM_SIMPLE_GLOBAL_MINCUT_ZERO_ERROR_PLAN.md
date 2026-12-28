@@ -11,8 +11,9 @@
 > computations (`zeroErrorValue_measured`) and for adaptive programs (`zeroErrorValue_program`). The
 > constants `C` and `c` are universal. The bounds at fixed completeness hold for every `N ≥ N₀` with a
 > universal `N₀`, which is not computed; in `certifiesHigh_lower_of` the constant `C` does not depend
-> on the completeness `a`, and the threshold is `N₀(a)`. The development pins
-> `QuantumQueryComplexity` at commit `1289c2e2c0241a244ea8cde6fcdc488efed90fbd`.
+> on the completeness `a`, and the threshold is `N₀(a)`. The development pinned
+> `QuantumQueryComplexity` at commit `1289c2e2c0241a244ea8cde6fcdc488efed90fbd`, whose library
+> code was later released as `v0.3.0`; the repository now pins `v0.3.0`.
 > The baseline and pins named in the text below are those of the plan. **Not**
 > formalized, as the plan says: the tradeoff with small leakage on at most `k < m` switches,
 > exponentially rare completeness, conditioning on a narrow spectral interval, and the corollaries of Theorem 142 on

@@ -343,6 +343,8 @@ theorems are verified in Lean 4. See
 Version `0.6.0` uses Lean **4.35.0-rc2**, Mathlib commit
 `065356127b1dc0016f66b7283ce0ce2c4055aa55`, QuantumQueryComplexity at commit
 `1289c2e2c0241a244ea8cde6fcdc488efed90fbd` (after `v0.2.0`), and CommunicationComplexity `v0.1.0`, all as in `0.5.0`.
+QuantumQueryComplexity has since released that library code as `v0.3.0`, which the development
+version pins.
 Add this dependency to your `lakefile.toml`:
 
 ```toml

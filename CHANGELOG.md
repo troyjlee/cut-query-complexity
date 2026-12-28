@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Pins `QuantumQueryComplexity` at its release `v0.3.0` in place of commit
+  `1289c2e2c0241a244ea8cde6fcdc488efed90fbd`. Their library code is the same.
+
 ## 0.6.0
 
 - Formalizes tight native quantum simple-graph learning with a maximum-degree or
