@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.6.0
+
 - Formalizes tight native quantum simple-graph learning with a maximum-degree or
   edge-count cap, including matching lower bounds.
 - Adds the checked Cut48 endpoints: improved directed weighted global certificates,
@@ -11,6 +13,13 @@
 - Replaces paper P3 by a restructured version whose main theorem is the `O(n^{3/2} log n)`
   certificate for directed graphs with arbitrary capacities (`Cut48/WeightedCertificate/`), and
   updates its Lean reader, its check file, and the P3 rows of the README and `docs/COVERAGE.md`.
+  The theorem is `Cut48.WeightedCertificate.exists_weighted_directed_global_certificate`, with at most
+  `1500 n √n ⌈log₂ 2n⌉` queries; the earlier `O(n^{5/3})` theorem is kept.
+- The axiom audits cover 1,034 modules: the 945 modules and 6,911 fixed statements of the first two
+  audit files, the nine modules of the matrix-vector lower bound, 69 Cut48 modules
+  (`CutQueryComplexityChecks/Cut48.lean`), and 11 graph-learning modules
+  (`CutQueryComplexityChecks/CoverageGraphLearning.lean`).
+- Same Lean, Mathlib, `QuantumQueryComplexity` and `CommunicationComplexity` as `0.5.0`.
 
 ## 0.5.0
 
