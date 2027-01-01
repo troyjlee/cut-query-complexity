@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Adds the quadratic deterministic lower bound for estimating the value of the maximum cut
+  (`MaxCutLowerBound/Value.lean`): a tree that outputs `ν` with `c · MaxCut(w) ≤ ν ≤ MaxCut(w)`
+  on every nonnegative weighting, `c > 1/2`, makes `κ n²` queries on the unit complete graph
+  (`linear_maxCutValue_quadratic` for real linear queries, `cut_maxCutValue_quadratic` for cut
+  queries), and at least `m (1 − n²/(4cm))³ / 75` queries for `n > 2c/(2c − 1)`
+  (`linear_maxCutValue_explicit`, `cut_maxCutValue_explicit`).
 - Pins `QuantumQueryComplexity` at its release `v0.3.0` in place of commit
   `1289c2e2c0241a244ea8cde6fcdc488efed90fbd`. Their library code is the same.
 

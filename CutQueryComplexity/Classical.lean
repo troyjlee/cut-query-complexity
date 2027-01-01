@@ -220,5 +220,6 @@ import CutQueryComplexity.MaxCutLowerBound.Endpoint
 import CutQueryComplexity.Rigidity.Ambient
 import CutQueryComplexity.Rigidity.RigidSet
 import CutQueryComplexity.MaxCutLowerBound.LinearPromise
+import CutQueryComplexity.MaxCutLowerBound.Value
 
 /-! Classical cut-query APIs, without any quantum imports. -/
