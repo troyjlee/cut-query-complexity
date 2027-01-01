@@ -8,6 +8,12 @@
   (`linear_maxCutValue_quadratic` for real linear queries, `cut_maxCutValue_quadratic` for cut
   queries), and at least `m (1 − n²/(4cm))³ / 75` queries for `n > 2c/(2c − 1)`
   (`linear_maxCutValue_explicit`, `cut_maxCutValue_explicit`).
+- Adds explicit constants for the quadratic Max-Cut lower bounds on promised inputs:
+  `deterministic_maxCut_quadratic_explicit` (cut queries) and `linear_maxCut_promised_explicit`
+  (real linear queries) give `κ n²` queries with `κ = (1 − θ)³ / 4800` for every `θ` with
+  `max ρ (1/(2c)) < θ < 1` and every `n > max (2/κ) (2cθ/(2cθ − 1))`. The existence forms
+  `deterministic_maxCut_quadratic` and `linear_maxCut_promised_quadratic` are unchanged and
+  are now derived from them.
 - Pins `QuantumQueryComplexity` at its release `v0.3.0` in place of commit
   `1289c2e2c0241a244ea8cde6fcdc488efed90fbd`. Their library code is the same.
 

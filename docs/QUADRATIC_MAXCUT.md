@@ -11,6 +11,13 @@ matter for this statement.
 | Real linear | Promised real weights | Some promised input | [`linear_maxCut_promised_quadratic`](../CutQueryComplexity/MaxCutLowerBound/LinearPromise.lean) |
 | Cut | Promised rational weights | Some promised input | [`deterministic_maxCut_quadratic`](../CutQueryComplexity/MaxCutLowerBound/Quadratic.lean) |
 
+The two promised-input theorems also have forms with explicit constants,
+[`linear_maxCut_promised_explicit`](../CutQueryComplexity/MaxCutLowerBound/LinearPromise.lean) and
+[`deterministic_maxCut_quadratic_explicit`](../CutQueryComplexity/MaxCutLowerBound/Quadratic.lean):
+for every `θ` with `max ρ (1/(2c)) < θ < 1`, the bound `κ n²` holds with
+`κ = (1 − θ)³ / 4800` for every `n > max (2/κ) (2cθ/(2cθ − 1))`. In Lean these are
+`quadraticKappa θ` and `quadraticThreshold c θ`.
+
 The same bound holds for the easier task of estimating the value: the tree outputs a
 number `ν` with `c · MaxCut(w) ≤ ν ≤ MaxCut(w)`.
 
