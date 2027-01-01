@@ -3,9 +3,12 @@ message: "If you use this library, please cite it using this metadata and the re
 title: "Cut query complexity in Lean"
 type: software
 version: 0.7.0
-doi: 10.5281/zenodo.25705197
+doi: 10.5281/zenodo.25865955
 date-released: 2027-01-01
 identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25865955
+    description: "Version 0.7.0, archived on Zenodo"
   - type: doi
     value: 10.5281/zenodo.25705197
     description: "Version 0.6.0, archived on Zenodo"
