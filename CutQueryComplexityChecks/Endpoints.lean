@@ -979,7 +979,8 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexity.MaxCutLowerBound.QuadraticAdversary,
   CutQueryComplexity.MaxCutLowerBound.Quadratic,
   CutQueryComplexity.MaxCutLowerBound.LinearQueries,
-  CutQueryComplexity.MaxCutLowerBound.LinearPromise
+  CutQueryComplexity.MaxCutLowerBound.LinearPromise,
+  CutQueryComplexity.MaxCutLowerBound.Value
 ] pins [
   CutQueryComplexity.DetMinCut.SafePartition,
   CutQueryComplexity.TreeCutSparsifier.normalize_safe,
@@ -7069,7 +7070,14 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexity.MaxCutLowerBound.linear_transcript_certificate,
   CutQueryComplexity.MaxCutLowerBound.linear_maxCut_quadratic,
   CutQueryComplexity.MaxCutLowerBound.linear_adversary,
-  CutQueryComplexity.MaxCutLowerBound.linear_maxCut_promised_quadratic
+  CutQueryComplexity.MaxCutLowerBound.linear_maxCut_promised_quadratic,
+  CutQueryComplexity.MaxCutLowerBound.value_transcript_certificate,
+  CutQueryComplexity.MaxCutLowerBound.value_explicit,
+  CutQueryComplexity.MaxCutLowerBound.value_quadratic,
+  CutQueryComplexity.MaxCutLowerBound.linear_maxCutValue_quadratic,
+  CutQueryComplexity.MaxCutLowerBound.cut_maxCutValue_quadratic,
+  CutQueryComplexity.MaxCutLowerBound.linear_maxCutValue_explicit,
+  CutQueryComplexity.MaxCutLowerBound.cut_maxCutValue_explicit
 ]
 
 /- Literal contracts for the completed undirected decoder, output wrapper,
@@ -15753,6 +15761,34 @@ example (c ρ : ℝ) (hc : 1/2 < c) (hρ : 0 < ρ) (hρ1 : ρ < 1) :
         ∃ w : Edge n → ℝ, LinearHard ρ w ∧ κ * (n:ℝ)^2 ≤ (T.cost (readLinear w) : ℝ) :=
   linear_maxCut_promised_quadratic c ρ hc hρ hρ1
 
+/-- Estimating the value with real linear queries: the output `ν` is at most the weight of some
+cut and at least `c` times the weight of every cut, on every nonnegative weighting. -/
+example (c : ℝ) (hc : 1/2 < c) :
+    ∃ κ : ℝ, 0 < κ ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+      ∀ q : ℕ, ∀ T : DTree (Edge n → ℝ) ℝ ℝ q,
+        (∀ w : Edge n → ℝ, 0 ≤ w →
+          (∃ z, T.eval (fun a => a ⬝ᵥ w) ≤ (Rigidity.cuts n).row z ⬝ᵥ w) ∧
+            ∀ z, c * ((Rigidity.cuts n).row z ⬝ᵥ w) ≤ T.eval (fun a => a ⬝ᵥ w)) →
+        κ * (n:ℝ)^2 ≤ (T.cost (fun a => a ⬝ᵥ (fun _ => (1:ℝ))) : ℝ) :=
+  linear_maxCutValue_quadratic c hc
+
+/-- The same with cut queries, and the explicit bound. -/
+example (c : ℝ) (hc : 1/2 < c) :
+    ∃ κ : ℝ, 0 < κ ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+      ∀ q : ℕ, ∀ T : DTree (Rigidity.Cube n) ℝ ℝ q,
+        (∀ w : Edge n → ℝ, 0 ≤ w →
+          (∃ z, T.eval (fun y => (Rigidity.cuts n).row y ⬝ᵥ w) ≤ (Rigidity.cuts n).row z ⬝ᵥ w) ∧
+            ∀ z, c * ((Rigidity.cuts n).row z ⬝ᵥ w) ≤
+              T.eval (fun y => (Rigidity.cuts n).row y ⬝ᵥ w)) →
+        κ * (n:ℝ)^2 ≤ (T.cost (fun y => (Rigidity.cuts n).row y ⬝ᵥ (fun _ => (1:ℝ))) : ℝ) :=
+  cut_maxCutValue_quadratic c hc
+
+example {n q : ℕ} (T : DTree (Rigidity.Cube n) ℝ ℝ q) {c : ℝ} (hc : 1/2 < c)
+    (hn : 2*c / (2*c - 1) < (n:ℝ)) (hT : CutValueCorrect T c) :
+    (Fintype.card (Edge n) : ℝ) * (1 - (n:ℝ)^2 / (4*c) / Fintype.card (Edge n))^3 / 75 ≤
+      (T.cost (readCut (fun _ => 1)) : ℝ) :=
+  cut_maxCutValue_explicit T hc hn hT
+
 open MeasureTheory in
 example {Ω : Type*} [MeasurableSpace Ω] {n : ℕ} (μ : Measure Ω) (σ : Ω → Cube n)
     [IsProbabilityMeasure μ] {E : Type} [Fintype E] (p : E ↪ Pair n)
@@ -15786,3 +15822,10 @@ end MaxCutQuadratic
 #audit_cut_decl CutQueryComplexity.MaxCutLowerBound.linear_maxCut_quadratic
 #audit_cut_decl CutQueryComplexity.MaxCutLowerBound.linear_adversary
 #audit_cut_decl CutQueryComplexity.MaxCutLowerBound.linear_maxCut_promised_quadratic
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.value_transcript_certificate
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.value_explicit
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.value_quadratic
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.linear_maxCutValue_quadratic
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.cut_maxCutValue_quadratic
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.linear_maxCutValue_explicit
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.cut_maxCutValue_explicit

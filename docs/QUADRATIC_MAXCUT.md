@@ -11,6 +11,18 @@ matter for this statement.
 | Real linear | Promised real weights | Some promised input | [`linear_maxCut_promised_quadratic`](../CutQueryComplexity/MaxCutLowerBound/LinearPromise.lean) |
 | Cut | Promised rational weights | Some promised input | [`deterministic_maxCut_quadratic`](../CutQueryComplexity/MaxCutLowerBound/Quadratic.lean) |
 
+The same bound holds for the easier task of estimating the value: the tree outputs a
+number `ν` with `c · MaxCut(w) ≤ ν ≤ MaxCut(w)`.
+
+| Query model | Inputs on which the tree must be correct | Where the lower bound holds | Theorem in `CutQueryComplexity.MaxCutLowerBound` |
+| --- | --- | --- | --- |
+| Real linear | All nonnegative real weights | Unit complete graph | [`linear_maxCutValue_quadratic`](../CutQueryComplexity/MaxCutLowerBound/Value.lean), [`linear_maxCutValue_explicit`](../CutQueryComplexity/MaxCutLowerBound/Value.lean) |
+| Cut | All nonnegative real weights | Unit complete graph | [`cut_maxCutValue_quadratic`](../CutQueryComplexity/MaxCutLowerBound/Value.lean), [`cut_maxCutValue_explicit`](../CutQueryComplexity/MaxCutLowerBound/Value.lean) |
+
+The explicit forms give at least `m (1 − n²/(4cm))³ / 75` queries for `1/2 < c` and
+`n > 2c/(2c − 1)`, where `m = n(n − 1)/2`. Under the promise below the value task is trivial
+when `c ≤ ρ` (output `ρ` times the total weight), so it has no promised form.
+
 The promise requires every pair weight to lie strictly between 0 and 2,
 every weighted degree to be n − 1, and some cut to carry at least a fixed
 fraction 0 < ρ < 1 of the total weight. The bounds use the actual cost of
