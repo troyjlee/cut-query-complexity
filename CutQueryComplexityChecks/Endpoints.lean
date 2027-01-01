@@ -7071,6 +7071,9 @@ example (M : ℝ) (hM : 1 ≤ M) :
   CutQueryComplexity.MaxCutLowerBound.linear_maxCut_quadratic,
   CutQueryComplexity.MaxCutLowerBound.linear_adversary,
   CutQueryComplexity.MaxCutLowerBound.linear_maxCut_promised_quadratic,
+  CutQueryComplexity.MaxCutLowerBound.quadratic_parameters_explicit,
+  CutQueryComplexity.MaxCutLowerBound.deterministic_maxCut_quadratic_explicit,
+  CutQueryComplexity.MaxCutLowerBound.linear_maxCut_promised_explicit,
   CutQueryComplexity.MaxCutLowerBound.value_transcript_certificate,
   CutQueryComplexity.MaxCutLowerBound.value_explicit,
   CutQueryComplexity.MaxCutLowerBound.value_quadratic,
@@ -15761,6 +15764,26 @@ example (c ρ : ℝ) (hc : 1/2 < c) (hρ : 0 < ρ) (hρ1 : ρ < 1) :
         ∃ w : Edge n → ℝ, LinearHard ρ w ∧ κ * (n:ℝ)^2 ≤ (T.cost (readLinear w) : ℝ) :=
   linear_maxCut_promised_quadratic c ρ hc hρ hρ1
 
+/-- The promised-input bound for cut queries with its constants written out:
+`κ = (1 - θ)³ / 4800` for any `θ` with `max ρ (1/(2c)) < θ < 1`, and every
+`n > max (2/κ) (2cθ/(2cθ - 1))`. -/
+example (c ρ θ : ℝ) (hc : 1/2 < c) (hρ : 0 < ρ) (hρθ : ρ < θ) (hcθ : 1/(2*c) < θ)
+    (hθ1 : θ < 1) (n : ℕ)
+    (hn : max (2 / ((1-θ)^3/4800)) (2*c*θ/(2*c*θ-1)) < (n:ℝ))
+    (q : ℕ) (T : Tree n q) (hT : Correct T c ρ) :
+    ∃ G : WeightedGraph (Fin n), Hard ρ G ∧
+      (1-θ)^3/4800 * (n:ℝ)^2 ≤ (T.cost G.cut : ℝ) :=
+  deterministic_maxCut_quadratic_explicit hc hρ hρθ hcθ hθ1 hn T hT
+
+/-- The promised-input bound for real linear queries with the same constants. -/
+example (c ρ θ : ℝ) (hc : 1/2 < c) (hρ : 0 < ρ) (hρθ : ρ < θ) (hcθ : 1/(2*c) < θ)
+    (hθ1 : θ < 1) (n : ℕ)
+    (hn : max (2 / ((1-θ)^3/4800)) (2*c*θ/(2*c*θ-1)) < (n:ℝ))
+    (q : ℕ) (T : LinearTree n q) (hT : LinearPromiseCorrect T c ρ) :
+    ∃ w : Edge n → ℝ, LinearHard ρ w ∧
+      (1-θ)^3/4800 * (n:ℝ)^2 ≤ (T.cost (readLinear w) : ℝ) :=
+  linear_maxCut_promised_explicit hc hρ hρθ hcθ hθ1 hn T hT
+
 /-- Estimating the value with real linear queries: the output `ν` is at most the weight of some
 cut and at least `c` times the weight of every cut, on every nonnegative weighting. -/
 example (c : ℝ) (hc : 1/2 < c) :
@@ -15822,6 +15845,9 @@ end MaxCutQuadratic
 #audit_cut_decl CutQueryComplexity.MaxCutLowerBound.linear_maxCut_quadratic
 #audit_cut_decl CutQueryComplexity.MaxCutLowerBound.linear_adversary
 #audit_cut_decl CutQueryComplexity.MaxCutLowerBound.linear_maxCut_promised_quadratic
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.quadratic_parameters_explicit
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.deterministic_maxCut_quadratic_explicit
+#audit_cut_decl CutQueryComplexity.MaxCutLowerBound.linear_maxCut_promised_explicit
 #audit_cut_decl CutQueryComplexity.MaxCutLowerBound.value_transcript_certificate
 #audit_cut_decl CutQueryComplexity.MaxCutLowerBound.value_explicit
 #audit_cut_decl CutQueryComplexity.MaxCutLowerBound.value_quadratic

@@ -108,22 +108,22 @@ private theorem fails_linear_promise {c ρ θ : ℝ} (hρ : 0 < ρ) (hc : 0 < c)
   exact (not_lt_of_ge h) ((unitComplete_cut_le _).trans_lt
     (hg.trans_le (mul_le_mul_of_nonneg_left hz hc.le)))
 
-/-- Even when correctness is required only on promised real inputs, some
-promised input costs quadratically many real linear queries. -/
-theorem linear_maxCut_promised_quadratic (c ρ : ℝ) (hc : 1/2 < c)
-    (hρ : 0 < ρ) (hρ1 : ρ < 1) :
-    ∃ κ : ℝ, 0 < κ ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
-      ∀ q : ℕ, ∀ T : LinearTree n q, LinearPromiseCorrect T c ρ →
-        ∃ w : Edge n → ℝ, LinearHard ρ w ∧ κ*(n:ℝ)^2 ≤ (T.cost (readLinear w) : ℝ) := by
-  obtain ⟨θ,κ,hθ,ht,hκ,n₀,h⟩ := quadratic_parameters c ρ hc hρ hρ1
-  refine ⟨κ,hκ,n₀,fun n hn q T hT => ?_⟩
-  obtain ⟨hnum,hgap⟩ := h n hn
-  let b := ⌊κ * (n:ℝ)^2⌋₊
-  have hb : (b:ℝ) ≤ κ * (n:ℝ)^2 := Nat.floor_le (by positivity)
+/-- The quadratic lower bound for real linear queries on promised inputs, with explicit
+constants: for `max ρ (1/(2c)) < θ < 1` and `n > max (2/κ) (2cθ/(2cθ - 1))`, where
+`κ = (1 - θ)³ / 4800`, every tree that is correct on promised inputs makes at least
+`κ n²` queries on some promised input. -/
+theorem linear_maxCut_promised_explicit {c ρ θ : ℝ} (hc : 1/2 < c) (hρ : 0 < ρ)
+    (hρθ : ρ < θ) (hcθ : 1/(2*c) < θ) (hθ1 : θ < 1) {n : ℕ} (hn : quadraticThreshold c θ < (n:ℝ))
+    {q : ℕ} (T : LinearTree n q) (hT : LinearPromiseCorrect T c ρ) :
+    ∃ w : Edge n → ℝ, LinearHard ρ w ∧ quadraticKappa θ*(n:ℝ)^2 ≤ (T.cost (readLinear w) : ℝ) := by
+  obtain ⟨hnum,hgap⟩ := quadratic_parameters_explicit hc hcθ hθ1 hn
+  have hκ := quadraticKappa_pos hθ1
+  let b := ⌊quadraticKappa θ * (n:ℝ)^2⌋₊
+  have hb : (b:ℝ) ≤ quadraticKappa θ * (n:ℝ)^2 := Nat.floor_le (by positivity)
   let T' : LinearTree n b := DTree.map (fun o : Option (Cube n) => o.getD (fun _ => false))
     (Prog.toDTree (GHReduction.liftDTree T) b)
   by_contra! hv
-  apply fails_linear_promise hρ (by linarith : 0 < c) hθ ht (by linarith) hgap T'
+  apply fails_linear_promise hρ (by linarith : 0 < c) hρθ hθ1 (by linarith) hgap T'
   intro w hw
   have hcost : T.cost (readLinear w) ≤ b := Nat.le_floor (hv w hw).le
   have hp : Prog.cost (readLinear w) (GHReduction.liftDTree T) ≤ b := by simpa using hcost
@@ -131,5 +131,18 @@ theorem linear_maxCut_promised_quadratic (c ρ : ℝ) (hc : 1/2 < c)
     simp [T', Prog.toDTree_eval (readLinear w) _ b hp]
   rw [heval]
   exact hT w hw
+
+/-- Even when correctness is required only on promised real inputs, some
+promised input costs quadratically many real linear queries. -/
+theorem linear_maxCut_promised_quadratic (c ρ : ℝ) (hc : 1/2 < c)
+    (hρ : 0 < ρ) (hρ1 : ρ < 1) :
+    ∃ κ : ℝ, 0 < κ ∧ ∃ n₀ : ℕ, ∀ n : ℕ, n₀ ≤ n →
+      ∀ q : ℕ, ∀ T : LinearTree n q, LinearPromiseCorrect T c ρ →
+        ∃ w : Edge n → ℝ, LinearHard ρ w ∧ κ*(n:ℝ)^2 ≤ (T.cost (readLinear w) : ℝ) := by
+  obtain ⟨θ,hρθ,hcθ,ht⟩ := exists_theta hc hρ1
+  obtain ⟨n₀,hn₀⟩ := exists_nat_gt (quadraticThreshold c θ)
+  exact ⟨quadraticKappa θ, quadraticKappa_pos ht, n₀, fun n hn q T hT =>
+    linear_maxCut_promised_explicit hc hρ hρθ hcθ ht
+      (hn₀.trans_le (show (n₀:ℝ) ≤ n by exact_mod_cast hn)) T hT⟩
 
 end CutQueryComplexity.MaxCutLowerBound
