@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.7.0
 
 - Adds the quadratic deterministic lower bound for estimating the value of the maximum cut
   (`MaxCutLowerBound/Value.lean`): a tree that outputs `ν` with `c · MaxCut(w) ≤ ν ≤ MaxCut(w)`
@@ -16,6 +16,7 @@
   are now derived from them.
 - Pins `QuantumQueryComplexity` at its release `v0.3.0` in place of commit
   `1289c2e2c0241a244ea8cde6fcdc488efed90fbd`. Their library code is the same.
+- Same Lean, Mathlib and `CommunicationComplexity` as `0.6.0`.
 
 ## 0.6.0
 
